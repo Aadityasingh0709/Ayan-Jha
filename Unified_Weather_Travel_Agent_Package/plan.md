@@ -1008,3 +1008,14 @@ For every prompt:
 7. Test the behaviour and report evidence honestly.
 
 **When evidence is missing, preserve the unknown. Do not replace it with a confident guess.**
+
+---
+
+## 19. Team Execution Alignment (3-Person, Strictly Sequential)
+
+This build plan is operationalised across three primary owners (Frontend Developer, Backend Developer, and ML Developer — project owner for the ML workstream) in strictly sequential phases (Phase 0 through Phase 6). Nobody may begin tasks belonging to the next phase until the current phase passes integration, testing, documentation, and joint sign-off:
+
+- [`../docs/engineering/TEAM_WORK_BREAKDOWN.md`](../docs/engineering/TEAM_WORK_BREAKDOWN.md) — Phase 0–6 workstream assignments, dependencies, deliverables, DoD, acceptance criteria, and blockers.
+- [`../docs/engineering/TEAM_RESPONSIBILITIES.md`](../docs/engineering/TEAM_RESPONSIBILITIES.md) — Ownership boundaries and RACI matrix.
+- [`../docs/engineering/INTEGRATION_WORKFLOW.md`](../docs/engineering/INTEGRATION_WORKFLOW.md) — Frontend ↔ Node.js Backend ↔ Python FastAPI ML boundaries and contract-first workflow.
+- [`../docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md`](../docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md) — Joint phase-gate sign-off template.
