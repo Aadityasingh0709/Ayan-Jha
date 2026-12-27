@@ -52,7 +52,8 @@ Copy the contents of this package into the root of the development repository, p
 
 ## Supporting folders
 
+- `docs/discovery/` — discovery and implementation-readiness reports (including `IMPLEMENTATION_READINESS_REPORT.md`).
 - `docs/decisions/` — approved product and architecture decision records.
 - `docs/integrations/` — verified provider contracts, field mappings, terms and limitations.
 - `docs/testing/` — test strategy, fixtures and evidence from verification.
-- `docs/assets/` — reserved for diagrams and other documentation assets. The PRD's current diagram is at the package root as `system_architecture.png` because that is the relative path used in `PRD.md`.
+- `docs/assets/` — *(not yet created)* reserved for future diagrams and other documentation assets. The PRD's current diagram is kept at the package root as `system_architecture.png` because that is the relative path used in `PRD.md`.
