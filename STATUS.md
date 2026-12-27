@@ -35,6 +35,10 @@
 | Integration contract template & index | `docs/integrations/INTEGRATION_CONTRACT_TEMPLATE.md`, `docs/integrations/README.md` | `COMPLETED` | Candidate investigation list; zero approved integrations |
 | Environment configuration policy | `docs/engineering/ENVIRONMENT_CONFIGURATION.md` | `COMPLETED` | Policy only; no `.env.example` created because no executable app exists here |
 | CI & release strategy | `docs/engineering/CI_AND_RELEASE_STRATEGY.md` | `COMPLETED` | Strategy only; no fake CI workflow created without a toolchain |
+| 3-person team execution plan | `docs/engineering/TEAM_WORK_BREAKDOWN.md` | `COMPLETED` | Strictly sequential Phase 0–6 breakdown (FE / BE / ML) |
+| Team responsibilities & RACI | `docs/engineering/TEAM_RESPONSIBILITIES.md` | `COMPLETED` | Primary ownership; ML Developer is ML workstream owner |
+| Integration workflow | `docs/engineering/INTEGRATION_WORKFLOW.md` | `COMPLETED` | FE ↔ Node.js BE ↔ Python FastAPI ML boundaries |
+| Phase acceptance template | `docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md` | `COMPLETED` | Joint phase-gate sign-off template |
 | Implementation readiness report | `Unified_Weather_Travel_Agent_Package/docs/discovery/IMPLEMENTATION_READINESS_REPORT.md` | `COMPLETED` | Based on workspace inspection + dated Taap Chetna snapshot |
 
 ---
@@ -92,9 +96,21 @@ All items below are from `Unified_Weather_Travel_Agent_Package/docs/taap-chetna/
 
 ---
 
-## 6. Current Implementation Readiness
+## 6. Current Implementation Readiness & Phase Gates
 
 **Overall verdict:** `BLOCKED` — **Not ready to begin application feature development.**
+
+| Phase | Name | Status |
+|---|---|---|
+| **Phase 0** | Repository understanding and planning | `IN PROGRESS` / `BLOCKED` (awaiting local `taap-chetna` checkout & ADRs) |
+| **Phase 1** | Architecture, contracts and project foundation | `NOT STARTED` (locked until Phase 0 joint approval) |
+| **Phase 2** | Core weather intelligence | `NOT STARTED` (locked until Phase 1 joint approval) |
+| **Phase 3** | Taap Chetna and heat-health intelligence | `NOT STARTED` (locked until Phase 2 joint approval) |
+| **Phase 4** | Travel discovery and trip planning | `NOT STARTED` (locked until Phase 3 joint approval) |
+| **Phase 5** | Smart recommendations, alerts and Shakti | `NOT STARTED` (locked until Phase 4 joint approval) |
+| **Phase 6** | Testing, optimisation and release | `NOT STARTED` (locked until Phase 5 joint approval) |
+
+See [`docs/engineering/TEAM_WORK_BREAKDOWN.md`](docs/engineering/TEAM_WORK_BREAKDOWN.md) for assignments and [`docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md`](docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md) for joint gate sign-off.
 
 Required before starting Phase 1 implementation:
 1. Clone `https://github.com/Aadityasingh0709/taap-chetna` locally and execute a live baseline audit (branch, commit SHA, build, tests, security scan).
