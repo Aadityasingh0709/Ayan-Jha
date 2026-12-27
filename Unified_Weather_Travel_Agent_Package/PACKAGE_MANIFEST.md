@@ -12,6 +12,7 @@ This package intentionally keeps each project document separate.
 | `plan.md` | Build plan and anti-hallucination guardrails |
 | `system_design.md` | Proposed logical system architecture |
 | `system_architecture.png` | Architecture image referenced by `PRD.md` |
+| `docs/discovery/IMPLEMENTATION_READINESS_REPORT.md` | Discovery/onboarding audit and MVP readiness assessment |
 | `docs/taap-chetna/TAAP_CHETNA_CONTEXT.md` | Evidence-labelled existing Taap Chetna context |
 | `docs/taap-chetna/TAAP_CHETNA_INTEGRATION_ASSESSMENT.md` | Integration recommendations and capability mapping |
 | `docs/taap-chetna/TAAP_CHETNA_REPOSITORY_README.md` | Original Taap Chetna README supplied by the owner |

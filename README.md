@@ -3,7 +3,7 @@
 This repository is the **documentation and engineering foundation** for combining the existing **Taap Chetna** heat-health intelligence platform (`https://github.com/Aadityasingh0709/taap-chetna`) with the proposed **Weatherise** everyday weather, activity-planning, and travel-planning vision.
 
 > **Current stage:** Phase 0 — Documentation & Engineering Foundation (`BLOCKED` on local Taap Chetna checkout and unresolved stack/provider decisions). **No executable application source code exists in this repository yet.** `[CODE-OBSERVED]`  
-> See **[`STATUS.md`](STATUS.md)** for the live project status and blockers.
+> See **[`STATUS.md`](STATUS.md)** for live project status and blockers, and **[`IMPLEMENTATION_READINESS_REPORT.md`](Unified_Weather_Travel_Agent_Package/docs/discovery/IMPLEMENTATION_READINESS_REPORT.md)** for the discovery audit.
 
 ---
 
@@ -24,7 +24,8 @@ This repository is the **documentation and engineering foundation** for combinin
 1. Read **[`AGENTS.md`](AGENTS.md)** first — it is the permanent instruction manual for this repository.
 2. Check **[`STATUS.md`](STATUS.md)** for current blockers, risks, and pending decisions.
 3. Follow the reading order below before proposing or making any change.
-4. Never commit directly to `main`, never invent APIs/env vars/capabilities, and never mark a feature complete without executed tests.
+4. Do not edit, delete, migrate, or scaffold application code until the audit and owner-decision gates in [`AGENT_ONBOARDING_PROMPT.md`](Unified_Weather_Travel_Agent_Package/AGENT_ONBOARDING_PROMPT.md) and [`IMPLEMENTATION_READINESS_REPORT.md`](Unified_Weather_Travel_Agent_Package/docs/discovery/IMPLEMENTATION_READINESS_REPORT.md) are resolved.
+5. Never commit directly to `main`, never invent APIs/env vars/capabilities, and never mark a feature complete without executed tests.
 
 ---
 
@@ -35,15 +36,18 @@ This repository is the **documentation and engineering foundation** for combinin
 2. [`STATUS.md`](STATUS.md) — Current stage, risks, blockers, and pending decisions
 
 ### 2. Product, Architecture & Existing Context (`Unified_Weather_Travel_Agent_Package/`)
-3. [`Unified_Weather_Travel_Agent_Package/PRD.md`](Unified_Weather_Travel_Agent_Package/PRD.md) — Product requirements (`FR-001`–`FR-022`) and acceptance criteria
-4. [`Unified_Weather_Travel_Agent_Package/plan.md`](Unified_Weather_Travel_Agent_Package/plan.md) — Phased build plan and LLM guardrails
-5. [`Unified_Weather_Travel_Agent_Package/system_design.md`](Unified_Weather_Travel_Agent_Package/system_design.md) — Proposed logical architecture (not yet approved as final stack)
-6. [`Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_CONTEXT.md`](Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_CONTEXT.md) — Snapshot-based Taap Chetna context and risks (`TC-V01`–`TC-V16`)
-7. [`Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_INTEGRATION_ASSESSMENT.md`](Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_INTEGRATION_ASSESSMENT.md) — Retain/adapt/build recommendations
-8. [`Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_REPOSITORY_README.md`](Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_REPOSITORY_README.md) — Original Taap Chetna README (reference only)
-9. [`Unified_Weather_Travel_Agent_Package/docs/taap-chetna/SOURCE_NOTE.md`](Unified_Weather_Travel_Agent_Package/docs/taap-chetna/SOURCE_NOTE.md) — Snapshot inspection limits
-10. [`Unified_Weather_Travel_Agent_Package/docs/discovery/IMPLEMENTATION_READINESS_REPORT.md`](Unified_Weather_Travel_Agent_Package/docs/discovery/IMPLEMENTATION_READINESS_REPORT.md) — Workspace audit & readiness report
-11. [`Unified_Weather_Travel_Agent_Package/PACKAGE_MANIFEST.md`](Unified_Weather_Travel_Agent_Package/PACKAGE_MANIFEST.md) — Package file index
+3. [`Unified_Weather_Travel_Agent_Package/README.md`](Unified_Weather_Travel_Agent_Package/README.md) — Package authority rules and conflict handling
+4. [`Unified_Weather_Travel_Agent_Package/AGENT_ONBOARDING_PROMPT.md`](Unified_Weather_Travel_Agent_Package/AGENT_ONBOARDING_PROMPT.md) — Mandatory read-only audit prompt
+5. [`Unified_Weather_Travel_Agent_Package/PRD.md`](Unified_Weather_Travel_Agent_Package/PRD.md) — Product requirements (`FR-001`–`FR-022`) and acceptance criteria
+6. [`Unified_Weather_Travel_Agent_Package/plan.md`](Unified_Weather_Travel_Agent_Package/plan.md) — Phased build plan and LLM guardrails
+7. [`Unified_Weather_Travel_Agent_Package/system_design.md`](Unified_Weather_Travel_Agent_Package/system_design.md) — Proposed logical architecture (not yet approved as final stack)
+8. [`Unified_Weather_Travel_Agent_Package/system_architecture.png`](Unified_Weather_Travel_Agent_Package/system_architecture.png) — Logical architecture diagram referenced by `PRD.md`
+9. [`Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_CONTEXT.md`](Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_CONTEXT.md) — Snapshot-based Taap Chetna context and risks (`TC-V01`–`TC-V16`)
+10. [`Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_INTEGRATION_ASSESSMENT.md`](Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_INTEGRATION_ASSESSMENT.md) — Retain/adapt/build recommendations
+11. [`Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_REPOSITORY_README.md`](Unified_Weather_Travel_Agent_Package/docs/taap-chetna/TAAP_CHETNA_REPOSITORY_README.md) — Original Taap Chetna README (reference only)
+12. [`Unified_Weather_Travel_Agent_Package/docs/taap-chetna/SOURCE_NOTE.md`](Unified_Weather_Travel_Agent_Package/docs/taap-chetna/SOURCE_NOTE.md) — Snapshot inspection limits
+13. [`Unified_Weather_Travel_Agent_Package/docs/discovery/IMPLEMENTATION_READINESS_REPORT.md`](Unified_Weather_Travel_Agent_Package/docs/discovery/IMPLEMENTATION_READINESS_REPORT.md) — Workspace audit & readiness report
+14. [`Unified_Weather_Travel_Agent_Package/PACKAGE_MANIFEST.md`](Unified_Weather_Travel_Agent_Package/PACKAGE_MANIFEST.md) — Package file index
 
 ### 3. Engineering Foundation Standards (`docs/`)
 - **Decisions:** [`docs/decisions/README.md`](docs/decisions/README.md) & [`docs/decisions/ADR_TEMPLATE.md`](docs/decisions/ADR_TEMPLATE.md) — Pending decision register & ADR format
