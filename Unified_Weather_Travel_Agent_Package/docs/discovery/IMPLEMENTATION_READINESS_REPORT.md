@@ -1,8 +1,10 @@
 # Implementation Readiness Report — Unified Taap Chetna + Weatherise Platform
 
 **Date:** 26 December 2026  
-**Workspace Inspected:** `c:\Users\HP\OneDrive\Desktop\ayan jha`  
+**Workspace Inspected (original snapshot):** `c:\Users\HP\OneDrive\Desktop\ayan jha`  
 **Status:** Discovery / Onboarding Audit Complete — **NOT READY FOR IMPLEMENTATION** (Blocked on local repository checkout and product/architecture decisions)
+
+> **Update Note (27 December 2026):** This documentation package has since been committed to GitHub (`https://github.com/Aadityasingh0709/Ayan-Jha.git`) and is checked out as a Git repository (current active branch: `kj`). The original 26 December 2026 snapshot notes below are preserved verbatim for provenance. All core readiness blockers remain **unchanged**: neither the `taap-chetna` source repository nor any Weatherise source code is present here, and the stack, provider, and governance decisions remain unresolved.
 
 ---
 
