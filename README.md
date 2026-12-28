@@ -57,6 +57,11 @@ This repository is the **documentation and engineering foundation** for combinin
 - **Integrations:** [`docs/integrations/README.md`](docs/integrations/README.md) & [`docs/integrations/INTEGRATION_CONTRACT_TEMPLATE.md`](docs/integrations/INTEGRATION_CONTRACT_TEMPLATE.md) — Candidate provider list & contract template
 - **Environment Config:** [`docs/engineering/ENVIRONMENT_CONFIGURATION.md`](docs/engineering/ENVIRONMENT_CONFIGURATION.md) — Configuration policy (no `.env.example` until stack exists)
 - **CI & Release:** [`docs/engineering/CI_AND_RELEASE_STRATEGY.md`](docs/engineering/CI_AND_RELEASE_STRATEGY.md) — Proposed CI pipeline, quality gates & branching strategy
+- **Team Execution Plan (3-Person, Phase-Wise):**
+  - [`docs/engineering/TEAM_WORK_BREAKDOWN.md`](docs/engineering/TEAM_WORK_BREAKDOWN.md) — Strictly sequential Phase 0–6 assignments (FE / BE / ML)
+  - [`docs/engineering/TEAM_RESPONSIBILITIES.md`](docs/engineering/TEAM_RESPONSIBILITIES.md) — Ownership boundaries & RACI matrix
+  - [`docs/engineering/INTEGRATION_WORKFLOW.md`](docs/engineering/INTEGRATION_WORKFLOW.md) — Frontend ↔ Node.js Backend ↔ Python FastAPI ML integration rules
+  - [`docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md`](docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md) — Joint phase-gate sign-off template
 
 ---
 
@@ -77,7 +82,11 @@ This repository currently preserves `Unified_Weather_Travel_Agent_Package/` as s
 │   │   └── ADR_TEMPLATE.md
 │   ├── engineering/
 │   │   ├── CI_AND_RELEASE_STRATEGY.md
-│   │   └── ENVIRONMENT_CONFIGURATION.md
+│   │   ├── ENVIRONMENT_CONFIGURATION.md
+│   │   ├── INTEGRATION_WORKFLOW.md
+│   │   ├── PHASE_ACCEPTANCE_TEMPLATE.md
+│   │   ├── TEAM_RESPONSIBILITIES.md
+│   │   └── TEAM_WORK_BREAKDOWN.md
 │   ├── integrations/
 │   │   ├── README.md
 │   │   └── INTEGRATION_CONTRACT_TEMPLATE.md

@@ -17,7 +17,6 @@ This package intentionally keeps each project document separate.
 | `docs/taap-chetna/TAAP_CHETNA_INTEGRATION_ASSESSMENT.md` | Integration recommendations and capability mapping |
 | `docs/taap-chetna/TAAP_CHETNA_REPOSITORY_README.md` | Original Taap Chetna README supplied by the owner |
 | `docs/taap-chetna/SOURCE_NOTE.md` | Source and inspection limitation note |
-| `docs/discovery/IMPLEMENTATION_READINESS_REPORT.md` | Discovery audit & implementation readiness report |
 | `docs/decisions/README.md` | Decision-record pointer (see repository root `docs/decisions/`) |
 | `docs/integrations/README.md` | Integrations pointer (see repository root `docs/integrations/`) |
 | `docs/testing/README.md` | Testing pointer (see repository root `docs/testing/`) |
@@ -39,5 +38,9 @@ This package intentionally keeps each project document separate.
 | `../docs/integrations/INTEGRATION_CONTRACT_TEMPLATE.md` | Reusable external provider contract template |
 | `../docs/engineering/ENVIRONMENT_CONFIGURATION.md` | Environment & configuration policy |
 | `../docs/engineering/CI_AND_RELEASE_STRATEGY.md` | Proposed CI pipeline, quality gates & branching strategy |
+| `../docs/engineering/TEAM_WORK_BREAKDOWN.md` | 3-person strictly sequential Phase 0–6 execution plan |
+| `../docs/engineering/TEAM_RESPONSIBILITIES.md` | Ownership boundaries & RACI matrix (FE / BE / ML) |
+| `../docs/engineering/INTEGRATION_WORKFLOW.md` | FE ↔ Node.js BE ↔ Python FastAPI ML integration workflow |
+| `../docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md` | Joint phase-gate acceptance sign-off template |
 
 `PRD.md` is the Markdown version of the supplied PRD document. The original Word document is not duplicated in this Markdown-focused package.
