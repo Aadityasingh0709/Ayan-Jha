@@ -1,0 +1,67 @@
+{
+  "random_seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "near_dup_threshold": 0.9,
+  "total_rows": 691,
+  "total_groups": 662,
+  "split_counts": {
+    "train": 490,
+    "val": 101,
+    "test": 100
+  },
+  "leakage_audit": {
+    "passed": true,
+    "cross_split_group_count": 0,
+    "cross_split_conversation_count": 0,
+    "cross_split_exact_text_count": 0,
+    "cross_split_near_duplicate_count": 0
+  },
+  "class_distribution_by_split": {
+    "train": {
+      "ACTIVITY_SUGGESTION": 42,
+      "CLARIFICATION": 41,
+      "CURRENT_WEATHER": 40,
+      "DESTINATION_DISCOVERY": 40,
+      "FOLLOW_UP": 40,
+      "HEAT_RISK": 42,
+      "OUT_OF_SCOPE": 39,
+      "PACKING_ADVICE": 42,
+      "SAFETY_INFORMATION": 41,
+      "TRAVEL_WEATHER": 42,
+      "UNKNOWN": 39,
+      "WEATHER_FORECAST": 42
+    },
+    "val": {
+      "ACTIVITY_SUGGESTION": 9,
+      "CLARIFICATION": 8,
+      "CURRENT_WEATHER": 9,
+      "DESTINATION_DISCOVERY": 9,
+      "FOLLOW_UP": 9,
+      "HEAT_RISK": 9,
+      "OUT_OF_SCOPE": 8,
+      "PACKING_ADVICE": 9,
+      "SAFETY_INFORMATION": 7,
+      "TRAVEL_WEATHER": 9,
+      "UNKNOWN": 6,
+      "WEATHER_FORECAST": 9
+    },
+    "test": {
+      "ACTIVITY_SUGGESTION": 9,
+      "CLARIFICATION": 8,
+      "CURRENT_WEATHER": 9,
+      "DESTINATION_DISCOVERY": 9,
+      "FOLLOW_UP": 9,
+      "HEAT_RISK": 9,
+      "OUT_OF_SCOPE": 7,
+      "PACKING_ADVICE": 9,
+      "SAFETY_INFORMATION": 7,
+      "TRAVEL_WEATHER": 9,
+      "UNKNOWN": 6,
+      "WEATHER_FORECAST": 9
+    }
+  }
+}
