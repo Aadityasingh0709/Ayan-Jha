@@ -7,15 +7,17 @@
 ---
 
 ## Phase 1 — Intent Classification
-- **Status:** `BLOCKED` (Not started)
-- **Deliverables Checklist:** `[ ]` Intent taxonomy | `[ ]` Stratified EN/HI/Hinglish datasets | `[ ]` TF-IDF + LR/SVM code | `[ ]` Evaluation report
+- **Status:** `NEEDS REVIEW` *(Provisional pipeline implemented & tested under PO exception; NOT `PASS` until human data adjudication completes)*
+- **Deliverables Checklist:** `[x]` Intent taxonomy (`[PROPOSED]`) | `[x]` Raw candidate CSV preserved & validated | `[x]` TF-IDF + LR/SVM standalone code | `[x]` Provisional experiment report (`PROVISIONAL_SYNTHETIC_CANDIDATE_EXPERIMENT`) | `[ ]` Human-approved EN/HI/Hinglish dataset
 - **Code Review:** `[ ]` Pending
-- **Dataset Validation:** `[ ]` Verified no train/eval near-duplicate leakage & synthetic examples isolated
-- **Unit Tests:** `[ ]` Pending
+- **Dataset Validation:** `[x]` Structural validation passed (`691` rows × `29` cols, `0` malformed/missing); `[ ]` Human adjudication `PENDING`
+- **Unit Tests:** `[x]` `pytest ml/tests/test_intent_pipeline.py -v` → **`8 passed`** (`13.17s`)
 - **Integration Tests:** `N/A` (standalone module)
-- **Actual Metrics:** *Not yet measured.*
-- **Evidence References:** *None yet.*
-- **Known Limitations:** *TBD*
+- **Actual Metrics (Provisional Synthetic Only — seed 42, leakage-safe split):**
+  - `logistic_regression`: Val Acc `0.9307` / Macro F1 `0.9268`; Test Acc `0.9200` / Macro F1 `0.9258`
+  - `linear_svm`: Val Acc `0.9208` / Macro F1 `0.9165`; Test Acc `0.9200` / Macro F1 `0.9215`
+- **Evidence References:** `ml/datasets/processed/data_quality_audit_report.md`, `ml/experiments/provisional_run_2026-12-29/summary.md`, `ml/docs/MODEL_CARD.md`
+- **Known Limitations:** Trained on `LLM_GENERATED_UNREVIEWED` synthetic candidates; `35` near-duplicate pairs (`>= 90%`) and `10` repeated target-text groups grouped safely within splits.
 - **Reviewer Approval:** *Pending*
 
 ---
