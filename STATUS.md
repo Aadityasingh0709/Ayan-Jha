@@ -39,6 +39,7 @@
 | Team responsibilities & RACI | `docs/engineering/TEAM_RESPONSIBILITIES.md` | `COMPLETED` | Primary ownership; ML Developer is ML workstream owner |
 | Integration workflow | `docs/engineering/INTEGRATION_WORKFLOW.md` | `COMPLETED` | FE ↔ Node.js BE ↔ Python FastAPI ML boundaries |
 | Phase acceptance template | `docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md` | `COMPLETED` | Joint phase-gate sign-off template |
+| Dedicated ML workspace (`ml/`) | `ml/README.md`, `ml/phase_plan.md`, `ml/execution.md`, `ml/phase_verification.md` | `COMPLETED` | Directory structure & 6-phase Shakti NLP/ML roadmap (no code/models yet) |
 | Implementation readiness report | `Unified_Weather_Travel_Agent_Package/docs/discovery/IMPLEMENTATION_READINESS_REPORT.md` | `COMPLETED` | Based on workspace inspection + dated Taap Chetna snapshot |
 
 ---

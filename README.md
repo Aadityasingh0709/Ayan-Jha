@@ -57,6 +57,7 @@ This repository is the **documentation and engineering foundation** for combinin
 - **Integrations:** [`docs/integrations/README.md`](docs/integrations/README.md) & [`docs/integrations/INTEGRATION_CONTRACT_TEMPLATE.md`](docs/integrations/INTEGRATION_CONTRACT_TEMPLATE.md) — Candidate provider list & contract template
 - **Environment Config:** [`docs/engineering/ENVIRONMENT_CONFIGURATION.md`](docs/engineering/ENVIRONMENT_CONFIGURATION.md) — Configuration policy (no `.env.example` until stack exists)
 - **CI & Release:** [`docs/engineering/CI_AND_RELEASE_STRATEGY.md`](docs/engineering/CI_AND_RELEASE_STRATEGY.md) — Proposed CI pipeline, quality gates & branching strategy
+- **ML Workspace (Shakti):** [`ml/README.md`](ml/README.md), [`ml/phase_plan.md`](ml/phase_plan.md), [`ml/execution.md`](ml/execution.md), [`ml/phase_verification.md`](ml/phase_verification.md) — Domain-specific NLP/ML workspace (documentation only; not started)
 - **Team Execution Plan (3-Person, Phase-Wise):**
   - [`docs/engineering/TEAM_WORK_BREAKDOWN.md`](docs/engineering/TEAM_WORK_BREAKDOWN.md) — Strictly sequential Phase 0–6 assignments (FE / BE / ML)
   - [`docs/engineering/TEAM_RESPONSIBILITIES.md`](docs/engineering/TEAM_RESPONSIBILITIES.md) — Ownership boundaries & RACI matrix
