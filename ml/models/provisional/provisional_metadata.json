@@ -1,0 +1,45 @@
+{
+  "experiment_tag": "PROVISIONAL_SYNTHETIC_CANDIDATE_EXPERIMENT",
+  "model_version": "0.1.0-provisional",
+  "trained_at_utc": "2026-12-29T09:35:24.473515+00:00",
+  "random_seed": 42,
+  "raw_dataset": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\raw\\shakti_phase1_llm_candidates_2026-12-29.csv",
+  "split_csv": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\processed\\shakti_phase1_provisional_splits.csv",
+  "split_summary": {
+    "random_seed": 42,
+    "ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "near_dup_threshold": 0.9,
+    "total_rows": 691,
+    "total_groups": 662,
+    "split_counts": {
+      "train": 490,
+      "val": 101,
+      "test": 100
+    },
+    "leakage_audit": {
+      "passed": true,
+      "cross_split_group_count": 0,
+      "cross_split_conversation_count": 0,
+      "cross_split_exact_text_count": 0,
+      "cross_split_near_duplicate_count": 0
+    }
+  },
+  "selected_model_by_val_macro_f1": "logistic_regression",
+  "uncertainty_policy": {
+    "logistic_regression": {
+      "score_type": "predicted_probability_max",
+      "min_threshold": 0.35,
+      "note": "Unverified softmax probability on synthetic candidate data; flag is_uncertain=True if < 0.35."
+    },
+    "linear_svm": {
+      "score_type": "decision_function_margin_max",
+      "min_threshold": 0.0,
+      "note": "LinearSVC does NOT produce calibrated probabilities; uses raw decision_function margin. Flag is_uncertain=True if max margin < 0.0."
+    }
+  },
+  "warning": "PROVISIONAL ONLY: Trained on unreviewed LLM-generated candidate data. Not human-approved, not production-ready, and does not measure real-user generalization."
+}
