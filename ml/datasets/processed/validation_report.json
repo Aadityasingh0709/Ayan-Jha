@@ -1,0 +1,531 @@
+{
+  "generated_at_utc": "2026-12-29T09:35:07.187220+00:00",
+  "raw_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\raw\\shakti_phase1_llm_candidates_2026-12-29.csv",
+  "row_count": 691,
+  "column_count": 29,
+  "unique_sample_ids": 691,
+  "missing_columns": [],
+  "extra_columns": [],
+  "malformed_rows": [],
+  "duplicate_sample_ids": [],
+  "invalid_intent_mappings": [],
+  "invalid_languages": [],
+  "empty_required_fields": [],
+  "missing_context_for_i09_i10": [],
+  "exact_duplicate_full_key_count": 0,
+  "exact_duplicate_full_key_groups": {},
+  "target_text_only_duplicate_group_count": 10,
+  "target_text_only_duplicate_groups": [
+    {
+      "normalized_text": "and in the evening",
+      "language": "EN",
+      "sample_ids": [
+        "SHK_000049",
+        "SHK_000698"
+      ]
+    },
+    {
+      "normalized_text": "what about tomorrow",
+      "language": "EN",
+      "sample_ids": [
+        "SHK_000121",
+        "SHK_000193",
+        "SHK_000337"
+      ]
+    },
+    {
+      "normalized_text": "और कल का क्या",
+      "language": "HI",
+      "sample_ids": [
+        "SHK_000123",
+        "SHK_000195",
+        "SHK_000627"
+      ]
+    },
+    {
+      "normalized_text": "aur kal ka kya scene hai",
+      "language": "HINGLISH",
+      "sample_ids": [
+        "SHK_000125",
+        "SHK_000197",
+        "SHK_000341",
+        "SHK_000629"
+      ]
+    },
+    {
+      "normalized_text": "i meant saturday not friday",
+      "language": "EN",
+      "sample_ids": [
+        "SHK_000127",
+        "SHK_000199",
+        "SHK_000343"
+      ]
+    },
+    {
+      "normalized_text": "actually make it three days instead of two",
+      "language": "EN",
+      "sample_ids": [
+        "SHK_000128",
+        "SHK_000632"
+      ]
+    },
+    {
+      "normalized_text": "मेरा मतलब शनिवार था शुक्रवार नहीं।",
+      "language": "HI",
+      "sample_ids": [
+        "SHK_000129",
+        "SHK_000201"
+      ]
+    },
+    {
+      "normalized_text": "friday nahi mera matlab saturday tha",
+      "language": "HINGLISH",
+      "sample_ids": [
+        "SHK_000131",
+        "SHK_000203"
+      ]
+    },
+    {
+      "normalized_text": "and the day after",
+      "language": "EN",
+      "sample_ids": [
+        "SHK_000194",
+        "SHK_000626"
+      ]
+    },
+    {
+      "normalized_text": "aur sunday ka kya scene hai",
+      "language": "HINGLISH",
+      "sample_ids": [
+        "SHK_000485",
+        "SHK_000701"
+      ]
+    }
+  ],
+  "near_duplicate_threshold": 0.9,
+  "detected_near_duplicate_pair_count": 35,
+  "detected_near_duplicate_pairs": [
+    {
+      "sample_id_A": "SHK_000073",
+      "sample_id_B": "SHK_000145",
+      "intent_id": "I01",
+      "language": "EN",
+      "similarity": 0.9195,
+      "text_A": "What's the weather like in Chennai right now?",
+      "text_B": "What is the weather like in Kochi right now?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000145",
+      "sample_id_B": "SHK_000289",
+      "intent_id": "I01",
+      "language": "EN",
+      "similarity": 0.907,
+      "text_A": "What is the weather like in Kochi right now?",
+      "text_B": "What's the weather like in Shimla right now?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000437",
+      "sample_id_B": "SHK_000581",
+      "intent_id": "I01",
+      "language": "HINGLISH",
+      "similarity": 0.9663,
+      "text_A": "Abhi Udaipur mein weather kaisa chal raha hai?",
+      "text_B": "Abhi Jaipur mein weather kaisa chal raha hai?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000079",
+      "sample_id_B": "SHK_000295",
+      "intent_id": "I02",
+      "language": "EN",
+      "similarity": 0.9355,
+      "text_A": "Will it rain in Jaipur tomorrow?",
+      "text_B": "Will it rain in Nagpur tomorrow?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000083",
+      "sample_id_B": "SHK_000299",
+      "intent_id": "I02",
+      "language": "HINGLISH",
+      "similarity": 0.9367,
+      "text_A": "Kal Pune mein baarish hone wali hai kya?",
+      "text_B": "Kal Patna mein baarish hone wali hai kya?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000299",
+      "sample_id_B": "SHK_000587",
+      "intent_id": "I02",
+      "language": "HINGLISH",
+      "similarity": 0.9048,
+      "text_A": "Kal Patna mein baarish hone wali hai kya?",
+      "text_B": "Kal Bangalore mein baarish hone wali hai kya?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000085",
+      "sample_id_B": "SHK_000589",
+      "intent_id": "I03",
+      "language": "EN",
+      "similarity": 0.9391,
+      "text_A": "Is it safe to go for a morning walk in this heat in Nagpur?",
+      "text_B": "Is it safe to go for a morning run in this heat in Nagpur?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000103",
+      "sample_id_B": "SHK_000175",
+      "intent_id": "I06",
+      "language": "EN",
+      "similarity": 0.9091,
+      "text_A": "What outdoor activities can I do in Pune this evening?",
+      "text_B": "What outdoor activities can I do in Guwahati this evening?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000103",
+      "sample_id_B": "SHK_000607",
+      "intent_id": "I06",
+      "language": "EN",
+      "similarity": 0.9259,
+      "text_A": "What outdoor activities can I do in Pune this evening?",
+      "text_B": "What outdoor activities can I do in Mysore this evening?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000107",
+      "sample_id_B": "SHK_000611",
+      "intent_id": "I06",
+      "language": "HINGLISH",
+      "similarity": 0.9027,
+      "text_A": "Aaj shaam Hyderabad mein outdoor kya activities kar sakte hain?",
+      "text_B": "Aaj shaam Hyderabad mein outdoor kya kar sakte hain?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000049",
+      "sample_id_B": "SHK_000698",
+      "intent_id": "I09",
+      "language": "EN",
+      "similarity": 1.0,
+      "text_A": "And in the evening?",
+      "text_B": "And in the evening?",
+      "context_A": "USER: Will it be windy in Surat tomorrow morning?",
+      "context_B": "What's the temperature in Ooty right now?"
+    },
+    {
+      "sample_id_A": "SHK_000121",
+      "sample_id_B": "SHK_000193",
+      "intent_id": "I09",
+      "language": "EN",
+      "similarity": 1.0,
+      "text_A": "What about tomorrow?",
+      "text_B": "What about tomorrow?",
+      "context_A": "USER: How is the weather in Chennai today?",
+      "context_B": "USER: What is the weather in Jaipur today?"
+    },
+    {
+      "sample_id_A": "SHK_000121",
+      "sample_id_B": "SHK_000337",
+      "intent_id": "I09",
+      "language": "EN",
+      "similarity": 1.0,
+      "text_A": "What about tomorrow?",
+      "text_B": "What about tomorrow?",
+      "context_A": "USER: How is the weather in Chennai today?",
+      "context_B": "USER: How is the weather in Udaipur today?"
+    },
+    {
+      "sample_id_A": "SHK_000193",
+      "sample_id_B": "SHK_000337",
+      "intent_id": "I09",
+      "language": "EN",
+      "similarity": 1.0,
+      "text_A": "What about tomorrow?",
+      "text_B": "What about tomorrow?",
+      "context_A": "USER: What is the weather in Jaipur today?",
+      "context_B": "USER: How is the weather in Udaipur today?"
+    },
+    {
+      "sample_id_A": "SHK_000194",
+      "sample_id_B": "SHK_000626",
+      "intent_id": "I09",
+      "language": "EN",
+      "similarity": 1.0,
+      "text_A": "And the day after?",
+      "text_B": "And the day after?",
+      "context_A": "USER: Will it rain in Kochi this evening?",
+      "context_B": "USER: Will it rain in Kochi tomorrow?"
+    },
+    {
+      "sample_id_A": "SHK_000123",
+      "sample_id_B": "SHK_000195",
+      "intent_id": "I09",
+      "language": "HI",
+      "similarity": 1.0,
+      "text_A": "और कल का क्या?",
+      "text_B": "और कल का क्या?",
+      "context_A": "USER: आज लखनऊ का मौसम कैसा है?",
+      "context_B": "USER: आज जयपुर का मौसम कैसा है?"
+    },
+    {
+      "sample_id_A": "SHK_000123",
+      "sample_id_B": "SHK_000627",
+      "intent_id": "I09",
+      "language": "HI",
+      "similarity": 1.0,
+      "text_A": "और कल का क्या?",
+      "text_B": "और कल का क्या?",
+      "context_A": "USER: आज लखनऊ का मौसम कैसा है?",
+      "context_B": "USER: आज बेंगलुरु का मौसम कैसा है?"
+    },
+    {
+      "sample_id_A": "SHK_000195",
+      "sample_id_B": "SHK_000627",
+      "intent_id": "I09",
+      "language": "HI",
+      "similarity": 1.0,
+      "text_A": "और कल का क्या?",
+      "text_B": "और कल का क्या?",
+      "context_A": "USER: आज जयपुर का मौसम कैसा है?",
+      "context_B": "USER: आज बेंगलुरु का मौसम कैसा है?"
+    },
+    {
+      "sample_id_A": "SHK_000125",
+      "sample_id_B": "SHK_000197",
+      "intent_id": "I09",
+      "language": "HINGLISH",
+      "similarity": 1.0,
+      "text_A": "Aur kal ka kya scene hai?",
+      "text_B": "Aur kal ka kya scene hai?",
+      "context_A": "USER: Aaj Bangalore ka weather kaisa hai?",
+      "context_B": "USER: Aaj Jaipur ka weather kaisa hai?"
+    },
+    {
+      "sample_id_A": "SHK_000125",
+      "sample_id_B": "SHK_000341",
+      "intent_id": "I09",
+      "language": "HINGLISH",
+      "similarity": 1.0,
+      "text_A": "Aur kal ka kya scene hai?",
+      "text_B": "Aur kal ka kya scene hai?",
+      "context_A": "USER: Aaj Bangalore ka weather kaisa hai?",
+      "context_B": "USER: Aaj Kochi ka weather kaisa hai?"
+    },
+    {
+      "sample_id_A": "SHK_000125",
+      "sample_id_B": "SHK_000629",
+      "intent_id": "I09",
+      "language": "HINGLISH",
+      "similarity": 1.0,
+      "text_A": "Aur kal ka kya scene hai?",
+      "text_B": "Aur kal ka kya scene hai?",
+      "context_A": "USER: Aaj Bangalore ka weather kaisa hai?",
+      "context_B": "USER: Aaj Hyderabad ka weather kaisa hai?"
+    },
+    {
+      "sample_id_A": "SHK_000197",
+      "sample_id_B": "SHK_000341",
+      "intent_id": "I09",
+      "language": "HINGLISH",
+      "similarity": 1.0,
+      "text_A": "Aur kal ka kya scene hai?",
+      "text_B": "Aur kal ka kya scene hai?",
+      "context_A": "USER: Aaj Jaipur ka weather kaisa hai?",
+      "context_B": "USER: Aaj Kochi ka weather kaisa hai?"
+    },
+    {
+      "sample_id_A": "SHK_000197",
+      "sample_id_B": "SHK_000629",
+      "intent_id": "I09",
+      "language": "HINGLISH",
+      "similarity": 1.0,
+      "text_A": "Aur kal ka kya scene hai?",
+      "text_B": "Aur kal ka kya scene hai?",
+      "context_A": "USER: Aaj Jaipur ka weather kaisa hai?",
+      "context_B": "USER: Aaj Hyderabad ka weather kaisa hai?"
+    },
+    {
+      "sample_id_A": "SHK_000341",
+      "sample_id_B": "SHK_000629",
+      "intent_id": "I09",
+      "language": "HINGLISH",
+      "similarity": 1.0,
+      "text_A": "Aur kal ka kya scene hai?",
+      "text_B": "Aur kal ka kya scene hai?",
+      "context_A": "USER: Aaj Kochi ka weather kaisa hai?",
+      "context_B": "USER: Aaj Hyderabad ka weather kaisa hai?"
+    },
+    {
+      "sample_id_A": "SHK_000485",
+      "sample_id_B": "SHK_000701",
+      "intent_id": "I09",
+      "language": "HINGLISH",
+      "similarity": 1.0,
+      "text_A": "Aur Sunday ka kya scene hai?",
+      "text_B": "Aur Sunday ka kya scene hai?",
+      "context_A": "Jaipur mein kal baarish hogi kya?",
+      "context_B": "Kal Manali mein baarish hogi kya?"
+    },
+    {
+      "sample_id_A": "SHK_000127",
+      "sample_id_B": "SHK_000199",
+      "intent_id": "I10",
+      "language": "EN",
+      "similarity": 1.0,
+      "text_A": "I meant Saturday, not Friday.",
+      "text_B": "I meant Saturday, not Friday.",
+      "context_A": "USER: Plan weather for a two-day trip starting Friday.",
+      "context_B": "USER: Plan my trip starting Friday."
+    },
+    {
+      "sample_id_A": "SHK_000127",
+      "sample_id_B": "SHK_000343",
+      "intent_id": "I10",
+      "language": "EN",
+      "similarity": 1.0,
+      "text_A": "I meant Saturday, not Friday.",
+      "text_B": "I meant Saturday, not Friday.",
+      "context_A": "USER: Plan weather for a two-day trip starting Friday.",
+      "context_B": "USER: Plan a two-day trip starting Friday."
+    },
+    {
+      "sample_id_A": "SHK_000128",
+      "sample_id_B": "SHK_000632",
+      "intent_id": "I10",
+      "language": "EN",
+      "similarity": 1.0,
+      "text_A": "Actually make it three days instead of two.",
+      "text_B": "Actually make it three days instead of two.",
+      "context_A": "USER: What should I pack for a two-day trip to Udaipur?",
+      "context_B": "USER: Suggest a two-day itinerary for Udaipur."
+    },
+    {
+      "sample_id_A": "SHK_000199",
+      "sample_id_B": "SHK_000343",
+      "intent_id": "I10",
+      "language": "EN",
+      "similarity": 1.0,
+      "text_A": "I meant Saturday, not Friday.",
+      "text_B": "I meant Saturday, not Friday.",
+      "context_A": "USER: Plan my trip starting Friday.",
+      "context_B": "USER: Plan a two-day trip starting Friday."
+    },
+    {
+      "sample_id_A": "SHK_000129",
+      "sample_id_B": "SHK_000201",
+      "intent_id": "I10",
+      "language": "HI",
+      "similarity": 1.0,
+      "text_A": "मेरा मतलब शनिवार था, शुक्रवार नहीं।",
+      "text_B": "मेरा मतलब शनिवार था, शुक्रवार नहीं।",
+      "context_A": "USER: शुक्रवार से दो दिन की यात्रा का मौसम बताओ।",
+      "context_B": "USER: मेरी यात्रा शुक्रवार से शुरू करनी है।"
+    },
+    {
+      "sample_id_A": "SHK_000131",
+      "sample_id_B": "SHK_000203",
+      "intent_id": "I10",
+      "language": "HINGLISH",
+      "similarity": 1.0,
+      "text_A": "Friday nahi, mera matlab Saturday tha.",
+      "text_B": "Friday nahi, mera matlab Saturday tha.",
+      "context_A": "USER: Friday se trip plan karo weather ke hisaab se.",
+      "context_B": "USER: Friday se trip plan karo."
+    },
+    {
+      "sample_id_A": "SHK_000135",
+      "sample_id_B": "SHK_000207",
+      "intent_id": "I11",
+      "language": "HI",
+      "similarity": 0.9398,
+      "text_A": "मुझे फ्रांसीसी क्रांति के बारे में समझाइए।",
+      "text_B": "मुझे फ्रांसीसी क्रांति के बारे में बताइए।",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000136",
+      "sample_id_B": "SHK_000640",
+      "intent_id": "I11",
+      "language": "HI",
+      "similarity": 0.9667,
+      "text_A": "पायथन में कैलकुलेटर कैसे बनाएँ?",
+      "text_B": "पाइथन में कैलकुलेटर कैसे बनाएँ?",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000144",
+      "sample_id_B": "SHK_000648",
+      "intent_id": "I12",
+      "language": "HINGLISH",
+      "similarity": 0.913,
+      "text_A": "Pehle wala hi chahiye bas.",
+      "text_B": "Pehle wala hi chahiye.",
+      "context_A": "",
+      "context_B": ""
+    },
+    {
+      "sample_id_A": "SHK_000287",
+      "sample_id_B": "SHK_000431",
+      "intent_id": "I12",
+      "language": "HINGLISH",
+      "similarity": 0.9157,
+      "text_A": "Arre woh pehle jo bola tha wahi set kar do.",
+      "text_B": "Arre woh pehle jo bola tha na, wahi kar do.",
+      "context_A": "",
+      "context_B": ""
+    }
+  ],
+  "raw_near_duplicate_flagged_row_count": 27,
+  "status_breakdown": {
+    "NEEDS_ADJUDICATION|LLM_GENERATED_UNREVIEWED|PENDING|CANDIDATE_ONLY_NOT_APPROVED": 691
+  },
+  "language_counts": {
+    "EN": 229,
+    "HI": 231,
+    "HINGLISH": 231
+  },
+  "intent_counts": {
+    "I01:CURRENT_WEATHER": 58,
+    "I02:WEATHER_FORECAST": 60,
+    "I03:HEAT_RISK": 60,
+    "I04:TRAVEL_WEATHER": 60,
+    "I05:PACKING_ADVICE": 60,
+    "I06:ACTIVITY_SUGGESTION": 60,
+    "I07:DESTINATION_DISCOVERY": 58,
+    "I08:SAFETY_INFORMATION": 55,
+    "I09:FOLLOW_UP": 58,
+    "I10:CLARIFICATION": 57,
+    "I11:OUT_OF_SCOPE": 54,
+    "I12:UNKNOWN": 51
+  },
+  "provider_counts": {
+    "CHATGPT": 72,
+    "CLAUDE": 72,
+    "DEEPSEEK": 68,
+    "GEMINI": 142,
+    "GROK": 131,
+    "KIMI": 72,
+    "PERPLEXITY": 134
+  },
+  "stratum_count": 36,
+  "min_stratum_size": 17,
+  "max_stratum_size": 20,
+  "structural_validation_passed": true,
+  "note": "Structural validation does NOT constitute human label approval. Data remains LLM_GENERATED_UNREVIEWED."
+}
