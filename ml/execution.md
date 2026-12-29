@@ -1,51 +1,49 @@
 # Shakti ML Workstream — Live Operational Execution Record
 
-**PROJECT STATUS:** `NOT STARTED`  
+**PROJECT STATUS:** `IN PROGRESS` *(Scoped Product Owner Exception — Platform Phase 0 remains open/blocked)*  
 **ACTIVE PHASE:** `PHASE 1 — INTENT CLASSIFICATION`  
-**CURRENT TASK:** Awaiting Phase 0 repository/platform sign-off (`STATUS.md`) before starting Phase 1 implementation.  
-**CURRENT STATUS:** `BLOCKED` (Documentation workspace established; no model training or code implementation has started.)
+**CURRENT TASK:** Standalone baseline pipeline implemented & provisionally evaluated; awaiting human adjudication of candidate dataset.  
+**CURRENT STATUS:** `IN PROGRESS` / `NEEDS REVIEW` (NOT `PASS` — data remains `LLM_GENERATED_UNREVIEWED`)
 
 ---
 
 ## Work Log
 
 ### Completed Work
-- `[2026-12-29]` Established `ml/` directory structure and core planning/verification docs (`ml/README.md`, `ml/phase_plan.md`, `ml/execution.md`, `ml/phase_verification.md`).
-
-### Work In Progress
-- None.
+- `[2026-12-29]` Established `ml/` directory structure and planning docs (`ml/README.md`, `ml/phase_plan.md`, `ml/execution.md`, `ml/phase_verification.md`).
+- `[2026-12-29]` Drafted `ml/docs/INTENT_TAXONOMY.md` and `ml/docs/LABELLING_GUIDELINES.md`.
+- `[2026-12-29]` Under explicit Product Owner exception (branch `feat/shakti-phase1-intent-classifier`):
+  - Preserved raw CSV byte-for-byte at `ml/datasets/raw/shakti_phase1_llm_candidates_2026-12-29.csv` (SHA-256 `80D55D12640FCFF74F27C36603A0E35CB6EA6D3A3C84AE66E0E08A86A5CC245E`).
+  - Built isolated Python 3.13 venv (`ml/.venv`) and pinned dependencies in `ml/requirements.txt`.
+  - Implemented `ml/src/intent/` (`constants.py`, `preprocessing.py`, `validate_dataset.py`, `review_workflow.py`, `splitting.py`, `train_and_eval.py`, `predict.py`).
+  - Executed validation (`Passed=True`, `691` rows × `29` cols, `10` repeated target-text groups, `35` near-duplicate pairs `>= 90%`).
+  - Exported review-ready CSV (`ml/datasets/processed/shakti_phase1_review_ready_candidates.csv`) incorporating preliminary recommendations from `Shakti_Phase1_Pilot_180_Review.csv` while keeping **all** `human_review_decision = PENDING`.
+  - Ran `PROVISIONAL_SYNTHETIC_CANDIDATE_EXPERIMENT` (`ml/experiments/provisional_run_2026-12-29/`).
+  - Executed `pytest ml/tests/test_intent_pipeline.py -v`: **`8 passed, 10 warnings in 13.17s`**.
+  - Added `ml/docs/DATASET_CARD.md` and `ml/docs/MODEL_CARD.md`.
 
 ### Pending Work
-- Phase 1: Intent taxonomy definition, English/Hindi/Hinglish dataset curation, TF-IDF + Logistic Regression / Linear SVM training & evaluation.
-- Phase 2: Entity extraction & normalisation.
-- Phase 3: Knowledge retrieval (BM25 baseline).
-- Phase 4: Conversation state management.
-- Phase 5: Response generation engine & FastAPI contract.
-- Phase 6: End-to-end testing & evaluation.
+- Human adjudication of the 26 flagged pilot rows and remaining 511 candidate rows.
+- Re-training & independent evaluation on human-approved dataset before marking Phase 1 `PASS`.
+- Platform Phase 0 sign-off and ADR approvals (`STATUS.md`).
 
 ---
 
 ## Blockers
-1. Platform Phase 0 (`STATUS.md`) is currently `BLOCKED` on local `taap-chetna` checkout and pending ADRs (`ADR-0001`–`ADR-0004`, `ADR-0009`).
-2. No dependencies installed or Python environment locked yet (per documentation-only task rules).
+1. Candidate dataset (`691` rows) is still `LLM_GENERATED_UNREVIEWED` / `human_review_decision = PENDING`.
+2. Platform Phase 0 remains open; pending ADRs (`ADR-0001`–`ADR-0017`) remain `Proposed` / `NEEDS REVIEW`.
 
 ---
 
-## Technical Decisions
-- **Shakti Architecture:** Traditional ML + lightweight NLP + BM25 retrieval + deterministic conversation/response engine. No local LLMs, no Ollama, no hosted/paid LLM APIs, and no custom LLM training.
-- **Embeddings / Vector DB:** Deferred until BM25 baseline is evaluated in Phase 3 and a concrete retrieval gap is demonstrated.
-
----
-
-## References & Tracking (Empty Until Executed)
-
-- **Dataset References:** *None yet.*
-- **Experiment References:** *None yet.*
-- **Model Versions:** *None yet.*
-- **Test Results:** *None yet (no tests executed).*
-- **Backend Integration Dependencies:** Node.js Backend APIs for verified weather, alerts, heat-health, trips, and packing (`docs/engineering/INTEGRATION_WORKFLOW.md`).
+## References & Observed Results
+- **Dataset:** `ml/datasets/raw/shakti_phase1_llm_candidates_2026-12-29.csv` (`691` rows)
+- **Experiment:** `ml/experiments/provisional_run_2026-12-29/summary.md` & `metrics.json`
+- **Provisional Models:** `ml/models/provisional/logistic_regression_provisional.joblib`, `linear_svm_provisional.joblib` (`v0.1.0-provisional`)
+  - `logistic_regression` (Val Macro F1 `0.9268`, Val Acc `0.9307`; Test Macro F1 `0.9258`, Test Acc `0.9200`)
+  - `linear_svm` (Val Macro F1 `0.9165`, Val Acc `0.9208`; Test Macro F1 `0.9215`, Test Acc `0.9200`)
+- **Test Results:** `8/8 passed` (`pytest ml/tests/test_intent_pipeline.py -v`)
 
 ---
 
 ## Next Approved Task
-Obtain Phase 0 sign-off (`docs/engineering/PHASE_ACCEPTANCE_TEMPLATE.md`), then begin **Phase 1 — Intent Classification** (define intent taxonomy and curate labelled English/Hindi/Hinglish dataset).
+Human review of `ml/datasets/processed/shakti_phase1_review_ready_candidates.csv` and the 26 flagged pilot rows before promoting any data to approved training sets.
