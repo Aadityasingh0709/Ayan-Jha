@@ -1,0 +1,74 @@
+# ML Workspace — Shakti Conversational Intelligence
+
+This `ml/` workspace is the dedicated development area for all machine learning, lightweight NLP, retrieval, and domain-specific conversational intelligence (**Shakti**) in the **Unified Weather & Travel Platform**.
+
+> **Important:** This workspace is distinct from the original Taap Chetna repository (`https://github.com/Aadityasingh0709/taap-chetna`). Do **not** copy old Taap Chetna model weights, datasets, or files here without explicit approval and a documented reason.
+
+---
+
+## Shakti Scope & Technology Constraints
+
+Shakti is a **small, domain-specific conversational intelligence system** limited to:
+1. Weather
+2. Heat-health
+3. Travel and destination assistance
+4. Packing and activity recommendations
+
+**Non-negotiable constraints:**
+- **No** locally hosted LLMs, **no** Ollama, **no** hosted/paid LLM APIs, and **no** custom LLM training.
+- Uses traditional ML, lightweight NLP, rule/dictionary entity extraction, BM25 retrieval, deterministic conversation-state management, and template-based response generation.
+- **Integration boundary:** Frontend → Node.js Backend → Python FastAPI ML service (internal only). Shakti must never invent weather, alerts, route safety, or crowd counts; it requests verified data from the Node.js Backend.
+
+---
+
+## Six Sequential Development Phases
+
+1. **Phase 1 — Intent Classification** (EN/HI/Hinglish intents, TF-IDF, Logistic Regression & Linear SVM, out-of-domain handling)
+2. **Phase 2 — Entity Extraction** (location, destination, date, duration, activity, preferences, normalisation)
+3. **Phase 3 — Knowledge Retrieval** (trusted sources, cleaning, BM25 baseline; embeddings only if justified by evaluation)
+4. **Phase 4 — Conversation Management** (state, follow-ups, corrections, clarifications, session TTL)
+5. **Phase 5 — Response Generation Engine** (EN/HI/Hinglish templates, Backend data integration, honest unavailable states)
+6. **Phase 6 — Testing and Evaluation** (independent test sets, typos/language variants, E2E latency & correctness)
+
+---
+
+## Directory Responsibilities
+
+| Path | Purpose |
+|---|---|
+| `phase_plan.md` | Master 6-phase roadmap, tasks, deliverables, DoD, and risks |
+| `execution.md` | Live operational log (status, active phase, blockers, metrics, next task) |
+| `phase_verification.md` | Phase-gate checklist and `PASS`/`FAIL`/`BLOCKED`/`NEEDS REVIEW` sign-off |
+| `docs/` | ML design notes, intent/entity schemas, and knowledge source registry |
+| `src/intent/` | Preprocessing, TF-IDF, and intent classifiers |
+| `src/entities/` | Dictionary/rule-based entity extractors and normalisers |
+| `src/retrieval/` | Knowledge ingestion, cleaning, and BM25 retriever |
+| `src/conversation/` | Multi-turn state manager and clarification logic |
+| `src/response_engine/` | Grounded response templates and FastAPI service integration |
+| `datasets/raw/` | Original, unmodified source data |
+| `datasets/processed/` | Cleaned, stratified train/validation splits |
+| `datasets/synthetic/` | Reviewed synthetic variations (never used as factual evidence) |
+| `datasets/evaluation/` | Independent held-out test sets (zero leakage) |
+| `models/` | Serialized model artifacts and metadata |
+| `experiments/` | Evaluation logs, error analysis, and latency benchmarks |
+| `tests/` | Unit, contract, and grounding tests |
+
+---
+
+## Candidate Technologies (Not Yet Approved Dependencies)
+
+Python, pandas, NumPy, scikit-learn (TF-IDF, Logistic Regression, Linear SVM), BM25, lightweight NLP/rules, FastAPI, and PostgreSQL (or approved DB). Do not install dependencies or introduce embeddings/vector DBs until justified by Phase 3 BM25 evaluation.
+
+---
+
+## How to Read & Progress
+
+1. Read [`phase_plan.md`](phase_plan.md) for the roadmap.
+2. Check [`execution.md`](execution.md) for the current active phase and blockers.
+3. Verify gate status in [`phase_verification.md`](phase_verification.md).
+4. **Rule:** Never start Phase `N+1` until Phase `N` is marked `PASS` with real executed test evidence.
+
+## Instructions for Future AI Coding Agents
+
+- Read root [`AGENTS.md`](../AGENTS.md) and [`STATUS.md`](../STATUS.md) first.
+- Never fabricate datasets, metrics, or test results; never leak evaluation data; never expose ML endpoints directly to frontend clients.
