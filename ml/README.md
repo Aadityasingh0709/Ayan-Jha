@@ -69,17 +69,11 @@ Python, pandas, NumPy, scikit-learn (TF-IDF, Logistic Regression, Linear SVM), B
 4. Read [`PHASE1_PRODUCT_OWNER_ACCEPTANCE.md`](docs/PHASE1_PRODUCT_OWNER_ACCEPTANCE.md) for the Phase 1 data/evaluation acceptance boundary.
 5. **Rule:** Never start Phase `N+1` until Phase `N` is marked `PASS` with real executed test evidence.
 
-Phase 1 is currently marked `COMPLETED` as a development engineering milestone.
-Its synthetic-candidate evaluation and bulk dataset attestation do not constitute
-real-user validation or production readiness.
+Phase 1 (Intent Classification) is `COMPLETED` (`PASS`) as a development engineering milestone (`logistic_regression` v1.0.0). Its synthetic-candidate evaluation and bulk dataset attestation do not constitute real-user validation or production readiness.
 
-Phase 2 entity extraction is `IN PROGRESS`. The annotation-ready candidate
-dataset is separate from reviewed and evaluation datasets and is not yet
-evaluation-ready.
+Phase 2 (Entity Extraction) is `COMPLETED` (`rules_based_entity_extractor_v1.0.0`). The reviewed Phase 2 dataset (`ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv`, 967 records, Approval ID `PH2-a6fb7da7-c768-4438-9c63-8904d150651e`) was approved via Product Owner bulk attestation (`OWNER_BULK_ATTESTATION`), not independent row-by-row human verification. The original candidate dataset (`ml/datasets/phase2/shakti_phase2_annotation_ready_candidates.csv`) remains unchanged, and the reported 100% evaluation scores reflect internal consistency and regression integrity — not independent real-world extraction accuracy.
 
-The reviewed Phase 2 dataset has been created through Product Owner bulk
-attestation for all 967 records. This is administrative approval, not
-independent row-by-row human verification.
+Phase 3 (Knowledge Retrieval) is **NOT STARTED** and awaits separate Product Owner authorisation.
 
 ## Instructions for Future AI Coding Agents
 

@@ -1,7 +1,7 @@
 {
   "evaluated_at_utc": "2026-12-29T15:08:49.261417+00:00",
   "implementation": "rules_based_entity_extractor_v1.0.0",
-  "reviewed_dataset": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase2\\shakti_phase2_reviewed_candidates.csv",
+  "reviewed_dataset": "ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv",
   "reviewed_dataset_sha256": "FB54A8B1EF070DA15FBB879E623B028058F17305CC4CF57AE901183716B0A7CF",
   "bulk_approval_id": "PH2-a6fb7da7-c768-4438-9c63-8904d150651e",
   "reference_datetime": "2026-12-29T00:00:00",

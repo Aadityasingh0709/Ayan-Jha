@@ -3,8 +3,8 @@
   "model_version": "0.1.0-provisional",
   "trained_at_utc": "2026-12-29T09:35:24.473515+00:00",
   "random_seed": 42,
-  "raw_dataset": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\raw\\shakti_phase1_llm_candidates_2026-12-29.csv",
-  "split_csv": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\processed\\shakti_phase1_provisional_splits.csv",
+  "raw_dataset": "ml/datasets/raw/shakti_phase1_llm_candidates_2026-12-29.csv",
+  "split_csv": "ml/datasets/processed/shakti_phase1_provisional_splits.csv",
   "split_summary": {
     "random_seed": 42,
     "ratios": {

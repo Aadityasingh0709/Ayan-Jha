@@ -8,7 +8,7 @@
 
 ---
 
-## Phase 1 — Intent Classification
+## Phase 1 — Intent Classification (`COMPLETED` — Owner Bulk Attestation)
 
 ### Objective
 Classify incoming English, Hindi, and Hinglish user queries into supported Shakti domain intents and reliably reject/route unknown or out-of-domain queries.
@@ -52,7 +52,7 @@ Classify incoming English, Hindi, and Hinglish user queries into supported Shakt
 
 ---
 
-## Phase 2 — Entity Extraction
+## Phase 2 — Entity Extraction (`COMPLETED` — Owner Bulk Attestation)
 
 ### Objective
 Extract and normalise structured entities (location, destination, date, duration, activity, preferences) from English, Hindi, and Hinglish queries.
@@ -91,7 +91,7 @@ Extract and normalise structured entities (location, destination, date, duration
 
 ---
 
-## Phase 3 — Knowledge Retrieval
+## Phase 3 — Knowledge Retrieval (`NOT STARTED` — Awaiting Separate Authorisation)
 
 ### Objective
 Retrieve relevant, source-grounded knowledge snippets for weather, heat-health, travel, packing, and safety using BM25 as the initial baseline.

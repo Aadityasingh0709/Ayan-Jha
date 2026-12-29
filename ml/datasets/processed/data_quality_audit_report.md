@@ -1,7 +1,7 @@
 # Shakti Phase 1 — Candidate Dataset Validation & Quality Audit
 
 - **Generated (UTC):** `2026-12-29T09:35:07.187220+00:00`
-- **Raw file:** `C:\Users\HP\OneDrive\Desktop\ayan jha\ml\datasets\raw\shakti_phase1_llm_candidates_2026-12-29.csv`
+- **Raw file:** `ml/datasets/raw/shakti_phase1_llm_candidates_2026-12-29.csv`
 - **Rows / Columns:** `691` rows × `29` columns
 - **Unique `sample_id`s:** `691`
 - **Structural Validation Passed:** `True`

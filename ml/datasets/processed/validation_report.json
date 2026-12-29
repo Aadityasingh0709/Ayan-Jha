@@ -1,6 +1,6 @@
 {
   "generated_at_utc": "2026-12-29T09:35:07.187220+00:00",
-  "raw_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\raw\\shakti_phase1_llm_candidates_2026-12-29.csv",
+  "raw_path": "ml/datasets/raw/shakti_phase1_llm_candidates_2026-12-29.csv",
   "row_count": 691,
   "column_count": 29,
   "unique_sample_ids": 691,

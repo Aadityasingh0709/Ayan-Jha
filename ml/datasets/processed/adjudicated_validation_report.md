@@ -1,7 +1,7 @@
 # Shakti Phase 1 — Adjudicated Dataset Validation Report
 
 - **Validated (UTC):** `2026-12-29T09:43:38.265186+00:00`
-- **Adjudicated CSV:** `C:\Users\HP\OneDrive\Desktop\ayan jha\ml\datasets\processed\shakti_phase1_adjudicated_2026-12-29.csv`
+- **Adjudicated CSV:** `ml/datasets/processed/shakti_phase1_adjudicated_2026-12-29.csv`
 - **Adjudicated SHA-256:** `9811D9F30E7A79C80D7B5BA9E7434028B1A1823A5A1A46F18AB48194DAD04D3A`
 - **Raw CSV SHA-256 (unchanged):** `80D55D12640FCFF74F27C36603A0E35CB6EA6D3A3C84AE66E0E08A86A5CC245E`
 - **Total Records:** `691` (`691` unique `sample_id`s)
