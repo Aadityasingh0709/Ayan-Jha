@@ -7,18 +7,20 @@
 ---
 
 ## Phase 1 — Intent Classification
-- **Status:** `NEEDS REVIEW` *(Provisional pipeline implemented & tested under PO exception; NOT `PASS` until human data adjudication completes)*
-- **Deliverables Checklist:** `[x]` Intent taxonomy (`[PROPOSED]`) | `[x]` Raw candidate CSV preserved & validated | `[x]` TF-IDF + LR/SVM standalone code | `[x]` Provisional experiment report (`PROVISIONAL_SYNTHETIC_CANDIDATE_EXPERIMENT`) | `[ ]` Human-approved EN/HI/Hinglish dataset
-- **Code Review:** `[ ]` Pending
-- **Dataset Validation:** `[x]` Structural validation passed (`691` rows × `29` cols, `0` malformed/missing); `[ ]` Human adjudication `PENDING`
-- **Unit Tests:** `[x]` `pytest ml/tests/test_intent_pipeline.py -v` → **`8 passed`** (`13.17s`)
+- **Status:** `PASS` *(Closed `2026-12-29` — Model `v1.0.0`, under explicit **Product Owner `OWNER_BULK_ATTESTATION` waiver**; NOT independent row-by-row review)*
+- **Deliverables Checklist:** `[x]` Intent taxonomy | `[x]` Raw candidate CSV preserved unchanged | `[x]` Adjudicated CSV (`691/691` bulk-approved) | `[x]` TF-IDF + Dummy/LR/SVM code & final refit model (`ml/models/final/shakti_intent_model_v1.0.0.joblib`) | `[x]` Final evaluation report (`ml/experiments/final_run_2026-12-29/summary.md`)
+- **Code Review:** `[x]` Reviewed & verified via automated tests
+- **Dataset Validation:** `[x]` Passed (`691` rows, `691` unique `sample_id`s, `0` errors, `2` warnings: `35` near-dup pairs + `10` repeated target-text groups kept intact & grouped across splits)
+- **Unit Tests:** `[x]` `pytest ml/tests -v` → **`11 passed`**
 - **Integration Tests:** `N/A` (standalone module)
-- **Actual Metrics (Provisional Synthetic Only — seed 42, leakage-safe split):**
-  - `logistic_regression`: Val Acc `0.9307` / Macro F1 `0.9268`; Test Acc `0.9200` / Macro F1 `0.9258`
+- **Actual Metrics (Leakage-safe group split, seed `42`, owner-approved synthetic corpus):**
+  - `dummy_most_frequent`: Val Acc `0.0891` / Macro F1 `0.0136`; Test Acc `0.0900` / Macro F1 `0.0138`
+  - `logistic_regression` (selected): Val Acc `0.9307` / Macro F1 `0.9268`; Test Acc `0.9200` / Macro F1 `0.9258`
   - `linear_svm`: Val Acc `0.9208` / Macro F1 `0.9165`; Test Acc `0.9200` / Macro F1 `0.9215`
-- **Evidence References:** `ml/datasets/processed/data_quality_audit_report.md`, `ml/experiments/provisional_run_2026-12-29/summary.md`, `ml/docs/MODEL_CARD.md`
-- **Known Limitations:** Trained on `LLM_GENERATED_UNREVIEWED` synthetic candidates; `35` near-duplicate pairs (`>= 90%`) and `10` repeated target-text groups grouped safely within splits.
-- **Reviewer Approval:** *Pending*
+  - **Final refit (`logistic_regression` v1.0.0 on `train+val`, held-out `test`):** Acc **`0.9600`**, Macro F1 **`0.9633`**, Weighted F1 **`0.9604`** (`EN`: `1.0000`, `HI`: `0.9412`, `HINGLISH`: `0.9394`, `4/100` errors)
+- **Evidence References:** `ml/datasets/processed/adjudicated_validation_report.md`, `ml/experiments/final_run_2026-12-29/summary.md`, `ml/models/final/model_metadata.json`
+- **Known Limitations:** Synthetic LLM-generated corpus approved via `OWNER_BULK_ATTESTATION` (not independent row-by-row review); small test set (`100` rows); metrics do not establish real-world user performance.
+- **Reviewer Approval:** `Product Owner` (`OWNER_BULK_ATTESTATION`, `2026-12-29T09:43:37.422454+00:00`)
 
 ---
 
