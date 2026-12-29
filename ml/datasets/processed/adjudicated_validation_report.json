@@ -1,0 +1,55 @@
+{
+  "validated_at_utc": "2026-12-29T09:43:38.265186+00:00",
+  "adjudicated_csv": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\processed\\shakti_phase1_adjudicated_2026-12-29.csv",
+  "adjudicated_sha256": "9811D9F30E7A79C80D7B5BA9E7434028B1A1823A5A1A46F18AB48194DAD04D3A",
+  "raw_csv": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\raw\\shakti_phase1_llm_candidates_2026-12-29.csv",
+  "raw_sha256": "80D55D12640FCFF74F27C36603A0E35CB6EA6D3A3C84AE66E0E08A86A5CC245E",
+  "total_records": 691,
+  "column_count": 33,
+  "unique_sample_ids": 691,
+  "intent_counts": {
+    "I01:CURRENT_WEATHER": 58,
+    "I02:WEATHER_FORECAST": 60,
+    "I03:HEAT_RISK": 60,
+    "I04:TRAVEL_WEATHER": 60,
+    "I05:PACKING_ADVICE": 60,
+    "I06:ACTIVITY_SUGGESTION": 60,
+    "I07:DESTINATION_DISCOVERY": 58,
+    "I08:SAFETY_INFORMATION": 55,
+    "I09:FOLLOW_UP": 58,
+    "I10:CLARIFICATION": 57,
+    "I11:OUT_OF_SCOPE": 54,
+    "I12:UNKNOWN": 51
+  },
+  "language_counts": {
+    "EN": 229,
+    "HI": 231,
+    "HINGLISH": 231
+  },
+  "provider_counts": {
+    "CHATGPT": 72,
+    "CLAUDE": 72,
+    "DEEPSEEK": 68,
+    "GEMINI": 142,
+    "GROK": 131,
+    "KIMI": 72,
+    "PERPLEXITY": 134
+  },
+  "adjudication_verified_count": 691,
+  "near_duplicate_pair_count": 35,
+  "repeated_target_text_group_count": 10,
+  "error_count": 0,
+  "errors": [],
+  "warning_count": 2,
+  "warnings": [
+    {
+      "type": "NEAR_DUPLICATE_PAIRS_RETAINED",
+      "detail": "35 near-duplicate pairs (>=90% similarity) retained and grouped during split."
+    },
+    {
+      "type": "REPEATED_TARGET_TEXT_GROUPS",
+      "detail": "10 groups share identical target text across contexts; grouped during split."
+    }
+  ],
+  "validation_passed": true
+}
