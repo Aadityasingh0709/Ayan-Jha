@@ -1,9 +1,11 @@
 # Shakti ML Workstream — Live Operational Execution Record
 
-**PROJECT STATUS:** `SHAKTI ML PHASE 1 COMPLETED — PRODUCT OWNER ACCEPTED WITH DOCUMENTED LIMITATIONS` *(Platform Phase 0 remains open/blocked)*
-**ACTIVE PHASE:** `PHASE 1 — INTENT CLASSIFICATION` (`COMPLETED`)
-**COMPLETED MODEL VERSION:** `v1.0.0` (`logistic_regression`, `ml/models/final/shakti_intent_model_v1.0.0.joblib`)  
-**COMPLETION DATE:** `2026-12-29`
+**PROJECT STATUS:** `SHAKTI ML PHASE 2 COMPLETED — PHASE 3 AWAITING AUTHORISATION` *(Platform Phase 0 remains open/blocked)*
+**ACTIVE PHASE:** `PHASE 2 — ENTITY EXTRACTION` (`COMPLETED`)
+**PHASE 2 IMPLEMENTATION / VERSION:** `rules_based_entity_extractor_v1.0.0` (`ml/src/entities/extractor.py`)
+**PHASE 2 COMPLETION DATE:** `2026-12-29`
+**PHASE 2 FINAL DATASET:** `ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv` (`967` records, SHA-256 `FB54A8B1EF070DA15FBB879E623B028058F17305CC4CF57AE901183716B0A7CF`)
+**PHASE 2 APPROVAL:** `Product Owner` (`OWNER_BULK_ATTESTATION`, Approval ID `PH2-a6fb7da7-c768-4438-9c63-8904d150651e`, `2026-12-29T15:01:37.529392+00:00`)
 
 > **Governance Disclosure:** Dataset approval (`691/691` rows) was performed via **Product Owner bulk attestation (`OWNER_BULK_ATTESTATION`)** at `2026-12-29T09:43:37.422454+00:00` — **not** independent row-by-row human review. Platform-wide Phase 0 and pending platform ADRs remain unchanged.
 
@@ -27,12 +29,17 @@
 - `[2026-12-29]` Added explicit malformed-input handling that avoids mislabeling gibberish as `OUT_OF_SCOPE`.
 - `[2026-12-29]` Removed pandas dtype warnings and regenerated the final model with the scikit-learn-supported configuration.
 - `[2026-12-29]` Executed full pytest suite (`ml/tests/`) after remediation.
+- `[2026-12-29]` Created a separate 967-record Phase 2 reviewed dataset (`ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv`, SHA-256 `FB54A8B1EF070DA15FBB879E623B028058F17305CC4CF57AE901183716B0A7CF`) through Product Owner bulk attestation (`PH2-a6fb7da7-c768-4438-9c63-8904d150651e`). Candidate dataset remains unchanged (SHA-256 `C0EAC84BF8C87F1F56E74EDEF4C87180786CB0CAEDC891605CD1404B1CE72FB1`).
+- `[2026-12-29]` Executed Phase 2 leakage-safe group evaluation (`ml/experiments/phase2_eval_2026-12-29/summary.md`): `dev=774`, `test=193` (`752` groups, `0` cross-split leaks); held-out test micro P/R/F1 `1.0000`/`1.0000`/`1.0000` (`TP=209, FP=0, FN=0`); full 967-row regression P/R/F1 `1.0000`/`1.0000`/`1.0000`.
+- `[2026-12-29]` Verified Phase 1 + Phase 2 automated test suite: `pytest ml/tests -v` → **`22 passed in 12.07s`** (Phase 1 model unmodified).
+- `[2026-12-29]` Closed **Phase 2 — Entity Extraction** as `COMPLETED` under explicit Product Owner bulk attestation.
 
 ### Known Limitations & Accepted Risks
-- Dataset is a **synthetic LLM-generated candidate corpus** approved by owner bulk attestation — metrics do not establish real-user generalisation.
+- Phase 1 & Phase 2 datasets are **synthetic LLM-generated candidate corpora** approved via owner bulk attestation — **not** independent row-by-row human verification, and metrics do not establish real-world user performance.
+- Phase 2 entity spans were seeded by the deterministic rules-based baseline; evaluation confirms internal consistency, span offsets, context-aware resolution, and leakage-safe regression, not independent real-world extraction accuracy.
 - Independent real-user evaluation and production-like multilingual validation remain deferred to pre-production work.
-- Held-out test set has `100` examples (`~8–9` per intent, `~33–34` per language); single-example flips noticeably shift per-class F1.
-- `35` near-duplicate pairs (`>= 90%`) and `10` repeated target-text groups were retained and grouped strictly within the same split.
+- Held-out Phase 1 test set has `100` examples (`~8–9` per intent, `~33–34` per language); single-example flips noticeably shift per-class F1.
+- `35` Phase 1 near-duplicate pairs (`>= 90%`) and `10` repeated target-text groups were retained and grouped strictly within the same split.
 
 ### Next Approved Task
-Await Product Owner approval before starting **Phase 2 — Entity Extraction**.
+**Phase 3 — Knowledge Retrieval** is **NOT STARTED** and awaits separate Product Owner authorisation.

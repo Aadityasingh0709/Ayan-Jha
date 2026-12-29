@@ -1,0 +1,246 @@
+{
+  "evaluated_at_utc": "2026-12-29T15:08:49.261417+00:00",
+  "implementation": "rules_based_entity_extractor_v1.0.0",
+  "reviewed_dataset": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase2\\shakti_phase2_reviewed_candidates.csv",
+  "reviewed_dataset_sha256": "FB54A8B1EF070DA15FBB879E623B028058F17305CC4CF57AE901183716B0A7CF",
+  "bulk_approval_id": "PH2-a6fb7da7-c768-4438-9c63-8904d150651e",
+  "reference_datetime": "2026-12-29T00:00:00",
+  "timezone": "Asia/Kolkata",
+  "split_summary": {
+    "random_seed": 42,
+    "total_rows": 967,
+    "total_groups": 752,
+    "dev_rows": 774,
+    "test_rows": 193,
+    "cross_split_conversation_leaks": 0,
+    "cross_split_exact_text_leaks": 0,
+    "leakage_audit_passed": true
+  },
+  "held_out_test_evaluation": {
+    "row_count": 193,
+    "micro": {
+      "tp": 209,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "by_entity_type": {
+      "E01": {
+        "tp": 64,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E02": {
+        "tp": 43,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E03": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E04": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E05": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E06": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E07": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E08": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E09": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "by_language": {
+      "EN": {
+        "tp": 95,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "HI": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "HINGLISH": {
+        "tp": 74,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "mismatch_row_count": 0,
+    "sample_mismatches": []
+  },
+  "full_dataset_regression_check": {
+    "row_count": 967,
+    "micro": {
+      "tp": 926,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "by_entity_type": {
+      "E01": {
+        "tp": 245,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E02": {
+        "tp": 176,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E03": {
+        "tp": 66,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E04": {
+        "tp": 147,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E05": {
+        "tp": 136,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E06": {
+        "tp": 43,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E07": {
+        "tp": 59,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E08": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "E09": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "by_language": {
+      "EN": {
+        "tp": 415,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "HI": {
+        "tp": 235,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "HINGLISH": {
+        "tp": 276,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "mismatch_row_count": 0,
+    "sample_mismatches": []
+  },
+  "important_limitation": "Candidate entity spans were seeded by the deterministic rules-based extractor and approved via Product Owner bulk attestation (OWNER_BULK_ATTESTATION), not independently human-annotated. Therefore these metrics verify schema integrity, span alignment, context-aware consistency, and leakage-safe regression — NOT independent real-world extraction accuracy."
+}

@@ -28,16 +28,19 @@
 ---
 
 ## Phase 2 — Entity Extraction
-- **Status:** `BLOCKED` (Locked until Phase 1 `PASS`)
-- **Deliverables Checklist:** `[ ]` Entity schema | `[ ]` Rule/dictionary extractors | `[ ]` Normalisers | `[ ]` Annotated eval set
-- **Code Review:** `[ ]` Pending
-- **Dataset Validation:** `[ ]` Pending
-- **Unit Tests:** `[ ]` Pending
-- **Integration Tests:** `[ ]` Schema compatibility with Backend
-- **Actual Metrics:** *Not yet measured.*
-- **Evidence References:** *None yet.*
-- **Known Limitations:** *TBD*
-- **Reviewer Approval:** *Pending*
+- **Status:** `COMPLETED` *(Closed `2026-12-29` — `rules_based_entity_extractor_v1.0.0`, under explicit **Product Owner `OWNER_BULK_ATTESTATION`**; NOT independent row-by-row human annotation)*
+- **Deliverables Checklist:** `[x]` Entity schema (`E01`–`E09`) | `[x]` Rule/dictionary extractors (`EN`/`HI`/`HINGLISH`) | `[x]` Normalisers & relative-date/context resolution | `[x]` Bulk-attested reviewed dataset (`967/967`) | `[x]` Leakage-safe evaluation (`ml/experiments/phase2_eval_2026-12-29/summary.md`)
+- **Code Review:** `[x]` Verified via automated test suite & Phase 1 integration tests
+- **Dataset Validation:** `[x]` Passed (`967` rows, `967/967` approved & linked, `0` omitted, candidate CSV unchanged SHA-256 `C0EAC84BF8C87F1F56E74EDEF4C87180786CB0CAEDC891605CD1404B1CE72FB1`; reviewed CSV `ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv` SHA-256 `FB54A8B1EF070DA15FBB879E623B028058F17305CC4CF57AE901183716B0A7CF`)
+- **Unit Tests:** `[x]` `pytest ml/tests -v` → **`22 passed in 12.07s`**
+- **Integration Tests:** `[x]` Phase 1 `IntentPredictor` → Phase 2 `extract_entities()` verified without modifying Phase 1 model
+- **Actual Metrics (Leakage-safe group split, seed `42`, `dev=774` / `test=193`, `752` groups, `0` leaks):**
+  - Held-out test micro: Precision `1.0000`, Recall `1.0000`, F1 `1.0000` (`TP=209, FP=0, FN=0`)
+  - By language: `EN` (`95/0/0`), `HI` (`40/0/0`), `HINGLISH` (`74/0/0`)
+  - Full 967-row regression: Precision `1.0000`, Recall `1.0000`, F1 `1.0000` (`mismatch_rows=0`)
+- **Evidence References:** `ml/datasets/phase2/shakti_phase2_bulk_attestation_audit.md`, `ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv`, `ml/experiments/phase2_eval_2026-12-29/summary.md`
+- **Known Limitations:** Candidate entity spans were seeded by the deterministic rules-based extractor and approved via `OWNER_BULK_ATTESTATION` (not independent row-by-row human verification). Metrics verify internal consistency, span alignment, context-aware resolution, and leakage-safe regression — **not** independent real-world extraction accuracy. Independent human-annotated evaluation is deferred to pre-production.
+- **Reviewer Approval:** `Product Owner` (`OWNER_BULK_ATTESTATION`, Approval ID `PH2-a6fb7da7-c768-4438-9c63-8904d150651e`, `2026-12-29T15:01:37.529392+00:00`)
 
 ---
 

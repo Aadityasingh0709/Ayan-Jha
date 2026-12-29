@@ -73,6 +73,14 @@ Phase 1 is currently marked `COMPLETED` as a development engineering milestone.
 Its synthetic-candidate evaluation and bulk dataset attestation do not constitute
 real-user validation or production readiness.
 
+Phase 2 entity extraction is `IN PROGRESS`. The annotation-ready candidate
+dataset is separate from reviewed and evaluation datasets and is not yet
+evaluation-ready.
+
+The reviewed Phase 2 dataset has been created through Product Owner bulk
+attestation for all 967 records. This is administrative approval, not
+independent row-by-row human verification.
+
 ## Instructions for Future AI Coding Agents
 
 - Read root [`AGENTS.md`](../AGENTS.md) and [`STATUS.md`](../STATUS.md) first.

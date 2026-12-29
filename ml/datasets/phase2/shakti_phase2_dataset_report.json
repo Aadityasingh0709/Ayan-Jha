@@ -1,0 +1,28 @@
+{
+  "path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase2\\shakti_phase2_annotation_ready_candidates.csv",
+  "sha256": "C0EAC84BF8C87F1F56E74EDEF4C87180786CB0CAEDC891605CD1404B1CE72FB1",
+  "row_count": 967,
+  "language_counts": {
+    "EN": 349,
+    "HI": 315,
+    "HINGLISH": 303
+  },
+  "entity_category_counts": {
+    "E01": 221,
+    "E02": 175,
+    "E03": 66,
+    "E04": 147,
+    "E05": 110,
+    "E06": 43,
+    "E07": 47,
+    "E08": 30,
+    "E09": 24
+  },
+  "review_status_counts": {
+    "UNREVIEWED": 967
+  },
+  "source_dataset_counts": {
+    "PHASE1_RAW_USER_MESSAGES": 691,
+    "PHASE2_GENERATED_CANDIDATE": 276
+  }
+}
