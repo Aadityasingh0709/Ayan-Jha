@@ -1,0 +1,3993 @@
+{
+  "metadata": {
+    "model_name": "logistic_regression",
+    "model_version": "1.0.0",
+    "artifact_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\models\\final\\shakti_intent_model_v1.0.0.joblib",
+    "trained_at_utc": "2026-12-29T09:43:45.298610+00:00",
+    "random_seed": 42,
+    "training_dataset": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\processed\\shakti_phase1_adjudicated_2026-12-29.csv",
+    "training_dataset_sha256": "9811D9F30E7A79C80D7B5BA9E7434028B1A1823A5A1A46F18AB48194DAD04D3A",
+    "adjudication_disclosure": {
+      "reviewer": "Product Owner",
+      "method": "OWNER_BULK_ATTESTATION",
+      "note": "Owner bulk attestation on LLM-generated candidate corpus; not independent row-by-row review or real-user data."
+    },
+    "label_mapping": [
+      "CURRENT_WEATHER",
+      "WEATHER_FORECAST",
+      "HEAT_RISK",
+      "TRAVEL_WEATHER",
+      "PACKING_ADVICE",
+      "ACTIVITY_SUGGESTION",
+      "DESTINATION_DISCOVERY",
+      "SAFETY_INFORMATION",
+      "FOLLOW_UP",
+      "CLARIFICATION",
+      "OUT_OF_SCOPE",
+      "UNKNOWN"
+    ],
+    "library_versions": {
+      "python": "3.13.5",
+      "scikit_learn": "1.10.0",
+      "pandas": "3.1.2",
+      "numpy": "2.6.0",
+      "joblib": "1.6.0"
+    },
+    "hyperparameters": {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_wb_ngram_range": [
+        3,
+        5
+      ],
+      "sublinear_tf": true,
+      "alpha": 0.25,
+      "max_iter": 2000,
+      "class_weight": "balanced",
+      "random_state": 42
+    },
+    "split_summary": {
+      "random_seed": 42,
+      "ratios": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "near_dup_threshold": 0.9,
+      "total_rows": 691,
+      "total_groups": 662,
+      "split_counts": {
+        "train": 490,
+        "val": 101,
+        "test": 100
+      },
+      "leakage_audit": {
+        "passed": true,
+        "cross_split_group_count": 0,
+        "cross_split_conversation_count": 0,
+        "cross_split_exact_text_count": 0,
+        "cross_split_near_duplicate_count": 0
+      },
+      "class_distribution_by_split": {
+        "train": {
+          "ACTIVITY_SUGGESTION": 42,
+          "CLARIFICATION": 41,
+          "CURRENT_WEATHER": 40,
+          "DESTINATION_DISCOVERY": 40,
+          "FOLLOW_UP": 40,
+          "HEAT_RISK": 42,
+          "OUT_OF_SCOPE": 39,
+          "PACKING_ADVICE": 42,
+          "SAFETY_INFORMATION": 41,
+          "TRAVEL_WEATHER": 42,
+          "UNKNOWN": 39,
+          "WEATHER_FORECAST": 42
+        },
+        "val": {
+          "ACTIVITY_SUGGESTION": 9,
+          "CLARIFICATION": 8,
+          "CURRENT_WEATHER": 9,
+          "DESTINATION_DISCOVERY": 9,
+          "FOLLOW_UP": 9,
+          "HEAT_RISK": 9,
+          "OUT_OF_SCOPE": 8,
+          "PACKING_ADVICE": 9,
+          "SAFETY_INFORMATION": 7,
+          "TRAVEL_WEATHER": 9,
+          "UNKNOWN": 6,
+          "WEATHER_FORECAST": 9
+        },
+        "test": {
+          "ACTIVITY_SUGGESTION": 9,
+          "CLARIFICATION": 8,
+          "CURRENT_WEATHER": 9,
+          "DESTINATION_DISCOVERY": 9,
+          "FOLLOW_UP": 9,
+          "HEAT_RISK": 9,
+          "OUT_OF_SCOPE": 7,
+          "PACKING_ADVICE": 9,
+          "SAFETY_INFORMATION": 7,
+          "TRAVEL_WEATHER": 9,
+          "UNKNOWN": 6,
+          "WEATHER_FORECAST": 9
+        }
+      }
+    },
+    "uncertainty_policy": {
+      "score_type": "predicted_probability_max",
+      "min_threshold": 0.35,
+      "note": "Unverified softmax probability; abstain/flag is_uncertain=True if below threshold."
+    },
+    "final_test_metrics_after_trainval_refit": {
+      "accuracy": 0.96,
+      "macro_f1": 0.9633,
+      "weighted_f1": 0.9604,
+      "error_count": 4,
+      "count": 100
+    },
+    "uncertainty_summary_on_test": {
+      "score_type": "predicted_probability_max",
+      "abstention_threshold": 0.35,
+      "test_score_min": 0.1803,
+      "test_score_median": 0.7034,
+      "test_score_mean": 0.6448,
+      "test_score_max": 0.9228,
+      "test_uncertain_count": 14,
+      "test_total_count": 100
+    }
+  },
+  "candidate_comparison": {
+    "dummy_most_frequent": {
+      "val": {
+        "count": 101,
+        "accuracy": 0.0891,
+        "macro_f1": 0.0136,
+        "weighted_f1": 0.0146,
+        "per_class": {
+          "CURRENT_WEATHER": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "WEATHER_FORECAST": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "HEAT_RISK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "TRAVEL_WEATHER": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "PACKING_ADVICE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "ACTIVITY_SUGGESTION": {
+            "precision": 0.0891089108910891,
+            "recall": 1.0,
+            "f1-score": 0.16363636363636364,
+            "support": 9.0
+          },
+          "DESTINATION_DISCOVERY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "SAFETY_INFORMATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 7.0
+          },
+          "FOLLOW_UP": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "CLARIFICATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "UNKNOWN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 6.0
+          },
+          "accuracy": 0.0891089108910891,
+          "macro avg": {
+            "precision": 0.007425742574257425,
+            "recall": 0.08333333333333333,
+            "f1-score": 0.013636363636363636,
+            "support": 101.0
+          },
+          "weighted avg": {
+            "precision": 0.007940398000196058,
+            "recall": 0.0891089108910891,
+            "f1-score": 0.014581458145814581,
+            "support": 101.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "CURRENT_WEATHER",
+          "WEATHER_FORECAST",
+          "HEAT_RISK",
+          "TRAVEL_WEATHER",
+          "PACKING_ADVICE",
+          "ACTIVITY_SUGGESTION",
+          "DESTINATION_DISCOVERY",
+          "SAFETY_INFORMATION",
+          "FOLLOW_UP",
+          "CLARIFICATION",
+          "OUT_OF_SCOPE",
+          "UNKNOWN"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "per_language": {
+          "EN": {
+            "count": 33,
+            "accuracy": 0.0909,
+            "macro_f1": 0.0139,
+            "weighted_f1": 0.0152
+          },
+          "HI": {
+            "count": 35,
+            "accuracy": 0.0857,
+            "macro_f1": 0.0132,
+            "weighted_f1": 0.0135
+          },
+          "HINGLISH": {
+            "count": 33,
+            "accuracy": 0.0909,
+            "macro_f1": 0.0139,
+            "weighted_f1": 0.0152
+          }
+        },
+        "error_count": 92,
+        "errors": [
+          {
+            "sample_id": "SHK_000013",
+            "language": "EN",
+            "text_original": "Would walking to college at 2 pm be risky with today's heat?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000018",
+            "language": "HINGLISH",
+            "text_original": "Aaj ki garmi mein mummy ka market tak paidal jaana theek hoga?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000025",
+            "language": "EN",
+            "text_original": "Help me make a bag checklist for a two-day trek near Rishikesh.",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000038",
+            "language": "EN",
+            "text_original": "Looking for somewhere green and calm to escape to from Bengaluru for two days.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000045",
+            "language": "HI",
+            "text_original": "बिजली कड़कते समय अगर खुले मैदान में हों तो क्या सावधानी रखें?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000049",
+            "language": "EN",
+            "text_original": "And in the evening?",
+            "context_text": "USER: Will it be windy in Surat tomorrow morning?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000053",
+            "language": "HINGLISH",
+            "text_original": "Aur footwear ka kya?",
+            "context_text": "USER: Munnar trip ke liye kaunse kapde pack karun?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000061",
+            "language": "EN",
+            "text_original": "Can you help me fix the formatting on my resume?",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000066",
+            "language": "HINGLISH",
+            "text_original": "Paneer butter masala ki recipe batao na",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000074",
+            "language": "EN",
+            "text_original": "How hot is it in Ahmedabad this morning?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000081",
+            "language": "HI",
+            "text_original": "क्या कल उदयपुर में बारिश होगी?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000083",
+            "language": "HINGLISH",
+            "text_original": "Kal Pune mein baarish hone wali hai kya?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000090",
+            "language": "HINGLISH",
+            "text_original": "Is heat mein cycle chala ke office jaana theek rahega?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000097",
+            "language": "EN",
+            "text_original": "What should I pack for a three-day trip to Rishikesh?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000112",
+            "language": "HI",
+            "text_original": "राजस्थान में कम भीड़ वाले अच्छे शहर सुझाइए।",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000119",
+            "language": "HINGLISH",
+            "text_original": "Thunderstorm warning aaye toh kaunsi safety precautions leni chahiye?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000131",
+            "language": "HINGLISH",
+            "text_original": "Friday nahi, mera matlab Saturday tha.",
+            "context_text": "USER: Friday se trip plan karo weather ke hisaab se.",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000133",
+            "language": "EN",
+            "text_original": "Can you explain how binary search works?",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000141",
+            "language": "HI",
+            "text_original": "वही वाला कर दीजिए।",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000150",
+            "language": "HINGLISH",
+            "text_original": "Bhopal ka current temperature kya chal raha hai?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000157",
+            "language": "EN",
+            "text_original": "Is it safe to walk outside in this afternoon heat?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000163",
+            "language": "EN",
+            "text_original": "What weather should I expect in Leh during my trip next month?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000170",
+            "language": "EN",
+            "text_original": "Do I need warm clothes for Rishikesh in December?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000184",
+            "language": "HI",
+            "text_original": "चेन्नई से कम दूरी पर समुद्र किनारे घूमने की जगहें बताइए।",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000192",
+            "language": "HINGLISH",
+            "text_original": "Thunderstorm warning aaye toh safe kaise rahun?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000203",
+            "language": "HINGLISH",
+            "text_original": "Friday nahi, mera matlab Saturday tha.",
+            "context_text": "USER: Friday se trip plan karo.",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000208",
+            "language": "HI",
+            "text_original": "पाइथन में लूप कैसे लिखते हैं?",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000216",
+            "language": "HINGLISH",
+            "text_original": "Pichhla wala hi theek hai.",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000223",
+            "language": "EN",
+            "text_original": "Are thunderstorms expected in Guwahati tomorrow evening?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000229",
+            "language": "EN",
+            "text_original": "Is it safe for elderly people to walk outdoors in Nagpur this afternoon?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000236",
+            "language": "EN",
+            "text_original": "Will snowfall affect our road journey to Manali this Friday?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000243",
+            "language": "HI",
+            "text_original": "सर्दियों में नैनीताल घूमने जाने के लिए बैग में क्या-क्या सामान रखना ज़रूरी है?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000257",
+            "language": "HINGLISH",
+            "text_original": "Monsoon mein Maharashtra ke paas ghoomne ke liye best places suggest karo.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000267",
+            "language": "HI",
+            "text_original": "और रात के समय तापमान कितना गिर जाता है?",
+            "context_text": "USER: अभी श्रीनगर में मौसम कैसा है?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000271",
+            "language": "EN",
+            "text_original": "Sorry, I meant Mount Abu, not Udaipur.",
+            "context_text": "USER: Suggest some activities to do in Udaipur this weekend.",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000279",
+            "language": "HI",
+            "text_original": "भारतीय संविधान में मौलिक अधिकारों की संख्या कितनी है?",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000283",
+            "language": "EN",
+            "text_original": "Check that second one again for me please.",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000291",
+            "language": "HI",
+            "text_original": "अभी उदयपुर में मौसम कैसा चल रहा है?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000299",
+            "language": "HINGLISH",
+            "text_original": "Kal Patna mein baarish hone wali hai kya?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000303",
+            "language": "HI",
+            "text_original": "क्या इस भीषण गर्मी में बाहर खेलना ठीक है?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000307",
+            "language": "EN",
+            "text_original": "How will the weather be in Darjeeling during my trip next week?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000315",
+            "language": "HI",
+            "text_original": "मनाली की यात्रा के लिए कौन-से कपड़े ले जाने चाहिए?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000329",
+            "language": "HINGLISH",
+            "text_original": "Weekend trip ke liye Kolkata ke aas paas places suggest karo.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000340",
+            "language": "HI",
+            "text_original": "वहाँ शाम को कैसा रहेगा?",
+            "context_text": "USER: सुबह मैं शिमला पहुँचूँगा, मौसम कैसा होगा?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000346",
+            "language": "HI",
+            "text_original": "नहीं, मैं जून में नहीं, जुलाई में जा रहा हूँ।",
+            "context_text": "USER: जून में मेरी मनाली यात्रा है।",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000358",
+            "language": "HI",
+            "text_original": "अरे, वो ही चाहिए जो पिछली बार था।",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000366",
+            "language": "HINGLISH",
+            "text_original": "Surat mein is waqt temperature kitna chal raha hai?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000375",
+            "language": "HI",
+            "text_original": "इतनी चिलचिलाती धूप में दोपहर को बाज़ार पैदल जाना ठीक रहेगा?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000381",
+            "language": "HI",
+            "text_original": "अक्टूबर में हमारी लेह-लद्दाख यात्रा के दौरान मौसम कैसा रहेगा?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000387",
+            "language": "HI",
+            "text_original": "मानसून के मौसम में केरल घूमने जाने के लिए बैग में क्या-क्या रखना ज़रूरी है?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000403",
+            "language": "EN",
+            "text_original": "What safety measures should drivers follow during dense winter fog on highways?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000406",
+            "language": "HI",
+            "text_original": "तेज़ धूल भरी आँधी चलने पर बाहर फंसे हों तो सुरक्षित रहने के लिए क्या करें?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000415",
+            "language": "EN",
+            "text_original": "Sorry, I meant Udaipur, not Jodhpur.",
+            "context_text": "Check the weekend weather forecast for Jodhpur.",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000425",
+            "language": "HINGLISH",
+            "text_original": "Resume mein apne internship experience ko kaise effectively likhun?",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000427",
+            "language": "EN",
+            "text_original": "Check that second thing again for me.",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000435",
+            "language": "HI",
+            "text_original": "अभी इंदौर में बाहर का मौसम कैसा है?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000447",
+            "language": "HI",
+            "text_original": "इतनी तेज़ धूप में दोपहर को क्रिकेट खेलना ठीक रहेगा?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000449",
+            "language": "HINGLISH",
+            "text_original": "Aaj itni garmi mein afternoon football khelna risky toh nahi?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000456",
+            "language": "HINGLISH",
+            "text_original": "June mein Tawang holiday plan hai, trip ke dauraan mausam kaisa mil sakta hai?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000476",
+            "language": "EN",
+            "text_original": "How can I stay safe when strong winds are forecast during a camping trip?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000485",
+            "language": "HINGLISH",
+            "text_original": "Aur Sunday ka kya scene hai?",
+            "context_text": "Jaipur mein kal baarish hogi kya?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000489",
+            "language": "HI",
+            "text_original": "मंगलवार नहीं, मेरा मतलब बुधवार था।",
+            "context_text": "मेरी यात्रा के लिए मंगलवार का मौसम देखिए।",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000490",
+            "language": "HI",
+            "text_original": "माफ़ कीजिए, मेरा मतलब बीकानेर की यात्रा था।",
+            "context_text": "मुझे जैसलमेर के लिए पैकिंग सूची चाहिए।",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000504",
+            "language": "HINGLISH",
+            "text_original": "Nahi yaar, uske side wala same type ka.",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000505",
+            "language": "EN",
+            "text_original": "How's the sky looking over Kochi at the moment?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000510",
+            "language": "HINGLISH",
+            "text_original": "Bhopal mein abhi kitni garmi hai?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000515",
+            "language": "HI",
+            "text_original": "बेंगलुरु में अगले पाँच दिनों के लिए मौसम का पूर्वानुमान क्या है?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000524",
+            "language": "HI",
+            "text_original": "क्या मेरी दिसंबर की मुन्नार यात्रा के दौरान बारिश होगी?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000531",
+            "language": "HINGLISH",
+            "text_original": "February wale Tawang week trip ke liye kaunse warm kapde pack karun?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000544",
+            "language": "EN",
+            "text_original": "Can you recommend heritage places around Hyderabad for a day trip?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000583",
+            "language": "EN",
+            "text_original": "Will it rain in Kochi tomorrow?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000584",
+            "language": "EN",
+            "text_original": "What will the weather be like in Ahmedabad next Monday?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000585",
+            "language": "HI",
+            "text_original": "क्या कल जयपुर में बारिश होने वाली है?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000587",
+            "language": "HINGLISH",
+            "text_original": "Kal Bangalore mein baarish hone wali hai kya?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000597",
+            "language": "HI",
+            "text_original": "मेरी शिमला यात्रा के दौरान वहाँ का मौसम कैसा रहेगा?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000599",
+            "language": "HINGLISH",
+            "text_original": "Darjeeling trip ke time weather kaisa milne wala hai?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000600",
+            "language": "HINGLISH",
+            "text_original": "Mera Ooty jaane ka plan hai wahan ka weather kaisa rahega?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000606",
+            "language": "HINGLISH",
+            "text_original": "Weekend Himachal trip ke liye warm clothes leke jaana chahiye kya?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000613",
+            "language": "EN",
+            "text_original": "Recommend quiet hill stations near Mussoorie for a short break.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000649",
+            "language": "EN",
+            "text_original": "What's the temperature in Kochi at this moment?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000651",
+            "language": "HI",
+            "text_original": "अभी पटना में मौसम कैसा चल रहा है?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000677",
+            "language": "HINGLISH",
+            "text_original": "Beach trip ke liye kya kya pack karun Goa ke liye?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000687",
+            "language": "HI",
+            "text_original": "गोवा में घूमने के लिए कुछ अच्छी जगहें बताइए।",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000689",
+            "language": "HINGLISH",
+            "text_original": "Kerala mein ghoomne ke liye best destinations kaunse hain?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000693",
+            "language": "HI",
+            "text_original": "भूस्खलन की चेतावनी के समय पहाड़ों में क्या सावधानियाँ रखनी चाहिए?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000697",
+            "language": "EN",
+            "text_original": "What about the weekend?",
+            "context_text": "Will it rain in Darjeeling tomorrow?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000698",
+            "language": "EN",
+            "text_original": "And in the evening?",
+            "context_text": "What's the temperature in Ooty right now?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000699",
+            "language": "HI",
+            "text_original": "और अगले हफ्ते का क्या हाल रहेगा?",
+            "context_text": "क्या कल शिमला में बर्फबारी होगी?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000701",
+            "language": "HINGLISH",
+            "text_original": "Aur Sunday ka kya scene hai?",
+            "context_text": "Kal Manali mein baarish hogi kya?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000703",
+            "language": "EN",
+            "text_original": "Sorry, I meant Goa, not Kerala.",
+            "context_text": "What's the weather in Kerala next week?",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000712",
+            "language": "HI",
+            "text_original": "भारत का संविधान कब लागू हुआ था?",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000714",
+            "language": "HINGLISH",
+            "text_original": "Ek acchi si movie recommend karo na.",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          }
+        ]
+      },
+      "test": {
+        "count": 100,
+        "accuracy": 0.09,
+        "macro_f1": 0.0138,
+        "weighted_f1": 0.0149,
+        "per_class": {
+          "CURRENT_WEATHER": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "WEATHER_FORECAST": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "HEAT_RISK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "TRAVEL_WEATHER": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "PACKING_ADVICE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "ACTIVITY_SUGGESTION": {
+            "precision": 0.09,
+            "recall": 1.0,
+            "f1-score": 0.1651376146788991,
+            "support": 9.0
+          },
+          "DESTINATION_DISCOVERY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "SAFETY_INFORMATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 7.0
+          },
+          "FOLLOW_UP": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "CLARIFICATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 7.0
+          },
+          "UNKNOWN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 6.0
+          },
+          "accuracy": 0.09,
+          "macro avg": {
+            "precision": 0.0075,
+            "recall": 0.08333333333333333,
+            "f1-score": 0.013761467889908258,
+            "support": 100.0
+          },
+          "weighted avg": {
+            "precision": 0.0081,
+            "recall": 0.09,
+            "f1-score": 0.014862385321100917,
+            "support": 100.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "CURRENT_WEATHER",
+          "WEATHER_FORECAST",
+          "HEAT_RISK",
+          "TRAVEL_WEATHER",
+          "PACKING_ADVICE",
+          "ACTIVITY_SUGGESTION",
+          "DESTINATION_DISCOVERY",
+          "SAFETY_INFORMATION",
+          "FOLLOW_UP",
+          "CLARIFICATION",
+          "OUT_OF_SCOPE",
+          "UNKNOWN"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "per_language": {
+          "EN": {
+            "count": 33,
+            "accuracy": 0.0909,
+            "macro_f1": 0.0139,
+            "weighted_f1": 0.0152
+          },
+          "HI": {
+            "count": 34,
+            "accuracy": 0.0882,
+            "macro_f1": 0.0135,
+            "weighted_f1": 0.0143
+          },
+          "HINGLISH": {
+            "count": 33,
+            "accuracy": 0.0909,
+            "macro_f1": 0.0139,
+            "weighted_f1": 0.0152
+          }
+        },
+        "error_count": 91,
+        "errors": [
+          {
+            "sample_id": "SHK_000001",
+            "language": "EN",
+            "text_original": "Is it still drizzling over in Shillong?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000006",
+            "language": "HINGLISH",
+            "text_original": "Vizag ka current mausam bata do zara",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000012",
+            "language": "HINGLISH",
+            "text_original": "Parso subah Amritsar mein kitni thand padegi?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000019",
+            "language": "EN",
+            "text_original": "We're heading to Coorg for three nights next month. What will the skies be like while we're there?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000026",
+            "language": "EN",
+            "text_original": "Do I really need a heavy jacket in my suitcase for Dehradun in November?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000039",
+            "language": "HI",
+            "text_original": "राजस्थान में किले देखने के लिए किन शहरों में जाना चाहिए?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000046",
+            "language": "HI",
+            "text_original": "लू के दिनों में सफ़र करते हुए किन बातों का ध्यान रखना चाहिए?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000054",
+            "language": "HINGLISH",
+            "text_original": "Raat ko bhi aisa hi rahega?",
+            "context_text": "USER: Ranchi mein abhi mausam kaisa hai?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000059",
+            "language": "HINGLISH",
+            "text_original": "Arre Manali nahi, maine Munnar bolna tha.",
+            "context_text": "USER: Manali mein ghoomne ki jagah batao.",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000067",
+            "language": "EN",
+            "text_original": "So about that, can you just... the usual?",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000075",
+            "language": "HI",
+            "text_original": "अभी लखनऊ में मौसम कैसा है?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000079",
+            "language": "EN",
+            "text_original": "Will it rain in Jaipur tomorrow?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000082",
+            "language": "HI",
+            "text_original": "अगले हफ्ते शिमला का मौसम कैसा रहेगा?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000091",
+            "language": "EN",
+            "text_original": "How will the weather be in Manali during my week-long trip?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000098",
+            "language": "EN",
+            "text_original": "Any packing tips for a winter visit to Leh?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000113",
+            "language": "HINGLISH",
+            "text_original": "Himachal mein peaceful hill destinations suggest karo.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000120",
+            "language": "HINGLISH",
+            "text_original": "Heatwave ke time kya precautions follow karne chahiye?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000132",
+            "language": "HINGLISH",
+            "text_original": "Do din nahi, char din ka trip hai.",
+            "context_text": "USER: Do din ke Goa trip ke liye kya pack karun?",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000135",
+            "language": "HI",
+            "text_original": "मुझे फ्रांसीसी क्रांति के बारे में समझाइए।",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000142",
+            "language": "HI",
+            "text_original": "पहले जैसा ही कर दो।",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000151",
+            "language": "EN",
+            "text_original": "Will it rain in Shillong tomorrow?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000156",
+            "language": "HINGLISH",
+            "text_original": "Is weekend Udaipur ka forecast kya hai?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000164",
+            "language": "EN",
+            "text_original": "How will the weather be in Coorg for my travel dates in July?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000171",
+            "language": "HI",
+            "text_original": "हम्पी की पाँच दिन की यात्रा के लिए क्या पैक करना चाहिए?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000185",
+            "language": "HINGLISH",
+            "text_original": "Dehradun ke paas peaceful hill destinations suggest karo.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000196",
+            "language": "HI",
+            "text_original": "और परसों का क्या?",
+            "context_text": "USER: क्या आज शाम कोच्चि में बारिश होगी?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000205",
+            "language": "EN",
+            "text_original": "Explain how binary search works.",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000207",
+            "language": "HI",
+            "text_original": "मुझे फ्रांसीसी क्रांति के बारे में बताइए।",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000217",
+            "language": "EN",
+            "text_original": "How hot and humid is it in Chennai at the moment?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000225",
+            "language": "HI",
+            "text_original": "क्या परसों भोपाल में तेज हवाएं चलने की संभावना है?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000230",
+            "language": "EN",
+            "text_original": "Would playing cricket at noon in Jodhpur put us at risk of heat exhaustion?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000237",
+            "language": "HI",
+            "text_original": "अगले महीने मेरी उदयपुर यात्रा के दौरान मौसम सुहावना रहेगा या गर्म?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000244",
+            "language": "HI",
+            "text_original": "तीन दिन की वाराणसी यात्रा के लिए किस तरह के कपड़े पैक करने चाहिए?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000256",
+            "language": "HI",
+            "text_original": "पूर्वोत्तर भारत में प्राकृतिक सुंदरता देखने के लिए किन स्थानों की यात्रा करनी चाहिए?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000263",
+            "language": "HINGLISH",
+            "text_original": "Heavy rain aur waterlogging ke time travel karte waqt kya precautions lene chahiye?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000269",
+            "language": "HINGLISH",
+            "text_original": "Aur wahan ke liye warm jackets bhi rakhni padengi kya?",
+            "context_text": "USER: Next week Darjeeling trip ke liye kya pack karna chahiye?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000277",
+            "language": "EN",
+            "text_original": "Can you write a SQL query to find duplicate records in a table?",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000284",
+            "language": "EN",
+            "text_original": "Just put the usual thing there like before.",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000292",
+            "language": "HI",
+            "text_original": "कोच्चि में इस वक्त तापमान कितना है?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000295",
+            "language": "EN",
+            "text_original": "Will it rain in Nagpur tomorrow?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000300",
+            "language": "HINGLISH",
+            "text_original": "Is weekend Amritsar mein dhoop niklegi?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000309",
+            "language": "HI",
+            "text_original": "मेरी यात्रा के दौरान मनाली का मौसम कैसा रहेगा?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000313",
+            "language": "EN",
+            "text_original": "What should I pack for a four-day trip to Jaipur?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000332",
+            "language": "EN",
+            "text_original": "What should I do if a flood warning is issued?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000338",
+            "language": "EN",
+            "text_original": "And the weekend after that?",
+            "context_text": "USER: Will it rain in Chandigarh this Saturday?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000353",
+            "language": "HINGLISH",
+            "text_original": "Mujhe Python programming sikhao.",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000360",
+            "language": "HINGLISH",
+            "text_original": "Haan bas wahi, jo bola tha.",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000369",
+            "language": "HI",
+            "text_original": "क्या अगले दो दिनों में नागपुर में पारा और चढ़ेगा?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000373",
+            "language": "EN",
+            "text_original": "Is the afternoon sun in Jodhpur too harsh for an outdoor walking tour?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000382",
+            "language": "HI",
+            "text_original": "अगले हफ्ते उदयपुर घूमने जा रहे हैं, वहाँ उस समय कितनी गर्मी होगी?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000388",
+            "language": "HI",
+            "text_original": "तीन दिन की जैसलमेर यात्रा के लिए किस तरह के कपड़े पैक करूँ?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000404",
+            "language": "EN",
+            "text_original": "How can we protect ourselves from heatstroke while travelling in peak summer?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000409",
+            "language": "EN",
+            "text_original": "What about Sunday afternoon?",
+            "context_text": "Will it stay dry in Kochi on Saturday?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000414",
+            "language": "HINGLISH",
+            "text_original": "Wahan subah ke time zyada thand toh nahi hogi?",
+            "context_text": "Agle hafte Mussoorie trip ke liye weather check kar raha hoon.",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000426",
+            "language": "HINGLISH",
+            "text_original": "Mutual funds mein SIP start karne ka basic process kya hota hai?",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000429",
+            "language": "HI",
+            "text_original": "पहले वाला हटाकर दूसरा वाला लगा दीजिए।",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000438",
+            "language": "HINGLISH",
+            "text_original": "Patna mein iss time dhoop hai ya badal?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000445",
+            "language": "EN",
+            "text_original": "Would a midday walk be risky in this level of heat?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000450",
+            "language": "HINGLISH",
+            "text_original": "Heat mein terrace par workout karna safe rahega ya avoid karun?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000461",
+            "language": "HINGLISH",
+            "text_original": "Alibaug ke weekend getaway ke liye bag mein kya kya le jaun?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000469",
+            "language": "EN",
+            "text_original": "Which lesser-known coastal towns in Karnataka are worth visiting?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000470",
+            "language": "EN",
+            "text_original": "Recommend a few peaceful places for a short break near Nagpur.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000477",
+            "language": "HI",
+            "text_original": "बिजली कड़कने और तूफ़ान के दौरान खुले मैदान में हों तो क्या सावधानी रखें?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000483",
+            "language": "HI",
+            "text_original": "और वहाँ परसों का क्या हाल होगा?",
+            "context_text": "कल कोणार्क में मौसम कैसा रहेगा?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000503",
+            "language": "HINGLISH",
+            "text_original": "Woh wala kar do na, jo maine bola tha.",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000507",
+            "language": "HINGLISH",
+            "text_original": "Kochi mein abhi mausam kya chal raha hai?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000518",
+            "language": "HI",
+            "text_original": "क्या लखनऊ की दोपहर की गर्मी में पिता जी का बाहर टहलना ठीक रहेगा?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000519",
+            "language": "HINGLISH",
+            "text_original": "Lucknow ki dhoop mein dad ka afternoon walk karna safe toh hoga na?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000521",
+            "language": "HI",
+            "text_original": "क्या इतनी गर्मी में अहमदाबाद में लंबी सुबह की दौड़ लगाना सुरक्षित रहेगा?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000525",
+            "language": "HINGLISH",
+            "text_original": "Munnar trip ke dauran December mein rain ka chance hai kya?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000534",
+            "language": "HINGLISH",
+            "text_original": "Pondicherry two-night beach getaway ke liye packing list bana do.",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000541",
+            "language": "EN",
+            "text_original": "Which quiet towns near Munnar are good for a slow weekend?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000556",
+            "language": "EN",
+            "text_original": "And should I carry a jacket there?",
+            "context_text": "USER: I'll be in Leh for the first week of March.",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000559",
+            "language": "EN",
+            "text_original": "I meant the last Friday of January, not this Friday.",
+            "context_text": "USER: I'm planning to visit Udaipur on Friday.",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000560",
+            "language": "HI",
+            "text_original": "मेरा मतलब इस महीने का शुक्रवार नहीं, जनवरी का अंतिम शुक्रवार है।",
+            "context_text": "USER: मैं शुक्रवार को उदयपुर जाने की योजना बना रहा हूँ।",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000562",
+            "language": "EN",
+            "text_original": "It's Tuesday the 14th, not next Tuesday.",
+            "context_text": "USER: Please suggest a trip beginning Tuesday.",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000591",
+            "language": "HI",
+            "text_original": "क्या इतनी गर्मी में बाहर साइकिल चलाना ठीक रहेगा?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000593",
+            "language": "HINGLISH",
+            "text_original": "Itni garmi mein outdoor jogging karna safe rahega?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000605",
+            "language": "HINGLISH",
+            "text_original": "Jaipur ke 5 din ke trip mein kya kya pack karun?",
+            "context_text": "nan",
+            "true_label": "PACKING_ADVICE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000633",
+            "language": "HI",
+            "text_original": "मेरा मतलब शुक्रवार नहीं शनिवार था।",
+            "context_text": "USER: मेरी यात्रा शुक्रवार से शुरू करनी है।",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000634",
+            "language": "HI",
+            "text_original": "स्थान जयपुर नहीं उदयपुर होना चाहिए।",
+            "context_text": "USER: जयपुर के लिए तीन दिन का प्लान बनाइए।",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000650",
+            "language": "EN",
+            "text_original": "Is it raining in Shimla right now?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000652",
+            "language": "HI",
+            "text_original": "इस वक्त भुवनेश्वर में कितनी उमस है?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000671",
+            "language": "HINGLISH",
+            "text_original": "Agle hafte Ooty trip ke time weather kaisa rahega?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000672",
+            "language": "HINGLISH",
+            "text_original": "Hum log December mein Jaisalmer ja rahe hain, wahan thand kitni hogi?",
+            "context_text": "nan",
+            "true_label": "TRAVEL_WEATHER",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000688",
+            "language": "HI",
+            "text_original": "मानसून में घूमने के लिए महाराष्ट्र में कौन-सी जगहें अच्छी हैं?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000690",
+            "language": "HINGLISH",
+            "text_original": "Delhi ke paas weekend ke liye koi acchi jagah suggest karo.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000694",
+            "language": "HI",
+            "text_original": "तेज़ लू चलने पर घर पर क्या सुरक्षा उपाय करें?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000700",
+            "language": "HI",
+            "text_original": "वहाँ शाम को क्या कर सकते हैं?",
+            "context_text": "नैनीताल में घूमने की अच्छी जगहें बताइए।",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000704",
+            "language": "EN",
+            "text_original": "Actually make it four days, not three.",
+            "context_text": "What should I pack for a three-day trip to Jaipur?",
+            "true_label": "CLARIFICATION",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000713",
+            "language": "HINGLISH",
+            "text_original": "Mujhe stock market mein invest karna sikhao.",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          }
+        ]
+      }
+    },
+    "logistic_regression": {
+      "val": {
+        "count": 101,
+        "accuracy": 0.9307,
+        "macro_f1": 0.9268,
+        "weighted_f1": 0.9297,
+        "per_class": {
+          "CURRENT_WEATHER": {
+            "precision": 0.8,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8421052631578947,
+            "support": 9.0
+          },
+          "WEATHER_FORECAST": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 9.0
+          },
+          "HEAT_RISK": {
+            "precision": 0.8181818181818182,
+            "recall": 1.0,
+            "f1-score": 0.9,
+            "support": 9.0
+          },
+          "TRAVEL_WEATHER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "PACKING_ADVICE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "ACTIVITY_SUGGESTION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "DESTINATION_DISCOVERY": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9411764705882353,
+            "support": 9.0
+          },
+          "SAFETY_INFORMATION": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.9230769230769231,
+            "support": 7.0
+          },
+          "FOLLOW_UP": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9411764705882353,
+            "support": 9.0
+          },
+          "CLARIFICATION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1-score": 0.7692307692307693,
+            "support": 8.0
+          },
+          "UNKNOWN": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 6.0
+          },
+          "accuracy": 0.9306930693069307,
+          "macro avg": {
+            "precision": 0.9390151515151516,
+            "recall": 0.9290674603174603,
+            "f1-score": 0.926773097903129,
+            "support": 101.0
+          },
+          "weighted avg": {
+            "precision": 0.9422142214221422,
+            "recall": 0.9306930693069307,
+            "f1-score": 0.9297493206606409,
+            "support": 101.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "CURRENT_WEATHER",
+          "WEATHER_FORECAST",
+          "HEAT_RISK",
+          "TRAVEL_WEATHER",
+          "PACKING_ADVICE",
+          "ACTIVITY_SUGGESTION",
+          "DESTINATION_DISCOVERY",
+          "SAFETY_INFORMATION",
+          "FOLLOW_UP",
+          "CLARIFICATION",
+          "OUT_OF_SCOPE",
+          "UNKNOWN"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "per_language": {
+          "EN": {
+            "count": 33,
+            "accuracy": 0.9091,
+            "macro_f1": 0.9151,
+            "weighted_f1": 0.9074
+          },
+          "HI": {
+            "count": 35,
+            "accuracy": 0.9429,
+            "macro_f1": 0.9429,
+            "weighted_f1": 0.9412
+          },
+          "HINGLISH": {
+            "count": 33,
+            "accuracy": 0.9394,
+            "macro_f1": 0.9306,
+            "weighted_f1": 0.9343
+          }
+        },
+        "error_count": 7,
+        "errors": [
+          {
+            "sample_id": "SHK_000038",
+            "language": "EN",
+            "text_original": "Looking for somewhere green and calm to escape to from Bengaluru for two days.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "WEATHER_FORECAST"
+          },
+          {
+            "sample_id": "SHK_000066",
+            "language": "HINGLISH",
+            "text_original": "Paneer butter masala ki recipe batao na",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "UNKNOWN"
+          },
+          {
+            "sample_id": "SHK_000074",
+            "language": "EN",
+            "text_original": "How hot is it in Ahmedabad this morning?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "HEAT_RISK"
+          },
+          {
+            "sample_id": "SHK_000279",
+            "language": "HI",
+            "text_original": "भारतीय संविधान में मौलिक अधिकारों की संख्या कितनी है?",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "CURRENT_WEATHER"
+          },
+          {
+            "sample_id": "SHK_000406",
+            "language": "HI",
+            "text_original": "तेज़ धूल भरी आँधी चलने पर बाहर फंसे हों तो सुरक्षित रहने के लिए क्या करें?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "HEAT_RISK"
+          },
+          {
+            "sample_id": "SHK_000698",
+            "language": "EN",
+            "text_original": "And in the evening?",
+            "context_text": "What's the temperature in Ooty right now?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "CURRENT_WEATHER"
+          },
+          {
+            "sample_id": "SHK_000714",
+            "language": "HINGLISH",
+            "text_original": "Ek acchi si movie recommend karo na.",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "UNKNOWN"
+          }
+        ]
+      },
+      "test": {
+        "count": 100,
+        "accuracy": 0.92,
+        "macro_f1": 0.9258,
+        "weighted_f1": 0.9198,
+        "per_class": {
+          "CURRENT_WEATHER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "WEATHER_FORECAST": {
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.875,
+            "support": 9.0
+          },
+          "HEAT_RISK": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9411764705882353,
+            "support": 9.0
+          },
+          "TRAVEL_WEATHER": {
+            "precision": 0.8181818181818182,
+            "recall": 1.0,
+            "f1-score": 0.9,
+            "support": 9.0
+          },
+          "PACKING_ADVICE": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 9.0
+          },
+          "ACTIVITY_SUGGESTION": {
+            "precision": 0.8888888888888888,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8888888888888888,
+            "support": 9.0
+          },
+          "DESTINATION_DISCOVERY": {
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.8235294117647058,
+            "support": 9.0
+          },
+          "SAFETY_INFORMATION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 7.0
+          },
+          "FOLLOW_UP": {
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.8235294117647058,
+            "support": 9.0
+          },
+          "CLARIFICATION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 7.0
+          },
+          "UNKNOWN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "accuracy": 0.92,
+          "macro avg": {
+            "precision": 0.9339225589225589,
+            "recall": 0.9259259259259259,
+            "f1-score": 0.9257722533457828,
+            "support": 100.0
+          },
+          "weighted avg": {
+            "precision": 0.9286363636363636,
+            "recall": 0.92,
+            "f1-score": 0.9198340336134453,
+            "support": 100.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "CURRENT_WEATHER",
+          "WEATHER_FORECAST",
+          "HEAT_RISK",
+          "TRAVEL_WEATHER",
+          "PACKING_ADVICE",
+          "ACTIVITY_SUGGESTION",
+          "DESTINATION_DISCOVERY",
+          "SAFETY_INFORMATION",
+          "FOLLOW_UP",
+          "CLARIFICATION",
+          "OUT_OF_SCOPE",
+          "UNKNOWN"
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "per_language": {
+          "EN": {
+            "count": 33,
+            "accuracy": 0.9394,
+            "macro_f1": 0.9429,
+            "weighted_f1": 0.9377
+          },
+          "HI": {
+            "count": 34,
+            "accuracy": 0.9118,
+            "macro_f1": 0.9125,
+            "weighted_f1": 0.9074
+          },
+          "HINGLISH": {
+            "count": 33,
+            "accuracy": 0.9091,
+            "macro_f1": 0.9089,
+            "weighted_f1": 0.9006
+          }
+        },
+        "error_count": 8,
+        "errors": [
+          {
+            "sample_id": "SHK_000012",
+            "language": "HINGLISH",
+            "text_original": "Parso subah Amritsar mein kitni thand padegi?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "TRAVEL_WEATHER"
+          },
+          {
+            "sample_id": "SHK_000039",
+            "language": "HI",
+            "text_original": "राजस्थान में किले देखने के लिए किन शहरों में जाना चाहिए?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "PACKING_ADVICE"
+          },
+          {
+            "sample_id": "SHK_000079",
+            "language": "EN",
+            "text_original": "Will it rain in Jaipur tomorrow?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "FOLLOW_UP"
+          },
+          {
+            "sample_id": "SHK_000178",
+            "language": "HI",
+            "text_original": "वाराणसी में घूमने के लिए सुबह जल्दी का समय अच्छा है क्या?",
+            "context_text": "nan",
+            "true_label": "ACTIVITY_SUGGESTION",
+            "predicted_label": "DESTINATION_DISCOVERY"
+          },
+          {
+            "sample_id": "SHK_000256",
+            "language": "HI",
+            "text_original": "पूर्वोत्तर भारत में प्राकृतिक सुंदरता देखने के लिए किन स्थानों की यात्रा करनी चाहिए?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "PACKING_ADVICE"
+          },
+          {
+            "sample_id": "SHK_000269",
+            "language": "HINGLISH",
+            "text_original": "Aur wahan ke liye warm jackets bhi rakhni padengi kya?",
+            "context_text": "USER: Next week Darjeeling trip ke liye kya pack karna chahiye?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "PACKING_ADVICE"
+          },
+          {
+            "sample_id": "SHK_000373",
+            "language": "EN",
+            "text_original": "Is the afternoon sun in Jodhpur too harsh for an outdoor walking tour?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000414",
+            "language": "HINGLISH",
+            "text_original": "Wahan subah ke time zyada thand toh nahi hogi?",
+            "context_text": "Agle hafte Mussoorie trip ke liye weather check kar raha hoon.",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "TRAVEL_WEATHER"
+          }
+        ]
+      }
+    },
+    "linear_svm": {
+      "val": {
+        "count": 101,
+        "accuracy": 0.9208,
+        "macro_f1": 0.9165,
+        "weighted_f1": 0.9211,
+        "per_class": {
+          "CURRENT_WEATHER": {
+            "precision": 0.8888888888888888,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8888888888888888,
+            "support": 9.0
+          },
+          "WEATHER_FORECAST": {
+            "precision": 0.8888888888888888,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8888888888888888,
+            "support": 9.0
+          },
+          "HEAT_RISK": {
+            "precision": 0.8181818181818182,
+            "recall": 1.0,
+            "f1-score": 0.9,
+            "support": 9.0
+          },
+          "TRAVEL_WEATHER": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 9.0
+          },
+          "PACKING_ADVICE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "ACTIVITY_SUGGESTION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "DESTINATION_DISCOVERY": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9411764705882353,
+            "support": 9.0
+          },
+          "SAFETY_INFORMATION": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.9230769230769231,
+            "support": 7.0
+          },
+          "FOLLOW_UP": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9411764705882353,
+            "support": 9.0
+          },
+          "CLARIFICATION": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 8.0
+          },
+          "UNKNOWN": {
+            "precision": 0.7142857142857143,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.7692307692307693,
+            "support": 6.0
+          },
+          "accuracy": 0.9207920792079208,
+          "macro avg": {
+            "precision": 0.9249278499278498,
+            "recall": 0.916335978835979,
+            "f1-score": 0.9165105133371388,
+            "support": 101.0
+          },
+          "weighted avg": {
+            "precision": 0.9293115025788294,
+            "recall": 0.9207920792079208,
+            "f1-score": 0.9210987124637003,
+            "support": 101.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "CURRENT_WEATHER",
+          "WEATHER_FORECAST",
+          "HEAT_RISK",
+          "TRAVEL_WEATHER",
+          "PACKING_ADVICE",
+          "ACTIVITY_SUGGESTION",
+          "DESTINATION_DISCOVERY",
+          "SAFETY_INFORMATION",
+          "FOLLOW_UP",
+          "CLARIFICATION",
+          "OUT_OF_SCOPE",
+          "UNKNOWN"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            5
+          ]
+        ],
+        "per_language": {
+          "EN": {
+            "count": 33,
+            "accuracy": 0.8788,
+            "macro_f1": 0.8873,
+            "weighted_f1": 0.8771
+          },
+          "HI": {
+            "count": 35,
+            "accuracy": 0.9714,
+            "macro_f1": 0.9714,
+            "weighted_f1": 0.9706
+          },
+          "HINGLISH": {
+            "count": 33,
+            "accuracy": 0.9091,
+            "macro_f1": 0.8917,
+            "weighted_f1": 0.9061
+          }
+        },
+        "error_count": 8,
+        "errors": [
+          {
+            "sample_id": "SHK_000038",
+            "language": "EN",
+            "text_original": "Looking for somewhere green and calm to escape to from Bengaluru for two days.",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "WEATHER_FORECAST"
+          },
+          {
+            "sample_id": "SHK_000066",
+            "language": "HINGLISH",
+            "text_original": "Paneer butter masala ki recipe batao na",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "UNKNOWN"
+          },
+          {
+            "sample_id": "SHK_000074",
+            "language": "EN",
+            "text_original": "How hot is it in Ahmedabad this morning?",
+            "context_text": "nan",
+            "true_label": "CURRENT_WEATHER",
+            "predicted_label": "HEAT_RISK"
+          },
+          {
+            "sample_id": "SHK_000406",
+            "language": "HI",
+            "text_original": "तेज़ धूल भरी आँधी चलने पर बाहर फंसे हों तो सुरक्षित रहने के लिए क्या करें?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "HEAT_RISK"
+          },
+          {
+            "sample_id": "SHK_000504",
+            "language": "HINGLISH",
+            "text_original": "Nahi yaar, uske side wala same type ka.",
+            "context_text": "nan",
+            "true_label": "UNKNOWN",
+            "predicted_label": "CLARIFICATION"
+          },
+          {
+            "sample_id": "SHK_000584",
+            "language": "EN",
+            "text_original": "What will the weather be like in Ahmedabad next Monday?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "TRAVEL_WEATHER"
+          },
+          {
+            "sample_id": "SHK_000698",
+            "language": "EN",
+            "text_original": "And in the evening?",
+            "context_text": "What's the temperature in Ooty right now?",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "CURRENT_WEATHER"
+          },
+          {
+            "sample_id": "SHK_000714",
+            "language": "HINGLISH",
+            "text_original": "Ek acchi si movie recommend karo na.",
+            "context_text": "nan",
+            "true_label": "OUT_OF_SCOPE",
+            "predicted_label": "UNKNOWN"
+          }
+        ]
+      },
+      "test": {
+        "count": 100,
+        "accuracy": 0.92,
+        "macro_f1": 0.9215,
+        "weighted_f1": 0.9167,
+        "per_class": {
+          "CURRENT_WEATHER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "WEATHER_FORECAST": {
+            "precision": 1.0,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.7142857142857143,
+            "support": 9.0
+          },
+          "HEAT_RISK": {
+            "precision": 0.8,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8421052631578947,
+            "support": 9.0
+          },
+          "TRAVEL_WEATHER": {
+            "precision": 0.8181818181818182,
+            "recall": 1.0,
+            "f1-score": 0.9,
+            "support": 9.0
+          },
+          "PACKING_ADVICE": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 9.0
+          },
+          "ACTIVITY_SUGGESTION": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 9.0
+          },
+          "DESTINATION_DISCOVERY": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9411764705882353,
+            "support": 9.0
+          },
+          "SAFETY_INFORMATION": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.9230769230769231,
+            "support": 7.0
+          },
+          "FOLLOW_UP": {
+            "precision": 0.8,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8421052631578947,
+            "support": 9.0
+          },
+          "CLARIFICATION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 7.0
+          },
+          "UNKNOWN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "accuracy": 0.92,
+          "macro avg": {
+            "precision": 0.9348484848484849,
+            "recall": 0.9232804232804233,
+            "f1-score": 0.921457206364327,
+            "support": 100.0
+          },
+          "weighted avg": {
+            "precision": 0.9296363636363637,
+            "recall": 0.92,
+            "f1-score": 0.9167122444119348,
+            "support": 100.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "CURRENT_WEATHER",
+          "WEATHER_FORECAST",
+          "HEAT_RISK",
+          "TRAVEL_WEATHER",
+          "PACKING_ADVICE",
+          "ACTIVITY_SUGGESTION",
+          "DESTINATION_DISCOVERY",
+          "SAFETY_INFORMATION",
+          "FOLLOW_UP",
+          "CLARIFICATION",
+          "OUT_OF_SCOPE",
+          "UNKNOWN"
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "per_language": {
+          "EN": {
+            "count": 33,
+            "accuracy": 0.9091,
+            "macro_f1": 0.9089,
+            "weighted_f1": 0.9006
+          },
+          "HI": {
+            "count": 34,
+            "accuracy": 0.9118,
+            "macro_f1": 0.9173,
+            "weighted_f1": 0.9124
+          },
+          "HINGLISH": {
+            "count": 33,
+            "accuracy": 0.9394,
+            "macro_f1": 0.9458,
+            "weighted_f1": 0.9409
+          }
+        },
+        "error_count": 8,
+        "errors": [
+          {
+            "sample_id": "SHK_000012",
+            "language": "HINGLISH",
+            "text_original": "Parso subah Amritsar mein kitni thand padegi?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "TRAVEL_WEATHER"
+          },
+          {
+            "sample_id": "SHK_000079",
+            "language": "EN",
+            "text_original": "Will it rain in Jaipur tomorrow?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "FOLLOW_UP"
+          },
+          {
+            "sample_id": "SHK_000151",
+            "language": "EN",
+            "text_original": "Will it rain in Shillong tomorrow?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "FOLLOW_UP"
+          },
+          {
+            "sample_id": "SHK_000256",
+            "language": "HI",
+            "text_original": "पूर्वोत्तर भारत में प्राकृतिक सुंदरता देखने के लिए किन स्थानों की यात्रा करनी चाहिए?",
+            "context_text": "nan",
+            "true_label": "DESTINATION_DISCOVERY",
+            "predicted_label": "PACKING_ADVICE"
+          },
+          {
+            "sample_id": "SHK_000369",
+            "language": "HI",
+            "text_original": "क्या अगले दो दिनों में नागपुर में पारा और चढ़ेगा?",
+            "context_text": "nan",
+            "true_label": "WEATHER_FORECAST",
+            "predicted_label": "HEAT_RISK"
+          },
+          {
+            "sample_id": "SHK_000373",
+            "language": "EN",
+            "text_original": "Is the afternoon sun in Jodhpur too harsh for an outdoor walking tour?",
+            "context_text": "nan",
+            "true_label": "HEAT_RISK",
+            "predicted_label": "ACTIVITY_SUGGESTION"
+          },
+          {
+            "sample_id": "SHK_000414",
+            "language": "HINGLISH",
+            "text_original": "Wahan subah ke time zyada thand toh nahi hogi?",
+            "context_text": "Agle hafte Mussoorie trip ke liye weather check kar raha hoon.",
+            "true_label": "FOLLOW_UP",
+            "predicted_label": "TRAVEL_WEATHER"
+          },
+          {
+            "sample_id": "SHK_000694",
+            "language": "HI",
+            "text_original": "तेज़ लू चलने पर घर पर क्या सुरक्षा उपाय करें?",
+            "context_text": "nan",
+            "true_label": "SAFETY_INFORMATION",
+            "predicted_label": "HEAT_RISK"
+          }
+        ]
+      }
+    }
+  },
+  "final_refit_test_evaluation": {
+    "count": 100,
+    "accuracy": 0.96,
+    "macro_f1": 0.9633,
+    "weighted_f1": 0.9604,
+    "per_class": {
+      "CURRENT_WEATHER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "WEATHER_FORECAST": {
+        "precision": 1.0,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.9411764705882353,
+        "support": 9.0
+      },
+      "HEAT_RISK": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "TRAVEL_WEATHER": {
+        "precision": 0.8181818181818182,
+        "recall": 1.0,
+        "f1-score": 0.9,
+        "support": 9.0
+      },
+      "PACKING_ADVICE": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1-score": 0.9473684210526315,
+        "support": 9.0
+      },
+      "ACTIVITY_SUGGESTION": {
+        "precision": 1.0,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.9411764705882353,
+        "support": 9.0
+      },
+      "DESTINATION_DISCOVERY": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8888888888888888,
+        "support": 9.0
+      },
+      "SAFETY_INFORMATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 7.0
+      },
+      "FOLLOW_UP": {
+        "precision": 1.0,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.9411764705882353,
+        "support": 9.0
+      },
+      "CLARIFICATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 7.0
+      },
+      "UNKNOWN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "accuracy": 0.96,
+      "macro avg": {
+        "precision": 0.9672558922558924,
+        "recall": 0.9629629629629629,
+        "f1-score": 0.9633155601421856,
+        "support": 100.0
+      },
+      "weighted avg": {
+        "precision": 0.9646363636363637,
+        "recall": 0.96,
+        "f1-score": 0.9603808049535604,
+        "support": 100.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "CURRENT_WEATHER",
+      "WEATHER_FORECAST",
+      "HEAT_RISK",
+      "TRAVEL_WEATHER",
+      "PACKING_ADVICE",
+      "ACTIVITY_SUGGESTION",
+      "DESTINATION_DISCOVERY",
+      "SAFETY_INFORMATION",
+      "FOLLOW_UP",
+      "CLARIFICATION",
+      "OUT_OF_SCOPE",
+      "UNKNOWN"
+    ],
+    "confusion_matrix": [
+      [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "per_language": {
+      "EN": {
+        "count": 33,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0
+      },
+      "HI": {
+        "count": 34,
+        "accuracy": 0.9412,
+        "macro_f1": 0.9437,
+        "weighted_f1": 0.9403
+      },
+      "HINGLISH": {
+        "count": 33,
+        "accuracy": 0.9394,
+        "macro_f1": 0.9458,
+        "weighted_f1": 0.9409
+      }
+    },
+    "error_count": 4,
+    "errors": [
+      {
+        "sample_id": "SHK_000012",
+        "language": "HINGLISH",
+        "text_original": "Parso subah Amritsar mein kitni thand padegi?",
+        "context_text": "nan",
+        "true_label": "WEATHER_FORECAST",
+        "predicted_label": "TRAVEL_WEATHER"
+      },
+      {
+        "sample_id": "SHK_000178",
+        "language": "HI",
+        "text_original": "वाराणसी में घूमने के लिए सुबह जल्दी का समय अच्छा है क्या?",
+        "context_text": "nan",
+        "true_label": "ACTIVITY_SUGGESTION",
+        "predicted_label": "DESTINATION_DISCOVERY"
+      },
+      {
+        "sample_id": "SHK_000256",
+        "language": "HI",
+        "text_original": "पूर्वोत्तर भारत में प्राकृतिक सुंदरता देखने के लिए किन स्थानों की यात्रा करनी चाहिए?",
+        "context_text": "nan",
+        "true_label": "DESTINATION_DISCOVERY",
+        "predicted_label": "PACKING_ADVICE"
+      },
+      {
+        "sample_id": "SHK_000414",
+        "language": "HINGLISH",
+        "text_original": "Wahan subah ke time zyada thand toh nahi hogi?",
+        "context_text": "Agle hafte Mussoorie trip ke liye weather check kar raha hoon.",
+        "true_label": "FOLLOW_UP",
+        "predicted_label": "TRAVEL_WEATHER"
+      }
+    ]
+  }
+}
