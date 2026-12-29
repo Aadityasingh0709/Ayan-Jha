@@ -1,0 +1,139 @@
+{
+  "model_name": "logistic_regression",
+  "model_version": "1.0.0",
+  "artifact_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\models\\final\\shakti_intent_model_v1.0.0.joblib",
+  "trained_at_utc": "2026-12-29T09:43:45.298610+00:00",
+  "random_seed": 42,
+  "training_dataset": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\processed\\shakti_phase1_adjudicated_2026-12-29.csv",
+  "training_dataset_sha256": "9811D9F30E7A79C80D7B5BA9E7434028B1A1823A5A1A46F18AB48194DAD04D3A",
+  "adjudication_disclosure": {
+    "reviewer": "Product Owner",
+    "method": "OWNER_BULK_ATTESTATION",
+    "note": "Owner bulk attestation on LLM-generated candidate corpus; not independent row-by-row review or real-user data."
+  },
+  "label_mapping": [
+    "CURRENT_WEATHER",
+    "WEATHER_FORECAST",
+    "HEAT_RISK",
+    "TRAVEL_WEATHER",
+    "PACKING_ADVICE",
+    "ACTIVITY_SUGGESTION",
+    "DESTINATION_DISCOVERY",
+    "SAFETY_INFORMATION",
+    "FOLLOW_UP",
+    "CLARIFICATION",
+    "OUT_OF_SCOPE",
+    "UNKNOWN"
+  ],
+  "library_versions": {
+    "python": "3.13.5",
+    "scikit_learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.6.0",
+    "joblib": "1.6.0"
+  },
+  "hyperparameters": {
+    "word_ngram_range": [
+      1,
+      2
+    ],
+    "char_wb_ngram_range": [
+      3,
+      5
+    ],
+    "sublinear_tf": true,
+    "alpha": 0.25,
+    "max_iter": 2000,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "split_summary": {
+    "random_seed": 42,
+    "ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "near_dup_threshold": 0.9,
+    "total_rows": 691,
+    "total_groups": 662,
+    "split_counts": {
+      "train": 490,
+      "val": 101,
+      "test": 100
+    },
+    "leakage_audit": {
+      "passed": true,
+      "cross_split_group_count": 0,
+      "cross_split_conversation_count": 0,
+      "cross_split_exact_text_count": 0,
+      "cross_split_near_duplicate_count": 0
+    },
+    "class_distribution_by_split": {
+      "train": {
+        "ACTIVITY_SUGGESTION": 42,
+        "CLARIFICATION": 41,
+        "CURRENT_WEATHER": 40,
+        "DESTINATION_DISCOVERY": 40,
+        "FOLLOW_UP": 40,
+        "HEAT_RISK": 42,
+        "OUT_OF_SCOPE": 39,
+        "PACKING_ADVICE": 42,
+        "SAFETY_INFORMATION": 41,
+        "TRAVEL_WEATHER": 42,
+        "UNKNOWN": 39,
+        "WEATHER_FORECAST": 42
+      },
+      "val": {
+        "ACTIVITY_SUGGESTION": 9,
+        "CLARIFICATION": 8,
+        "CURRENT_WEATHER": 9,
+        "DESTINATION_DISCOVERY": 9,
+        "FOLLOW_UP": 9,
+        "HEAT_RISK": 9,
+        "OUT_OF_SCOPE": 8,
+        "PACKING_ADVICE": 9,
+        "SAFETY_INFORMATION": 7,
+        "TRAVEL_WEATHER": 9,
+        "UNKNOWN": 6,
+        "WEATHER_FORECAST": 9
+      },
+      "test": {
+        "ACTIVITY_SUGGESTION": 9,
+        "CLARIFICATION": 8,
+        "CURRENT_WEATHER": 9,
+        "DESTINATION_DISCOVERY": 9,
+        "FOLLOW_UP": 9,
+        "HEAT_RISK": 9,
+        "OUT_OF_SCOPE": 7,
+        "PACKING_ADVICE": 9,
+        "SAFETY_INFORMATION": 7,
+        "TRAVEL_WEATHER": 9,
+        "UNKNOWN": 6,
+        "WEATHER_FORECAST": 9
+      }
+    }
+  },
+  "uncertainty_policy": {
+    "score_type": "predicted_probability_max",
+    "min_threshold": 0.35,
+    "note": "Unverified softmax probability; abstain/flag is_uncertain=True if below threshold."
+  },
+  "final_test_metrics_after_trainval_refit": {
+    "accuracy": 0.96,
+    "macro_f1": 0.9633,
+    "weighted_f1": 0.9604,
+    "error_count": 4,
+    "count": 100
+  },
+  "uncertainty_summary_on_test": {
+    "score_type": "predicted_probability_max",
+    "abstention_threshold": 0.35,
+    "test_score_min": 0.1803,
+    "test_score_median": 0.7034,
+    "test_score_mean": 0.6448,
+    "test_score_max": 0.9228,
+    "test_uncertain_count": 14,
+    "test_total_count": 100
+  }
+}
