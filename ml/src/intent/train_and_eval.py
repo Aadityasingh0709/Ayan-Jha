@@ -69,7 +69,7 @@ def build_candidates(random_seed: int = RANDOM_SEED) -> dict[str, Pipeline]:
                 (
                     "clf",
                     LogisticRegression(
-                        C=4.0,
+                        alpha=0.25,
                         max_iter=2000,
                         class_weight="balanced",
                         random_state=random_seed,

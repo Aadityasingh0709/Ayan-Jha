@@ -7,7 +7,7 @@
 ---
 
 ## Phase 1 — Intent Classification
-- **Status:** `PASS` *(Closed `2026-12-29` — Model `v1.0.0`, under explicit **Product Owner `OWNER_BULK_ATTESTATION` waiver**; NOT independent row-by-row review)*
+- **Status:** `PASS` — `COMPLETED` *(Closed `2026-12-29` — Model `v1.0.0`, under explicit **Product Owner `OWNER_BULK_ATTESTATION` acceptance**; NOT independent row-by-row review)*
 - **Deliverables Checklist:** `[x]` Intent taxonomy | `[x]` Raw candidate CSV preserved unchanged | `[x]` Adjudicated CSV (`691/691` bulk-approved) | `[x]` TF-IDF + Dummy/LR/SVM code & final refit model (`ml/models/final/shakti_intent_model_v1.0.0.joblib`) | `[x]` Final evaluation report (`ml/experiments/final_run_2026-12-29/summary.md`)
 - **Code Review:** `[x]` Reviewed & verified via automated tests
 - **Dataset Validation:** `[x]` Passed (`691` rows, `691` unique `sample_id`s, `0` errors, `2` warnings: `35` near-dup pairs + `10` repeated target-text groups kept intact & grouped across splits)
@@ -21,6 +21,9 @@
 - **Evidence References:** `ml/datasets/processed/adjudicated_validation_report.md`, `ml/experiments/final_run_2026-12-29/summary.md`, `ml/models/final/model_metadata.json`
 - **Known Limitations:** Synthetic LLM-generated corpus approved via `OWNER_BULK_ATTESTATION` (not independent row-by-row review); small test set (`100` rows); metrics do not establish real-world user performance.
 - **Reviewer Approval:** `Product Owner` (`OWNER_BULK_ATTESTATION`, `2026-12-29T09:43:37.422454+00:00`)
+- **Product Owner Acceptance Document:** [`ml/docs/PHASE1_PRODUCT_OWNER_ACCEPTANCE.md`](docs/PHASE1_PRODUCT_OWNER_ACCEPTANCE.md)
+- **Acceptance Table:** 12-intent taxonomy PASS; original dataset preservation PASS; dataset structure PASS; bulk attestation ACCEPTED / WAIVED from independent row review; independent row-by-row annotation explicitly NOT CLAIMED; leakage-safe evaluation PASS; reproducible training PASS; final serialization PASS; public final-model inference PASS; UNKNOWN/OUT_OF_SCOPE handling PASS; automated tests PASS; real-user generalisation DEFERRED — PRODUCTION VALIDATION.
+- **Scope Statement:** Phase 1 is a development and engineering milestone, not a production-validation certification.
 
 ---
 

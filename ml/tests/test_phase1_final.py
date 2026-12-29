@@ -7,6 +7,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+import pytest
 
 from ml.src.intent.adjudicate_and_validate import (
     ADJUDICATED_CSV_PATH,
@@ -22,6 +23,7 @@ from ml.src.intent.final_train_and_eval import (
     FINAL_MODELS_DIR,
 )
 from ml.src.intent.preprocessing import build_model_input
+from ml.src.intent.predict import IntentPredictor
 
 
 def _predict_final(pipe, text: str, context: str = "") -> dict:
@@ -93,3 +95,42 @@ def test_final_model_multilingual_context_and_unknown_inference() -> None:
     # Out-of-scope query
     p_oos = _predict_final(pipe, "Can you write a Python script to sort a list?")
     assert p_oos["intent_id"] == "I11"
+
+
+def test_public_predictor_loads_final_artifact_by_default() -> None:
+    predictor = IntentPredictor()
+    assert predictor._artifact_path.name == FINAL_ARTIFACT_NAME
+    assert predictor.model_version == FINAL_MODEL_VERSION
+
+    en = predictor.predict("Will it rain in Kolkata tomorrow?")
+    hi = predictor.predict("अभी कोलकाता में मौसम कैसा है?")
+    hinglish = predictor.predict("Manali trip ke liye kya pack karun?")
+    follow_up = predictor.predict(
+        "What about tomorrow?",
+        "USER: How is the weather in Chennai today?",
+    )
+
+    assert en["predicted_intent_id"] == "I02"
+    assert hi["predicted_intent_id"] == "I01"
+    assert hinglish["predicted_intent_id"] == "I05"
+    assert follow_up["predicted_intent_id"] == "I09"
+    assert set(predictor.pipeline.classes_) == set(CANONICAL_INTENTS.values())
+
+
+def test_public_predictor_distinguishes_unknown_and_out_of_scope() -> None:
+    predictor = IntentPredictor()
+
+    gibberish = predictor.predict("xyzzy")
+    assert gibberish["predicted_intent_id"] == "I12"
+    assert gibberish["predicted_intent_label"] == "UNKNOWN"
+    assert gibberish["is_uncertain"] is True
+
+    out_of_scope = predictor.predict("Can you write a Python script to sort a list?")
+    assert out_of_scope["predicted_intent_id"] == "I11"
+    assert out_of_scope["predicted_intent_label"] == "OUT_OF_SCOPE"
+
+
+def test_public_predictor_fails_for_missing_configured_artifact(tmp_path: Path) -> None:
+    missing = tmp_path / "missing-final-model.joblib"
+    with pytest.raises(FileNotFoundError, match="Configured intent model artifact not found"):
+        IntentPredictor(model_path=missing)

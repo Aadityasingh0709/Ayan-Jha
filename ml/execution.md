@@ -1,7 +1,7 @@
 # Shakti ML Workstream — Live Operational Execution Record
 
-**PROJECT STATUS:** `PHASE 1 COMPLETE (PASS — OWNER BULK ATTESTATION)` *(Platform Phase 0 remains open/blocked)*  
-**ACTIVE PHASE:** `PHASE 1 — INTENT CLASSIFICATION` (`COMPLETED / PASS`)  
+**PROJECT STATUS:** `SHAKTI ML PHASE 1 COMPLETED — PRODUCT OWNER ACCEPTED WITH DOCUMENTED LIMITATIONS` *(Platform Phase 0 remains open/blocked)*
+**ACTIVE PHASE:** `PHASE 1 — INTENT CLASSIFICATION` (`COMPLETED`)
 **COMPLETED MODEL VERSION:** `v1.0.0` (`logistic_regression`, `ml/models/final/shakti_intent_model_v1.0.0.joblib`)  
 **COMPLETION DATE:** `2026-12-29`
 
@@ -23,10 +23,14 @@
   - `logistic_regression` (**selected by Val Macro F1**): Val Acc `0.9307` / Macro F1 `0.9268`; Test Acc `0.9200` / Macro F1 `0.9258`.
   - `linear_svm`: Val Acc `0.9208` / Macro F1 `0.9165`; Test Acc `0.9200` / Macro F1 `0.9215`.
   - **Final refit (`logistic_regression` v1.0.0 on `train + val`, held-out `test`):** Acc **`0.9600`** (`96/100`), Macro F1 **`0.9633`**, Weighted F1 **`0.9604`** (`EN`: `1.0000`, `HI`: `0.9412`, `HINGLISH`: `0.9394`).
-- `[2026-12-29]` Executed full pytest suite (`ml/tests/`): `11/11 passed`.
+- `[2026-12-29]` Fixed the public prediction entry point to load the final artifact by default with explicit path override and missing-artifact failure.
+- `[2026-12-29]` Added explicit malformed-input handling that avoids mislabeling gibberish as `OUT_OF_SCOPE`.
+- `[2026-12-29]` Removed pandas dtype warnings and regenerated the final model with the scikit-learn-supported configuration.
+- `[2026-12-29]` Executed full pytest suite (`ml/tests/`) after remediation.
 
 ### Known Limitations & Accepted Risks
 - Dataset is a **synthetic LLM-generated candidate corpus** approved by owner bulk attestation — metrics do not establish real-user generalisation.
+- Independent real-user evaluation and production-like multilingual validation remain deferred to pre-production work.
 - Held-out test set has `100` examples (`~8–9` per intent, `~33–34` per language); single-example flips noticeably shift per-class F1.
 - `35` near-duplicate pairs (`>= 90%`) and `10` repeated target-text groups were retained and grouped strictly within the same split.
 

@@ -209,6 +209,7 @@ def run_final_phase1(
     metadata = {
         "model_name": selected_name,
         "model_version": FINAL_MODEL_VERSION,
+        "experiment_tag": "FINAL_OWNER_ACCEPTED_SYNTHETIC_CANDIDATE_EXPERIMENT",
         "artifact_path": str(artifact_path),
         "trained_at_utc": datetime.now(timezone.utc).isoformat(),
         "random_seed": random_seed,

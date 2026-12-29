@@ -88,7 +88,7 @@ def create_stratified_group_splits(
     if abs((train_ratio + val_ratio + test_ratio) - 1.0) > 1e-6:
         raise ValueError("Split ratios must sum to 1.0")
 
-    rows = df.fillna("").astype(str).to_dict(orient="records")
+    rows = df.astype(object).where(df.notna(), "").astype(str).to_dict(orient="records")
     group_map = assign_leakage_groups(rows, near_dup_threshold=near_dup_threshold)
 
     groups: dict[str, list[dict[str, str]]] = defaultdict(list)
@@ -157,7 +157,7 @@ def create_stratified_group_splits(
 
 def verify_no_leakage(df_split: pd.DataFrame, near_dup_threshold: float = 0.90) -> dict[str, Any]:
     """Assert zero leakage across splits by conversation, exact target text, or near-dup."""
-    rows = df_split.fillna("").astype(str).to_dict(orient="records")
+    rows = df_split.astype(object).where(df_split.notna(), "").astype(str).to_dict(orient="records")
 
     conv_splits: dict[str, set[str]] = defaultdict(set)
     text_splits: dict[tuple[str, str], set[str]] = defaultdict(set)

@@ -66,7 +66,12 @@ Python, pandas, NumPy, scikit-learn (TF-IDF, Logistic Regression, Linear SVM), B
 1. Read [`phase_plan.md`](phase_plan.md) for the roadmap.
 2. Check [`execution.md`](execution.md) for the current active phase and blockers.
 3. Verify gate status in [`phase_verification.md`](phase_verification.md).
-4. **Rule:** Never start Phase `N+1` until Phase `N` is marked `PASS` with real executed test evidence.
+4. Read [`PHASE1_PRODUCT_OWNER_ACCEPTANCE.md`](docs/PHASE1_PRODUCT_OWNER_ACCEPTANCE.md) for the Phase 1 data/evaluation acceptance boundary.
+5. **Rule:** Never start Phase `N+1` until Phase `N` is marked `PASS` with real executed test evidence.
+
+Phase 1 is currently marked `COMPLETED` as a development engineering milestone.
+Its synthetic-candidate evaluation and bulk dataset attestation do not constitute
+real-user validation or production readiness.
 
 ## Instructions for Future AI Coding Agents
 
