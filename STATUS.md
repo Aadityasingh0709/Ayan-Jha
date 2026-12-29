@@ -15,7 +15,7 @@
 | Asset | Location / Reference | Status | Evidence Note |
 |---|---|---|---|
 | Documentation package | `Unified_Weather_Travel_Agent_Package/` | `COMPLETED` | Present in repo root; read and verified `[CODE-OBSERVED]` |
-| Taap Chetna source repository | `https://github.com/Aadityasingh0709/taap-chetna` | `BLOCKED` | Not cloned or present locally `[CODE-OBSERVED]`; snapshot review only (`26 Dec 2026`) `[README-DOCUMENTED]` |
+| Taap Chetna source repository | `https://github.com/Aadityasingh0709/taap-chetna` | `COMPLETED` (Read-Only Audit) | Inspected locally at commit `6c8ffdb2` (`main`); `TC-V01`–`TC-V16` verified in source (`TAAP_CHETNA_IMPLEMENTATION_AUDIT.md`); runtime execution `[NOT VERIFIED]` |
 | Weatherise source codebase | Unknown | `NOT VERIFIED` | No codebase present locally; unconfirmed whether any implementation exists |
 | Executable app (`frontend/`, `backend/`, `ml/`) | Not present in this repo | `NOT STARTED` | Intentionally not created before stack/repo decisions are approved |
 
