@@ -1,0 +1,11 @@
+{
+  "chunk_count": 88,
+  "corpus_label": "DEVELOPMENT_CORPUS_US_CDC_ONLY",
+  "embedding_dimensions": 384,
+  "embeddings_sha256": "80fc13d996e4d8dcce0f459faa7b5faaa5c8fb681ed30275f70f46c3b09114d9",
+  "index_version": "phase3-dense-v1",
+  "model_id": "intfloat/multilingual-e5-small",
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "passage_prefix": "passage: ",
+  "query_prefix": "query: "
+}

@@ -1,0 +1,86 @@
+{
+  "corpus_label": "DEVELOPMENT_CORPUS_US_CDC_ONLY",
+  "document_count": 7,
+  "documents": [
+    {
+      "canonical_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "content_hash": "890080c340365ac85b21f93c6b76c34ad140367c1722af77dc91ed23617028c3",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "jurisdiction": "US",
+      "publisher_name": "Centers for Disease Control and Prevention",
+      "retrieved_at": "2026-12-30T07:55:40.484580+00:00",
+      "rights_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION",
+      "source_id": "SRC-CDC-YB-PRETRAVEL",
+      "source_title": "the-pre-travel-consultation.html"
+    },
+    {
+      "canonical_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html",
+      "content_hash": "3df458aa3d6e6fdd545046594b2ecf480a6ac344bd74baf4e14ddc348dbe7c21",
+      "document_id": "a4f456aa321aecd0b92def1aef3ad336c3c15ee8aa1cbcf00375080b5a85acad",
+      "jurisdiction": "US",
+      "publisher_name": "Centers for Disease Control and Prevention",
+      "retrieved_at": "2026-12-30T07:55:40.484580+00:00",
+      "rights_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION",
+      "source_id": "SRC-CDC-YB-FOOD-WATER",
+      "source_title": "food-and-water-precautions-for-travelers.html"
+    },
+    {
+      "canonical_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travel-health-kits.html",
+      "content_hash": "bd7e4aeafd23393e9b75816908e314586c3682f8aa3bf89d6b2eae2c4accc532",
+      "document_id": "44bc41f5ed79c75c04652fc4be6c7da681f2adcd67243579ea46abe6fca90262",
+      "jurisdiction": "US",
+      "publisher_name": "Centers for Disease Control and Prevention",
+      "retrieved_at": "2026-12-30T07:55:40.484580+00:00",
+      "rights_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION",
+      "source_id": "SRC-CDC-YB-HEALTH-KITS",
+      "source_title": "travel-health-kits.html"
+    },
+    {
+      "canonical_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "content_hash": "68d25d1bdca7a31861a0e2755e369dfc2cf8895ba566ac538e9b84c7e0f3f3cf",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "jurisdiction": "US",
+      "publisher_name": "Centers for Disease Control and Prevention",
+      "retrieved_at": "2026-12-30T07:55:40.484580+00:00",
+      "rights_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION",
+      "source_id": "SRC-CDC-YB-SUN",
+      "source_title": "sun-exposure-in-travelers.html"
+    },
+    {
+      "canonical_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/heat-and-cold-illness-in-travelers.html",
+      "content_hash": "ea3b6dbd3ec75359f0a001f010c682a30976a0641bc10519bf08b5ad765cf759",
+      "document_id": "bc3e09280f69afc7a7011639b85ad5af4b7231a6ac4acac65ee4b6bf5a76d855",
+      "jurisdiction": "US",
+      "publisher_name": "Centers for Disease Control and Prevention",
+      "retrieved_at": "2026-12-30T07:55:40.484580+00:00",
+      "rights_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION",
+      "source_id": "SRC-CDC-YB-HEAT-COLD",
+      "source_title": "heat-and-cold-illness-in-travelers.html"
+    },
+    {
+      "canonical_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+      "content_hash": "e12287d270b4d7a205212f9826a3d69559ad23e227bd00d85b045b88ca718c70",
+      "document_id": "b02901a948eae352e5a5f0916d90e42060a6c365746d03ab2597f8749f16fca5",
+      "jurisdiction": "US",
+      "publisher_name": "Centers for Disease Control and Prevention",
+      "retrieved_at": "2026-12-30T07:55:40.484580+00:00",
+      "rights_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION",
+      "source_id": "SRC-CDC-YB-ALTITUDE",
+      "source_title": "high-altitude-travel-and-altitude-illness.html"
+    },
+    {
+      "canonical_url": "https://www.cdc.gov/yellow-book/hcp/travel-for-work-other/adventure-travel.html",
+      "content_hash": "6a8373b26314792a804b019d2907928f00b78fffb8941da043e2881cf78ec561",
+      "document_id": "2cc9288107ba1c9c6d0ac2a61c4eb7a6a4aa5d9ccece497e272d239b09cb5b9d",
+      "jurisdiction": "US",
+      "publisher_name": "Centers for Disease Control and Prevention",
+      "retrieved_at": "2026-12-30T07:55:40.484580+00:00",
+      "rights_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION",
+      "source_id": "SRC-CDC-YB-ADVENTURE",
+      "source_title": "adventure-travel.html"
+    }
+  ],
+  "duplicate_document_count": 0,
+  "manifest_sha256": "2d1ae5d10bd943059a7c9103b77b9780333dfdb0f1f7344b65243ad9a11020ad",
+  "retrieved_at": "2026-12-30T07:55:40.484580+00:00"
+}

@@ -91,7 +91,7 @@ Extract and normalise structured entities (location, destination, date, duration
 
 ---
 
-## Phase 3 — Knowledge Retrieval (`NOT STARTED` — Awaiting Separate Authorisation)
+## Phase 3 — Knowledge Retrieval (`IN PROGRESS`)
 
 ### Objective
 Retrieve relevant, source-grounded knowledge snippets for weather, heat-health, travel, packing, and safety using BM25 as the initial baseline.

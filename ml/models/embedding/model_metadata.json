@@ -1,0 +1,458 @@
+{
+  "model_id": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "license": "MIT",
+  "dimensions": 384,
+  "query_prefix": "query: ",
+  "passage_prefix": "passage: ",
+  "max_tokens": 512,
+  "files": [
+    {
+      "path": ".cache/huggingface/.gitignore",
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "size": 1
+    },
+    {
+      "path": ".cache/huggingface/CACHEDIR.TAG",
+      "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+      "size": 195
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/ArguAna.yaml.metadata",
+      "sha256": "c0c38c27276c2d2f82c5023004cb92c616a337f81a2a5a38065f6774c0a423ca",
+      "size": 102
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightAopsRetrieval.yaml.metadata",
+      "sha256": "71b159c90ff410ccb84a4cfed5f2156f6609f8156e9a9de8388bfe8842cbfdad",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightBiologyLongRetrieval.yaml.metadata",
+      "sha256": "de7ff29e65b43272d47c44d6d0e8f33649a104dbe700548bddb22310613ca4f5",
+      "size": 103
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightBiologyRetrieval.yaml.metadata",
+      "sha256": "a25eefff2f2e401cb39eed16c937fd43afd6a0f0b70842cc9d421bf41bb7b030",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightEarthScienceLongRetrieval.yaml.metadata",
+      "sha256": "4c829e31c73a7b84dfa407801475794c6ba44e454d9bb57bafe3d99ddc488a2c",
+      "size": 103
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightEarthScienceRetrieval.yaml.metadata",
+      "sha256": "ee0bc5e70a47843abb093f677c24d166c24d0ec7709a90ce3a70d7b210777d63",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightEconomicsLongRetrieval.yaml.metadata",
+      "sha256": "3bc53f390a9e870dfb19f14c27b3ab6cd3b5c67659e3ecf1c53f66534a4b0b1f",
+      "size": 103
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightEconomicsRetrieval.yaml.metadata",
+      "sha256": "29b01dcf240a673ccd214da94c2454465c6ae0aa14efb447786dc480677f4723",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightLeetcodeRetrieval.yaml.metadata",
+      "sha256": "6be5efec59ae6ab5c62491dd5d90b16aa36d6d0b2f750221cab88ea97424558f",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightPonyLongRetrieval.yaml.metadata",
+      "sha256": "fa9c6f54ee97aaf0af7936d6f389e0206d5f1807af55738eeddfdb8d25b7cd9b",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightPonyRetrieval.yaml.metadata",
+      "sha256": "736566442b827c897423f5807d48e270f96f9a0be498d44948b25cd38ad9bd11",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightPsychologyLongRetrieval.yaml.metadata",
+      "sha256": "cc8de946c1bb9cbd3f59fc3868b625a5dfa1e9e77482bb6181904db664e0ccc7",
+      "size": 103
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightPsychologyRetrieval.yaml.metadata",
+      "sha256": "2e9da8f24f4487b839eb674a9104900c971f24f882381568abe86488a55ebcea",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightRoboticsLongRetrieval.yaml.metadata",
+      "sha256": "d7dab2b94211683a4e6718096e4f69880afb78410cbb8dc18a1755e6153904b5",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightRoboticsRetrieval.yaml.metadata",
+      "sha256": "c9910744d43b9a07991dfd8ba1fecb644894b01823d3a2ed9159f9c489b55504",
+      "size": 103
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightStackoverflowLongRetrieval.yaml.metadata",
+      "sha256": "07ff89103be3d28b4a08734d40a79f158e18b14c9d131852cfc2956ad459c3db",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightStackoverflowRetrieval.yaml.metadata",
+      "sha256": "54ddf6fa4a403840e88101a6ee8086a268fab81582ad1e4c1439ab18fd6f0b1b",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightSustainableLivingLongRetrieval.yaml.metadata",
+      "sha256": "0cf3f7c6060967f76caa4796d0c259c6debbedd13f8fe25b181b9055b72dd789",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightSustainableLivingRetrieval.yaml.metadata",
+      "sha256": "ce8c66e7dec4a54e118e0622bb7c62b976e4a09dc9c20ddc4039e137127e59e5",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightTheoremQAQuestionsRetrieval.yaml.metadata",
+      "sha256": "b959f90584e14115ba716668c5150fd47a7e2d1dd5b849ea4392766de4c8b6e1",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/.eval_results/BrightTheoremQATheoremsRetrieval.yaml.metadata",
+      "sha256": "a723305f45af341662ea857ad8e11a1bf9f58814d969e8336cb9600461ae1045",
+      "size": 103
+    },
+    {
+      "path": ".cache/huggingface/download/.gitattributes.metadata",
+      "sha256": "f015306ba6c0fd3fd0eb771fd257e8ab6f0e6adbefdbcb011309b8034d9e36ff",
+      "size": 103
+    },
+    {
+      "path": ".cache/huggingface/download/1_Pooling/config.json.metadata",
+      "sha256": "f58e8e23b9e1eff65555fa4c502912444ebcf9efa5aa4c3e33f1a18921c8b99a",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/config.json.metadata",
+      "sha256": "7eea1a3879cc2ef2800d29f4a046ae3fa655ea3fc40ce609497fc59e6f50dfb1",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/model.safetensors.metadata",
+      "sha256": "23f7809da186917907acf79cd8395b9d80413e8d7a14f559fc0c3e6b6e5633a1",
+      "size": 127
+    },
+    {
+      "path": ".cache/huggingface/download/modules.json.metadata",
+      "sha256": "3d80e4e1915b26682198b948270cf914a33882d59ddf7665ccec5cfa73f5d75d",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/onnx/config.json.metadata",
+      "sha256": "b22da81cb1a3ae970a3c0c5001abe73e0d747413a72073a6801d0491314921f0",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/onnx/model.onnx.metadata",
+      "sha256": "c8a410d5447cb065da2beb709c2391eda67100bef28c501b06ebc6f280cb5da6",
+      "size": 128
+    },
+    {
+      "path": ".cache/huggingface/download/onnx/model_O4.onnx.metadata",
+      "sha256": "51429b6d1237417004dc9684521de8572a4f10a6e364fac05985bd22be12dbab",
+      "size": 128
+    },
+    {
+      "path": ".cache/huggingface/download/onnx/model_qint8_avx512_vnni.onnx.metadata",
+      "sha256": "fea31920e037912eced7e2901edac0da25d6cc83ba00380e79d7fd06510c47c9",
+      "size": 128
+    },
+    {
+      "path": ".cache/huggingface/download/onnx/sentencepiece.bpe.model.metadata",
+      "sha256": "fed28d6857a888cb3a58e63813b1943fdc61083260975dec17a98df13b38e3a5",
+      "size": 128
+    },
+    {
+      "path": ".cache/huggingface/download/onnx/special_tokens_map.json.metadata",
+      "sha256": "bf12033de733ceb245d6d44b9aa40641d949002cd133d589232f5a6c38a1a8ba",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/onnx/tokenizer.json.metadata",
+      "sha256": "6587470ab882ab3c9ba23501098becde815da4f3c17f79be8fe194f0340cb6fe",
+      "size": 127
+    },
+    {
+      "path": ".cache/huggingface/download/onnx/tokenizer_config.json.metadata",
+      "sha256": "e5561924bf89a0a6fad3ba6058ea35691f3c6868ded394e59fe0678014d8f6a1",
+      "size": 103
+    },
+    {
+      "path": ".cache/huggingface/download/openvino/openvino_model.bin.metadata",
+      "sha256": "f4a0347c9f30fda6dca02c6281e97c3dc4ee51cd21ee06528bc307c7fd194b7c",
+      "size": 128
+    },
+    {
+      "path": ".cache/huggingface/download/openvino/openvino_model.xml.metadata",
+      "sha256": "aa9ca2f0b684c36d287901b7410039ebbc786c0f710309bdba6dbc06cff5bd8f",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/pytorch_model.bin.metadata",
+      "sha256": "a85f317fd41c7977cbfb9345b6264de12266b5fcbc11622c4677653cd4dcc1ec",
+      "size": 128
+    },
+    {
+      "path": ".cache/huggingface/download/README.md.metadata",
+      "sha256": "a8d8c372b9f1ba0888d410f5644bc2c5bf63780746ae2d528cf0871a8699e55c",
+      "size": 103
+    },
+    {
+      "path": ".cache/huggingface/download/sentence_bert_config.json.metadata",
+      "sha256": "d395fb8e7db5069a30aaf16ec46045d8b8a2d7f34185aba2616aae538b26d256",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/sentencepiece.bpe.model.metadata",
+      "sha256": "502c70b8f6cbbb3eb5947d90d701de64dc724c02325d2411d9a41046ee7c4d21",
+      "size": 128
+    },
+    {
+      "path": ".cache/huggingface/download/special_tokens_map.json.metadata",
+      "sha256": "fcf4f1190e70678c2a11329b30e69de633a4609e18179897857081086033f824",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/download/tokenizer.json.metadata",
+      "sha256": "fa812f697ea9bb276e4d03cfbcc72caa26a813f86d5fba6fa4d8d3d26a4a0d64",
+      "size": 128
+    },
+    {
+      "path": ".cache/huggingface/download/tokenizer_config.json.metadata",
+      "sha256": "d7b6e272e0caf0308c331666971c23725222bfecac7cc6ae0ce9b5e0d9e8847f",
+      "size": 104
+    },
+    {
+      "path": ".cache/huggingface/trees/614241f622f53c4eeff9890bdc4f31cfecc418b3.json",
+      "sha256": "f5862c913b10490c9000b30aeabd7bde8db724d040b2d0e433ab4cf5edcb5111",
+      "size": 7326
+    },
+    {
+      "path": ".eval_results/ArguAna.yaml",
+      "sha256": "53c1be5a451d915708a64756b626b7a8772ce8a785d6f4be5a7652709092371c",
+      "size": 575
+    },
+    {
+      "path": ".eval_results/BrightAopsRetrieval.yaml",
+      "sha256": "6027ed1058e852c2c0a9d34fbce4c10d18252681de802a6082282f363651e599",
+      "size": 641
+    },
+    {
+      "path": ".eval_results/BrightBiologyLongRetrieval.yaml",
+      "sha256": "f4ebcfd606c3f1283907d8b4b434fa32848e0e4a122556e701919a95da75b439",
+      "size": 651
+    },
+    {
+      "path": ".eval_results/BrightBiologyRetrieval.yaml",
+      "sha256": "a68fca027604de4c877e7d86b1858c5025c64029c1cddfd351e5d05e010f15d4",
+      "size": 647
+    },
+    {
+      "path": ".eval_results/BrightEarthScienceLongRetrieval.yaml",
+      "sha256": "4256206ca8f244b911a94858b8a7d32854fcad90f701e814bfa808d252fb9a68",
+      "size": 663
+    },
+    {
+      "path": ".eval_results/BrightEarthScienceRetrieval.yaml",
+      "sha256": "5dd5cae91c338408a31ba5a5b824edb36e0d3b0d913e38ef678240deb274209b",
+      "size": 659
+    },
+    {
+      "path": ".eval_results/BrightEconomicsLongRetrieval.yaml",
+      "sha256": "891ee9ad5db6ef7708cc2f73f56bd498ba8ea4ad4b6e061eb33472642f5e9f4b",
+      "size": 655
+    },
+    {
+      "path": ".eval_results/BrightEconomicsRetrieval.yaml",
+      "sha256": "7f0c33852f1da36d56e041479ef085c0ef53ecf786bbe972fe4a7e4f1f7b51d9",
+      "size": 651
+    },
+    {
+      "path": ".eval_results/BrightLeetcodeRetrieval.yaml",
+      "sha256": "7d163f441cf3f929d684af2c9c9933e1d6090b25926d18f467e1b168c5123823",
+      "size": 651
+    },
+    {
+      "path": ".eval_results/BrightPonyLongRetrieval.yaml",
+      "sha256": "502c6c13dd57ae95f4eda6f19f88550b971e7fdb46f13b2873c65d796496e0ab",
+      "size": 645
+    },
+    {
+      "path": ".eval_results/BrightPonyRetrieval.yaml",
+      "sha256": "5b99465cbd9eb7df09b34dde9895f478a88abaa3b5ff4474b49a5d0f5155a72c",
+      "size": 641
+    },
+    {
+      "path": ".eval_results/BrightPsychologyLongRetrieval.yaml",
+      "sha256": "4ad33f80d26bb613e2def7584455f975c7466cdf61335348cf2159fff877dddd",
+      "size": 655
+    },
+    {
+      "path": ".eval_results/BrightPsychologyRetrieval.yaml",
+      "sha256": "fd43e8a64eb654e8773aa3ecbc947026edf42f92c629bdd9da87b8b56d12a137",
+      "size": 653
+    },
+    {
+      "path": ".eval_results/BrightRoboticsLongRetrieval.yaml",
+      "sha256": "9dcdf92946535dcf14304cb906cdec0d9db7bd4412a4a0158103cdb1435c64a3",
+      "size": 653
+    },
+    {
+      "path": ".eval_results/BrightRoboticsRetrieval.yaml",
+      "sha256": "71fdf00946b422675b53f598a22db9d3353cee4c4a153103f7cf7c2011b82f4f",
+      "size": 647
+    },
+    {
+      "path": ".eval_results/BrightStackoverflowLongRetrieval.yaml",
+      "sha256": "d7e90b118eae1abb7b55579913a8da02cf1d337b032c0c998777325910deadf2",
+      "size": 665
+    },
+    {
+      "path": ".eval_results/BrightStackoverflowRetrieval.yaml",
+      "sha256": "9dc868231ebc0a78b94b3f4e681d476d67fb9e9c630626832e0af21e840a5aae",
+      "size": 659
+    },
+    {
+      "path": ".eval_results/BrightSustainableLivingLongRetrieval.yaml",
+      "sha256": "7ddd8840466a84effef1df193ef79e1a6457567925b4e3b28b034832a6d6a45a",
+      "size": 673
+    },
+    {
+      "path": ".eval_results/BrightSustainableLivingRetrieval.yaml",
+      "sha256": "91644839f8ef7ebd5844b2f8ce6719f63af14656e2acef2403895c8b1f859c28",
+      "size": 667
+    },
+    {
+      "path": ".eval_results/BrightTheoremQAQuestionsRetrieval.yaml",
+      "sha256": "00408cfa91d8677d9c6eefd98d37786d4a6a03b2a8cbb9c8d8364633377d797c",
+      "size": 669
+    },
+    {
+      "path": ".eval_results/BrightTheoremQATheoremsRetrieval.yaml",
+      "sha256": "ecb1a69acecd2cb165ff9cd94aec3da58c63fcecd8972258b446f0dbcf5251f1",
+      "size": 667
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+      "size": 1570
+    },
+    {
+      "path": "1_Pooling/config.json",
+      "sha256": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0",
+      "size": 200
+    },
+    {
+      "path": "config.json",
+      "sha256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+      "size": 655
+    },
+    {
+      "path": "model.safetensors",
+      "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+      "size": 470641600
+    },
+    {
+      "path": "modules.json",
+      "sha256": "c6e29747481e8b5dd2b58401966aeac910de39092f90cda9a704b1545f902b04",
+      "size": 387
+    },
+    {
+      "path": "onnx/config.json",
+      "sha256": "bbb7c1333fc4b3e27fbc9cd5d2070aabcc1d4dfb99917c3633e772f97545a6b6",
+      "size": 653
+    },
+    {
+      "path": "onnx/model.onnx",
+      "sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+      "size": 470268510
+    },
+    {
+      "path": "onnx/model_O4.onnx",
+      "sha256": "4654c156f3e4171abc9c716cdb771bf9116455d15ac1aab364aeeede0e3205b0",
+      "size": 235052531
+    },
+    {
+      "path": "onnx/model_qint8_avx512_vnni.onnx",
+      "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+      "size": 118346824
+    },
+    {
+      "path": "onnx/sentencepiece.bpe.model",
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "size": 5069051
+    },
+    {
+      "path": "onnx/special_tokens_map.json",
+      "sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "size": 167
+    },
+    {
+      "path": "onnx/tokenizer.json",
+      "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "size": 17082730
+    },
+    {
+      "path": "onnx/tokenizer_config.json",
+      "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+      "size": 443
+    },
+    {
+      "path": "openvino/openvino_model.bin",
+      "sha256": "22f5a10ec005a1606ec42758dedd52b59dfcb6e3d85de0b6b86946d0bc6cf232",
+      "size": 470027936
+    },
+    {
+      "path": "openvino/openvino_model.xml",
+      "sha256": "d5268b47f8d05ca885ffbc77f136c3406ac6acdf85c482caec66eebab7fa5176",
+      "size": 363385
+    },
+    {
+      "path": "pytorch_model.bin",
+      "sha256": "f0ccb64a2edc689fce7b1895f25146740e4075c3da28c8d0e672a8ba49c51167",
+      "size": 470681649
+    },
+    {
+      "path": "README.md",
+      "sha256": "0038de97aee16258cecbad7ffda4b4febd6953e747a00e0ddbc8e6ed241e9c1c",
+      "size": 497538
+    },
+    {
+      "path": "sentence_bert_config.json",
+      "sha256": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+      "size": 57
+    },
+    {
+      "path": "sentencepiece.bpe.model",
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "size": 5069051
+    },
+    {
+      "path": "special_tokens_map.json",
+      "sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "size": 167
+    },
+    {
+      "path": "tokenizer.json",
+      "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "size": 17082730
+    },
+    {
+      "path": "tokenizer_config.json",
+      "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+      "size": 443
+    }
+  ],
+  "fileset_sha256": "ba20b1c54df9df1f927726b7fff41228c8957a5edb851a84f8cbfd555e532794",
+  "local_only": true
+}

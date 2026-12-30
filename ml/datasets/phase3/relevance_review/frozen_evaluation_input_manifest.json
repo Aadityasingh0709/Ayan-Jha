@@ -1,0 +1,24 @@
+{
+  "benchmark_allowed": false,
+  "bm25_index_version": "phase3-bm25-v1",
+  "chunk_content_hash": "48890e7bff734572051198443feda09295f67b93bfe088cf3da55f7b926ee348",
+  "chunk_manifest_hash": "c858a36262a7fccdbb715334db5a7a95f9f1aaeaeb8fe122fa047697dc9d94ff",
+  "corpus_label": "DEVELOPMENT_CORPUS_US_CDC_ONLY",
+  "corpus_manifest_hash": "5d5ec1b72f084f497111c813aede2a084882438fabeec429dfcbddb47831bba2",
+  "dense_index_version": "phase3-dense-v1",
+  "embedding_artifact_hash": "ba20b1c54df9df1f927726b7fff41228c8957a5edb851a84f8cbfd555e532794",
+  "frozen_at": "2026-12-30T15:28:17.035825+00:00",
+  "hybrid_retrieval_configuration": {
+    "fusion_input": [
+      "BM25",
+      "DENSE"
+    ],
+    "k": 60,
+    "method": "RRF",
+    "top_k": 10
+  },
+  "query_dataset_hash": "f6603ded8142b1789a79dc4897bb9eac4201788ec56bc0c709544a4548ce6a8d",
+  "query_dataset_version": "phase3-candidate-queries-v1",
+  "review_status": "FROZEN",
+  "snapshot_id": "phase3-frozen-2026-12-30"
+}

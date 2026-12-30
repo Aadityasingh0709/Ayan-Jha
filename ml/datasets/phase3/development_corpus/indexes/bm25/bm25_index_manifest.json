@@ -1,0 +1,8 @@
+{
+  "b": 0.75,
+  "chunks_sha256": "48890e7bff734572051198443feda09295f67b93bfe088cf3da55f7b926ee348",
+  "corpus_label": "DEVELOPMENT_CORPUS_US_CDC_ONLY",
+  "index_version": "phase3-bm25-v1",
+  "k1": 1.5,
+  "tokenizer": "unicode_casefold_word"
+}

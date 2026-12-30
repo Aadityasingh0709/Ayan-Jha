@@ -1,6 +1,6 @@
 # Shakti ML Workstream — Phase Verification & Acceptance
 
-**Allowed Statuses:** `PASS` | `FAIL` | `BLOCKED` | `NEEDS REVIEW`
+**Allowed Statuses:** `IN PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NEEDS REVIEW`
 
 > **Progression Rule:** A phase can only be marked `PASS` when all required work has been implemented and verified with **actual executed evidence**. The next phase must **not** start until the previous phase is approved.
 
@@ -28,7 +28,7 @@
 ---
 
 ## Phase 2 — Entity Extraction
-- **Status:** `COMPLETED` *(Closed `2026-12-29` — `rules_based_entity_extractor_v1.0.0`, under explicit **Product Owner `OWNER_BULK_ATTESTATION`**; NOT independent row-by-row human annotation)*
+- **Status:** `PASS` — `COMPLETED` *(Closed `2026-12-29` — `rules_based_entity_extractor_v1.0.0`, under explicit **Product Owner `OWNER_BULK_ATTESTATION`**; NOT independent row-by-row human annotation)*
 - **Deliverables Checklist:** `[x]` Entity schema (`E01`–`E09`) | `[x]` Rule/dictionary extractors (`EN`/`HI`/`HINGLISH`) | `[x]` Normalisers & relative-date/context resolution | `[x]` Bulk-attested reviewed dataset (`967/967`) | `[x]` Leakage-safe evaluation (`ml/experiments/phase2_eval_2026-12-29/summary.md`)
 - **Code Review:** `[x]` Verified via automated test suite & Phase 1 integration tests
 - **Dataset Validation:** `[x]` Passed (`967` rows, `967/967` approved & linked, `0` omitted, candidate CSV unchanged SHA-256 `C0EAC84BF8C87F1F56E74EDEF4C87180786CB0CAEDC891605CD1404B1CE72FB1`; reviewed CSV `ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv` SHA-256 `FB54A8B1EF070DA15FBB879E623B028058F17305CC4CF57AE901183716B0A7CF`)
@@ -45,15 +45,15 @@
 ---
 
 ## Phase 3 — Knowledge Retrieval
-- **Status:** `BLOCKED` (Locked until Phase 2 `PASS`)
+- **Status:** `IN PROGRESS`
 - **Deliverables Checklist:** `[ ]` Trusted source registry | `[ ]` Ingestion/cleaning | `[ ]` BM25 baseline | `[ ]` Embeddings justification note
 - **Code Review:** `[ ]` Pending
-- **Dataset Validation:** `[ ]` Source URLs, dates & freshness verified
-- **Unit Tests:** `[ ]` Pending
+- **Dataset Validation:** `[ ]` 22 registry candidates plus 10 received PDFs and 3 CDC URLs documented; exactly 7 CDC chapter pages approved and ingested into `DEVELOPMENT_CORPUS_US_CDC_ONLY`; 7 NWS/FEMA PDFs remain rights-pending; 3 WHO PDFs are CC BY-NC-SA 3.0 IGO and not approved for a commercial corpus; 120 candidate queries and 1,729 pooled query-chunk pairs remain PENDING
+- **Unit Tests:** `[ ]` Phase 3 retrieval tests implemented; full acceptance gate pending
 - **Integration Tests:** `[ ]` Pending
-- **Actual Metrics:** *Not yet measured.*
-- **Evidence References:** *None yet.*
-- **Known Limitations:** *TBD*
+- **Actual Metrics:** *BM25/dense/hybrid benchmark not yet measured on a reviewed qrels set. Frozen evaluation snapshot and pooled annotation files are prepared.*
+- **Evidence References:** `ml/docs/PHASE3_SOURCE_REGISTRY.md`, `ml/docs/PHASE3_EXECUTION_PACKAGE.md`, `ml/datasets/phase3/candidate_queries.jsonl`
+- **Known Limitations:** PDF ingestion has not started; no dense embedding model revision/checksum has been benchmarked; no reviewed held-out qrels or final metrics exist.
 - **Reviewer Approval:** *Pending*
 
 ---

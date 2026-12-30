@@ -1,0 +1,8 @@
+{
+  "chunk_count": 88,
+  "chunks_sha256": "48890e7bff734572051198443feda09295f67b93bfe088cf3da55f7b926ee348",
+  "corpus_label": "DEVELOPMENT_CORPUS_US_CDC_ONLY",
+  "document_count": 7,
+  "overlap_tokens": 50,
+  "target_tokens": 350
+}

@@ -73,7 +73,26 @@ Phase 1 (Intent Classification) is `COMPLETED` (`PASS`) as a development enginee
 
 Phase 2 (Entity Extraction) is `COMPLETED` (`rules_based_entity_extractor_v1.0.0`). The reviewed Phase 2 dataset (`ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv`, 967 records, Approval ID `PH2-a6fb7da7-c768-4438-9c63-8904d150651e`) was approved via Product Owner bulk attestation (`OWNER_BULK_ATTESTATION`), not independent row-by-row human verification. The original candidate dataset (`ml/datasets/phase2/shakti_phase2_annotation_ready_candidates.csv`) remains unchanged, and the reported 100% evaluation scores reflect internal consistency and regression integrity — not independent real-world extraction accuracy.
 
-Phase 3 (Knowledge Retrieval) is **NOT STARTED** and awaits separate Product Owner authorisation.
+Phase 3 (Knowledge Retrieval) is **IN PROGRESS**. The approved scope is global
+official knowledge, EN/HI/HINGLISH queries, and hybrid BM25 plus local dense
+retrieval. No source is approved for ingestion merely because it appears in the
+candidate registry.
+
+The initial 10-document source drop is preserved with checksums and documented
+at document level. Seven NWS/FEMA PDFs remain rights-pending. Three WHO PDFs
+carry CC BY-NC-SA 3.0 IGO restrictions and are not approved for a commercial
+corpus. Selected CDC Yellow Book chapter pages are approved for text-only
+ingestion subject to attribution, no-endorsement disclaimer, no-substantive-change
+and third-party-image exclusions.
+
+The first controlled ingestion corpus contains exactly seven approved CDC
+Yellow Book chapter pages, labelled `DEVELOPMENT_CORPUS_US_CDC_ONLY`. It contains
+7 documents and 88 deterministic chunks. NWS/FEMA PDFs and WHO/WMO PDFs remain
+excluded. Final retrieval benchmarks remain pending reviewed qrels.
+
+The Phase 3 evaluation inputs are frozen. The 120-query pooled annotation
+workflow contains 1,729 unique query-chunk pairs, all initially PENDING.
+No human relevance decisions or benchmark metrics have been fabricated.
 
 ## Instructions for Future AI Coding Agents
 

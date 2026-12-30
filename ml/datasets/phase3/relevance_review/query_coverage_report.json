@@ -1,0 +1,1090 @@
+{
+  "corpus_label": "DEVELOPMENT_CORPUS_US_CDC_ONLY",
+  "coverage_status_counts": {
+    "NEEDS_REVIEW": 120
+  },
+  "generated_at": "2026-12-30T15:28:43.736915+00:00",
+  "queries": [
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0001",
+      "query_text": "What official guidance exists for extreme heat and health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0002",
+      "query_text": "What should travellers know about general travel health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 19,
+      "query_id": "P3Q-0003",
+      "query_text": "How do public authorities define a disaster early warning system?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0004",
+      "query_text": "What official tourism context is available for United States?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0005",
+      "query_text": "What hiking safety guidance does the competent park authority publish?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 16,
+      "query_id": "P3Q-0006",
+      "query_text": "What official entry-rule guidance applies for travel to Brazil?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0007",
+      "query_text": "What official guidance exists for extreme heat and health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0008",
+      "query_text": "What should travellers know about general travel health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 19,
+      "query_id": "P3Q-0009",
+      "query_text": "How do public authorities define a disaster early warning system?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0010",
+      "query_text": "What official tourism context is available for United States?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0011",
+      "query_text": "What hiking safety guidance does the competent park authority publish?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 16,
+      "query_id": "P3Q-0012",
+      "query_text": "What official entry-rule guidance applies for travel to Brazil?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0013",
+      "query_text": "What official guidance exists for extreme heat and health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0014",
+      "query_text": "What should travellers know about general travel health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 19,
+      "query_id": "P3Q-0015",
+      "query_text": "How do public authorities define a disaster early warning system?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0016",
+      "query_text": "What official tourism context is available for United States?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0017",
+      "query_text": "What hiking safety guidance does the competent park authority publish?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 16,
+      "query_id": "P3Q-0018",
+      "query_text": "What official entry-rule guidance applies for travel to Brazil?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0019",
+      "query_text": "What official guidance exists for extreme heat and health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0020",
+      "query_text": "What should travellers know about general travel health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 19,
+      "query_id": "P3Q-0021",
+      "query_text": "How do public authorities define a disaster early warning system?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0022",
+      "query_text": "What official tourism context is available for United States?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0023",
+      "query_text": "What hiking safety guidance does the competent park authority publish?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 16,
+      "query_id": "P3Q-0024",
+      "query_text": "What official entry-rule guidance applies for travel to Brazil?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0025",
+      "query_text": "What official guidance exists for extreme heat and health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0026",
+      "query_text": "What should travellers know about general travel health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 19,
+      "query_id": "P3Q-0027",
+      "query_text": "How do public authorities define a disaster early warning system?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0028",
+      "query_text": "What official tourism context is available for United States?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0029",
+      "query_text": "What hiking safety guidance does the competent park authority publish?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 16,
+      "query_id": "P3Q-0030",
+      "query_text": "What official entry-rule guidance applies for travel to Brazil?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0031",
+      "query_text": "What official guidance exists for extreme heat and health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0032",
+      "query_text": "What should travellers know about general travel health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 19,
+      "query_id": "P3Q-0033",
+      "query_text": "How do public authorities define a disaster early warning system?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0034",
+      "query_text": "What official tourism context is available for United States?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0035",
+      "query_text": "What hiking safety guidance does the competent park authority publish?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 16,
+      "query_id": "P3Q-0036",
+      "query_text": "What official entry-rule guidance applies for travel to Brazil?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 18,
+      "query_id": "P3Q-0037",
+      "query_text": "What official guidance exists for extreme heat and health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0038",
+      "query_text": "What should travellers know about general travel health?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 19,
+      "query_id": "P3Q-0039",
+      "query_text": "How do public authorities define a disaster early warning system?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "EN",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0040",
+      "query_text": "What official tourism context is available for United States?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0041",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0042",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0043",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 12,
+      "query_id": "P3Q-0044",
+      "query_text": "Japan के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0045",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0046",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0047",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 11,
+      "query_id": "P3Q-0048",
+      "query_text": "Brazil के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0049",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0050",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0051",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 20,
+      "query_id": "P3Q-0052",
+      "query_text": "United States के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0053",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0054",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0055",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 12,
+      "query_id": "P3Q-0056",
+      "query_text": "Japan के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0057",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0058",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0059",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 11,
+      "query_id": "P3Q-0060",
+      "query_text": "Brazil के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0061",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0062",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0063",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 20,
+      "query_id": "P3Q-0064",
+      "query_text": "United States के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0065",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0066",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0067",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 12,
+      "query_id": "P3Q-0068",
+      "query_text": "Japan के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0069",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0070",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0071",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 11,
+      "query_id": "P3Q-0072",
+      "query_text": "Brazil के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0073",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0074",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0075",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 20,
+      "query_id": "P3Q-0076",
+      "query_text": "United States के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0077",
+      "query_text": "भीषण गर्मी और स्वास्थ्य के लिए आधिकारिक मार्गदर्शन क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0078",
+      "query_text": "यात्रियों के लिए सामान्य यात्रा स्वास्थ्य सलाह क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 10,
+      "query_id": "P3Q-0079",
+      "query_text": "आपदा प्रारंभिक चेतावनी प्रणाली को आधिकारिक स्रोत कैसे परिभाषित करता है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HI",
+      "pooled_unique_chunk_count": 12,
+      "query_id": "P3Q-0080",
+      "query_text": "Japan के लिए आधिकारिक पर्यटन संदर्भ क्या है?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0081",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0082",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0083",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 11,
+      "query_id": "P3Q-0084",
+      "query_text": "Brazil ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0085",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0086",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0087",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 16,
+      "query_id": "P3Q-0088",
+      "query_text": "United States ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0089",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0090",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0091",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 13,
+      "query_id": "P3Q-0092",
+      "query_text": "Japan ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0093",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0094",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0095",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 11,
+      "query_id": "P3Q-0096",
+      "query_text": "Brazil ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0097",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0098",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0099",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 16,
+      "query_id": "P3Q-0100",
+      "query_text": "United States ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0101",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0102",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0103",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 13,
+      "query_id": "P3Q-0104",
+      "query_text": "Japan ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0105",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0106",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0107",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 11,
+      "query_id": "P3Q-0108",
+      "query_text": "Brazil ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0109",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0110",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0111",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 16,
+      "query_id": "P3Q-0112",
+      "query_text": "United States ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0113",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0114",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0115",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 13,
+      "query_id": "P3Q-0116",
+      "query_text": "Japan ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 17,
+      "query_id": "P3Q-0117",
+      "query_text": "Extreme heat aur health ke liye official guidance kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0118",
+      "query_text": "International travel health ke liye general precautions kya hain?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 15,
+      "query_id": "P3Q-0119",
+      "query_text": "Disaster early warning system ka official meaning kya hai?",
+      "review_status": "PENDING"
+    },
+    {
+      "corpus_coverage_status": "NEEDS_REVIEW",
+      "coverage_note": "No human relevance judgement has been made.",
+      "language": "HINGLISH",
+      "pooled_unique_chunk_count": 11,
+      "query_id": "P3Q-0120",
+      "query_text": "Brazil ke official tourism facts kya hain?",
+      "review_status": "PENDING"
+    }
+  ],
+  "query_count": 120
+}

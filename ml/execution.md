@@ -1,7 +1,7 @@
 # Shakti ML Workstream — Live Operational Execution Record
 
-**PROJECT STATUS:** `SHAKTI ML PHASE 2 COMPLETED — PHASE 3 AWAITING AUTHORISATION` *(Platform Phase 0 remains open/blocked)*
-**ACTIVE PHASE:** `PHASE 2 — ENTITY EXTRACTION` (`COMPLETED`)
+**PROJECT STATUS:** `SHAKTI ML PHASE 3 IN PROGRESS — GLOBAL HYBRID KNOWLEDGE RETRIEVAL` *(Platform Phase 0 remains open/blocked)*
+**ACTIVE PHASE:** `PHASE 3 — KNOWLEDGE RETRIEVAL` (`IN PROGRESS`)
 **PHASE 2 IMPLEMENTATION / VERSION:** `rules_based_entity_extractor_v1.0.0` (`ml/src/entities/extractor.py`)
 **PHASE 2 COMPLETION DATE:** `2026-12-29`
 **PHASE 2 FINAL DATASET:** `ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv` (`967` records, SHA-256 `FB54A8B1EF070DA15FBB879E623B028058F17305CC4CF57AE901183716B0A7CF`)
@@ -33,6 +33,19 @@
 - `[2026-12-29]` Executed Phase 2 leakage-safe group evaluation (`ml/experiments/phase2_eval_2026-12-29/summary.md`): `dev=774`, `test=193` (`752` groups, `0` cross-split leaks); held-out test micro P/R/F1 `1.0000`/`1.0000`/`1.0000` (`TP=209, FP=0, FN=0`); full 967-row regression P/R/F1 `1.0000`/`1.0000`/`1.0000`.
 - `[2026-12-29]` Verified Phase 1 + Phase 2 automated test suite: `pytest ml/tests -v` → **`22 passed in 12.07s`** (Phase 1 model unmodified).
 - `[2026-12-29]` Closed **Phase 2 — Entity Extraction** as `COMPLETED` under explicit Product Owner bulk attestation.
+- `[2026-12-29]` Reconciled Phase 2 as `PASS — COMPLETED` and set Phase 3 to `IN PROGRESS`.
+- `[2026-12-29]` Added the approved Phase 3 source registry and execution package to `ml/docs/`.
+- `[2026-12-29]` Implemented provenance schemas, Unicode normalization, BM25, exact local dense cosine retrieval, RRF hybrid fusion, query construction, source eligibility, chunking and freshness policy.
+- `[2026-12-29]` Generated 120 unreviewed Phase 3 candidate queries (40 EN, 40 HI, 40 HINGLISH); no candidate qrels are approved.
+- `[2026-12-30]` Preserved the 10 official-source PDFs, original manifest and SHA-256 checksums under `ml/datasets/phase3/`.
+- `[2026-12-30]` Created a document-level registry and verified publisher, jurisdiction, publication date, licence, reuse and attribution conditions. Seven NWS/FEMA PDFs remain `RIGHTS_PENDING`; three WHO PDFs are CC BY-NC-SA 3.0 IGO and not approved for a commercial corpus.
+- `[2026-12-30]` Added and inspected the three CDC Yellow Book URLs and relevant chapter pages. Seven text chapters are approved for text-only ingestion with CDC attribution/disclaimer conditions; all images and third-party materials are excluded.
+- `[2026-12-30]` Performed the first controlled CDC-only ingestion of exactly seven approved Yellow Book chapters. Corpus label: `DEVELOPMENT_CORPUS_US_CDC_ONLY`; 7 documents, 88 chunks.
+- `[2026-12-30]` Built deterministic BM25 and exact local dense indexes. Dense model: `intfloat/multilingual-e5-small`, revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, MIT, 384 dimensions.
+- `[2026-12-30]` Final BM25/dense/hybrid benchmark remains pending because reviewed relevance judgements do not exist.
+- `[2026-12-30]` Froze the evaluation inputs and generated an auditable pooled relevance-annotation workflow for all 120 queries.
+- `[2026-12-30]` Generated 1,729 unique query-chunk annotation rows across BM25, dense and hybrid RRF top-10 pools; all rows are PENDING and unreviewed.
+- `[2026-12-30]` No relevance grades or human reviewers were fabricated. Benchmarking remains disabled until reviewed judgements exist.
 
 ### Known Limitations & Accepted Risks
 - Phase 1 & Phase 2 datasets are **synthetic LLM-generated candidate corpora** approved via owner bulk attestation — **not** independent row-by-row human verification, and metrics do not establish real-world user performance.
@@ -42,4 +55,6 @@
 - `35` Phase 1 near-duplicate pairs (`>= 90%`) and `10` repeated target-text groups were retained and grouped strictly within the same split.
 
 ### Next Approved Task
-**Phase 3 — Knowledge Retrieval** is **NOT STARTED** and awaits separate Product Owner authorisation.
+Continue Phase 3 retrieval work. Keep the phase `IN PROGRESS` until source
+authority/reuse rights, a reviewed leakage-safe relevance set, reproducible
+BM25/dense/hybrid evaluation, and all acceptance criteria have actual evidence.
