@@ -11,6 +11,7 @@ from typing import Any
 import requests
 from bs4 import BeautifulSoup
 
+from ml.src.retrieval.freshness import freshness_status
 from ml.src.retrieval.normalization import normalize_text
 
 USER_AGENT = "ShaktiML-Phase3-Development/1.0"
@@ -49,29 +50,40 @@ def build_document_record(
     document_id = hashlib.sha256(
         f"{source['canonical_url']}:{content_hash}".encode("utf-8")
     ).hexdigest()
-    return {
+    jurisdiction_codes = source.get("jurisdiction_country_codes") or []
+    jurisdiction = str(source.get("jurisdiction") or (jurisdiction_codes[0] if jurisdiction_codes else "")).strip().upper()
+    rights_status = str(source.get("reuse_permission_status") or source.get("rights_status") or "PENDING").strip().upper()
+    validity_status = str(source.get("validity_status") or "CURRENT").strip().upper()
+    record = {
         "document_id": document_id,
         "source_id": source["source_id"],
-        "document_version": "2026-04-23",
+        "document_version": source.get("document_version") or "2026-04-23",
         "content_hash": content_hash,
         "canonical_url": source["canonical_url"],
         "source_title": extracted["title"] or source.get("source_title") or source["canonical_url"].rstrip("/").split("/")[-1],
         "publisher_name": source["publisher_name"],
         "authority_tier": source["authority_tier"],
-        "jurisdiction": "US",
-        "language_original": "EN",
-        "published_at": source["publication_date"],
+        "jurisdiction": jurisdiction,
+        "jurisdiction_country_codes": list(jurisdiction_codes) if jurisdiction_codes else ([jurisdiction] if jurisdiction else []),
+        "jurisdiction_region": source.get("jurisdiction_region", ""),
+        "language_original": source.get("source_language", "EN"),
+        "published_at": source.get("publication_date") or source.get("published_at"),
         "updated_at": source.get("updated_at"),
         "retrieved_at": retrieved_at,
-        "validity_status": "CURRENT",
-        "freshness_status": "FRESH",
-        "rights_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION",
-        "licence": source["licence"],
-        "attribution": source["attribution"],
+        "valid_from": source.get("valid_from"),
+        "valid_until": source.get("valid_until"),
+        "next_review_at": source.get("next_review_at"),
+        "review_interval_days": source.get("review_interval_days"),
+        "validity_status": validity_status,
+        "rights_status": rights_status,
+        "licence": source.get("licence") or source.get("licence_or_terms_url"),
+        "attribution": source.get("attribution"),
         "disclaimer": source.get("disclaimer"),
         "text_original": extracted["text"],
-        "document_class": "DEVELOPMENT_CORPUS_US_CDC_ONLY",
+        "document_class": source.get("document_class", "DEVELOPMENT_CORPUS_US_CDC_ONLY"),
     }
+    record["freshness_status"] = freshness_status(record)
+    return record
 
 
 def ingest_sources(

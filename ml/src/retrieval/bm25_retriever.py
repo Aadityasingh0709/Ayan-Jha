@@ -32,10 +32,17 @@ class BM25Retriever:
         self.average_length = sum(self.doc_lengths) / max(1, len(documents))
         self.document_count = len(documents)
 
-    def search(self, query: str, top_k: int = 10) -> list[tuple[str, float]]:
+    def search(
+        self,
+        query: str,
+        top_k: int = 10,
+        allowed_chunk_ids: set[str] | None = None,
+    ) -> list[tuple[str, float]]:
         query_terms = Counter(tokenize(query))
         scores: list[tuple[str, float]] = []
         for index, document in enumerate(self.documents):
+            if allowed_chunk_ids is not None and document.chunk_id not in allowed_chunk_ids:
+                continue
             score = 0.0
             length = self.doc_lengths[index]
             for term, query_frequency in query_terms.items():

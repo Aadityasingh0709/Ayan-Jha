@@ -1,9 +1,87 @@
-"""Phase 3 retrieval contracts."""
+"""Phase 3 retrieval contracts and typed response schemas."""
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
+from datetime import datetime
+from enum import Enum
 from typing import Any
+
+
+class RetrievalStatus(str, Enum):
+    ANSWER_FOUND = "ANSWER_FOUND"
+    NO_ANSWER = "NO_ANSWER"
+    CONFLICTING_SOURCES = "CONFLICTING_SOURCES"
+
+
+class RetrievalReasonCode(str, Enum):
+    NO_ELIGIBLE_SOURCES = "NO_ELIGIBLE_SOURCES"
+    NO_RETRIEVAL_CANDIDATES = "NO_RETRIEVAL_CANDIDATES"
+    JURISDICTION_UNRESOLVED = "JURISDICTION_UNRESOLVED"
+    BELOW_EVIDENCE_THRESHOLD = "BELOW_EVIDENCE_THRESHOLD"
+    FRESHNESS_REQUIREMENT_NOT_MET = "FRESHNESS_REQUIREMENT_NOT_MET"
+    RIGHTS_RESTRICTION = "RIGHTS_RESTRICTION"
+    AUTHORITATIVE_SOURCES_DISAGREE = "AUTHORITATIVE_SOURCES_DISAGREE"
+
+
+class RetrievalOperation(str, Enum):
+    TEXT_RETRIEVAL_WITH_ATTRIBUTION = "TEXT_RETRIEVAL_WITH_ATTRIBUTION"
+    TEXT_RETRIEVAL_NO_ATTRIBUTION = "TEXT_RETRIEVAL_NO_ATTRIBUTION"
+    COMMERCIAL_REUSE = "COMMERCIAL_REUSE"
+    MEDIA_REDISTRIBUTION = "MEDIA_REDISTRIBUTION"
+
+
+@dataclass
+class RetrievalContext:
+    country_code: str | None = None
+    region: str | None = None
+    destination: str | None = None
+    requires_jurisdiction_specific_guidance: bool = False
+    operation: str = RetrievalOperation.TEXT_RETRIEVAL_WITH_ATTRIBUTION.value
+    require_freshness: bool = True
+    allow_stale_evergreen: bool = False
+    time_sensitive: bool = False
+    evergreen_max_age_days: int = 365
+    requested_audience: str | None = None
+    now: datetime | None = None
+
+
+@dataclass
+class ExcludedSourceRecord:
+    document_id: str | None
+    chunk_id: str | None
+    source_id: str | None
+    reason_code: str
+    detail: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class ConflictRecord:
+    claim_subject: str
+    jurisdiction: str
+    validity_period: dict[str, str | None]
+    audience: str | None
+    conflicting_sources: list[dict[str, Any]]
+    explanation: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class RetrievalResponse:
+    status: str
+    results: list[dict[str, Any]] = field(default_factory=list)
+    conflicts: list[dict[str, Any]] = field(default_factory=list)
+    excluded_sources: list[dict[str, Any]] = field(default_factory=list)
+    reason: str | None = None
+    diagnostics: dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
 
 
 @dataclass
