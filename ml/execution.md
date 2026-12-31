@@ -1,7 +1,7 @@
 # Shakti ML Workstream — Live Operational Execution Record
 
-**PROJECT STATUS:** `SHAKTI ML PHASE 3 IN PROGRESS — QRELS VALIDATED & BENCHMARK COMPLETED` *(Awaiting Product Owner sign-off; Platform Phase 0 remains open/blocked)*
-**ACTIVE PHASE:** `PHASE 3 — KNOWLEDGE RETRIEVAL` (`IN PROGRESS`)
+**PROJECT STATUS:** `SHAKTI ML PHASE 3 PASS (LIMITED DEVELOPMENT BASELINE) — PHASE 4 AUTHORISED (RETRIEVAL INTEGRATION GATED ON P3-CR-02)` *(Platform Phase 0 remains open/blocked)*
+**ACTIVE PHASE:** `PHASE 3 — KNOWLEDGE RETRIEVAL` (`PASS — LIMITED DEVELOPMENT BASELINE`)
 **PHASE 2 IMPLEMENTATION / VERSION:** `rules_based_entity_extractor_v1.0.0` (`ml/src/entities/extractor.py`)
 **PHASE 2 COMPLETION DATE:** `2026-12-29`
 **PHASE 2 FINAL DATASET:** `ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv` (`967` records, SHA-256 `FB54A8B1EF070DA15FBB879E623B028058F17305CC4CF57AE901183716B0A7CF`)
@@ -53,6 +53,7 @@
 - `[2026-12-31]` Repaired `ml/src/retrieval/qrels_consolidation.py` (configurable workbook directory, `REVIEWED` status support, batch-based provenance, quarantine of `P3Q-CORR-027-*` and `P3Q-CORR-028-*`), regenerated `ml/datasets/phase3/qrels_reviewed/` (`1,156/1,156` validated, `1,076` eligible, `80` quarantined; `USER_SUBMITTED=158`, `USER_APPROVED_ASSISTANT_SUGGESTIONS=998`), and completed BM25 / Dense (`intfloat/multilingual-e5-small` rev `614241f622f53c4eeff9890bdc4f31cfecc418b3`) / Hybrid RRF (`k=60`) benchmark evaluation (`ml/experiments/phase3_eval_2026-12-31/summary.md`) on `81` eligible queries (`88` chunks / `7` CDC docs, `ml/datasets/phase3/development_corpus/chunks.jsonl`).
 - `[2026-12-31]` Verified Phase 3 automated test suite: `pytest ml/tests/test_phase3_annotation.py ml/tests/test_phase3_retrieval.py ml/tests/test_phase3_human_annotation.py -v` → **`20 passed`**.
 - `[2026-12-31]` Completed post-patch reproducibility run (`evaluate_phase3.py` dynamically loading `revision=614241f622f53c4eeff9890bdc4f31cfecc418b3` from `model_metadata.json`, identical metrics), independent code review (`ml/reviews/PHASE3_CODE_REVIEW.md`), source coverage matrix (`ml/docs/PHASE3_SOURCE_COVERAGE_MATRIX.md`), and integration/regression tests (`ml/tests/test_phase3_integration.py`, `ml/experiments/phase3_eval_2026-12-31/INTEGRATION_TEST_REPORT.md`) — **`23 passed in 15.24s`**. Phase 3 remains `IN PROGRESS` awaiting Product Owner sign-off.
+- `[2026-12-31]` **Product Owner Scope Decision (`ml/docs/PHASE3_PRODUCT_OWNER_ACCEPTANCE.md`):** Closed **Phase 3 — Knowledge Retrieval** as `PASS` (`LIMITED DEVELOPMENT BASELINE — PRODUCT OWNER ACCEPTED SCOPE DEVIATION`). India sources (IMD, NDMA Sachet), global coverage, and `P3-CR-02` (`HybridRetriever` runtime filtering/no-answer/conflicting-source) are tracked in `ml/docs/PHASE3_DEFERRED_WORK.md`; retrieval must not be exposed to users until `P3-CR-02` is resolved.
 
 ### Known Limitations & Accepted Risks
 - Phase 1 & Phase 2 datasets are **synthetic LLM-generated candidate corpora** approved via owner bulk attestation — **not** independent row-by-row human verification, and metrics do not establish real-world user performance.
@@ -62,4 +63,4 @@
 - `35` Phase 1 near-duplicate pairs (`>= 90%`) and `10` repeated target-text groups were retained and grouped strictly within the same split.
 
 ### Next Approved Task
-Review Phase 3 benchmark evidence (`ml/phase_verification.md`, `ml/experiments/phase3_eval_2026-12-31/summary.md`) and obtain formal Product Owner sign-off. Keep Phase 3 `IN PROGRESS` until source authority/reuse rights and acceptance sign-off are complete.
+**Phase 4 — Conversation Management** may begin within its approved scope, **without integrating or exposing the retrieval pipeline to users until `P3-CR-02` is resolved and verified**.

@@ -1,7 +1,7 @@
 # Shakti Phase 3 — Source Governance & Coverage Matrix
 
 **Policy:** Official-source-only (`ml/docs/PHASE3_SOURCE_POLICY.md`).  
-**Development Corpus vs. Global Readiness:** The current development corpus (`DEVELOPMENT_CORPUS_US_CDC_ONLY`, `7` US CDC Yellow Book chapters, `88` chunks) is a **controlled English-language development/benchmark corpus only**. It does **not** establish global or India-first retrieval readiness.
+**Development Corpus vs. Global Readiness:** The current development corpus (`DEVELOPMENT_CORPUS_US_CDC_ONLY`, `7` US CDC Yellow Book chapters, `88` chunks, `EN` only) is a **controlled development/benchmark corpus accepted for the Phase 3 limited development baseline** (`ml/docs/PHASE3_PRODUCT_OWNER_ACCEPTANCE.md`). It does **not** establish global retrieval readiness or multilingual source coverage. India-specific sources (IMD, NDMA Sachet) and global coverage are deferred (`ml/docs/PHASE3_DEFERRED_WORK.md`), not rejected.
 
 ---
 
