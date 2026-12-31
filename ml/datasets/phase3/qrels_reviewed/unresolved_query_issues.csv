@@ -1,1 +1,7 @@
 query_id,issue,action
+P3Q-CORR-027-EN,INVALID_FRAGMENTARY_QUERY,Exclude from ordinary relevance interpretation; do not treat zero grades as valid non-relevance judgments.
+P3Q-CORR-027-HI,INVALID_FRAGMENTARY_QUERY,Exclude from ordinary relevance interpretation; do not treat zero grades as valid non-relevance judgments.
+P3Q-CORR-027-HINGLISH,INVALID_FRAGMENTARY_QUERY,Exclude from ordinary relevance interpretation; do not treat zero grades as valid non-relevance judgments.
+P3Q-CORR-028-EN,QUERY_INTERPRETATION_REVIEW,Quarantined for query interpretation review; exclude from ordinary qrels scoring until resolved.
+P3Q-CORR-028-HI,QUERY_INTERPRETATION_REVIEW,Quarantined for query interpretation review; exclude from ordinary qrels scoring until resolved.
+P3Q-CORR-028-HINGLISH,QUERY_INTERPRETATION_REVIEW,Quarantined for query interpretation review; exclude from ordinary qrels scoring until resolved.
