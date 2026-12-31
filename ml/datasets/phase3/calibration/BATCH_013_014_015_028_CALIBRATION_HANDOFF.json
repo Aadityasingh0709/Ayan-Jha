@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "record_type": "CALIBRATION_BATCH_HANDOFF",
+  "batch_id": "P3Q-CORR-BATCH-013-014-015-028",
+  "decision_date": "2026-12-31",
+  "approval_statement": "yess",
+  "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+  "scenario_ids": [
+    "P3Q-CORR-013",
+    "P3Q-CORR-014",
+    "P3Q-CORR-015",
+    "P3Q-CORR-028"
+  ],
+  "scenario_count": 4,
+  "candidate_pair_count": 173,
+  "language_counts": {
+    "EN": 69,
+    "HI": 40,
+    "HINGLISH": 64
+  },
+  "grade_counts_recomputed_from_candidate_pairs": {
+    "0": 21,
+    "1": 56,
+    "2": 60,
+    "3": 36
+  },
+  "scenario_summaries": {
+    "013": {
+      "scenario_id": "P3Q-CORR-013",
+      "scenario_title": "Outdoor activities requiring extra heat precautions",
+      "candidate_pair_count": 46,
+      "distinct_chunk_count": 24,
+      "language_counts": {
+        "EN": 19,
+        "HI": 10,
+        "HINGLISH": 17
+      },
+      "grade_counts": {
+        "0": 7,
+        "1": 18,
+        "2": 12,
+        "3": 9
+      },
+      "qrels_pending_rows": 46,
+      "qrels_grades_blank": 46,
+      "reviewer_blank": 46,
+      "reviewed_at_blank": 46
+    },
+    "014": {
+      "scenario_id": "P3Q-CORR-014",
+      "scenario_title": "Adapting hiking plans to reduce altitude risk",
+      "candidate_pair_count": 41,
+      "distinct_chunk_count": 22,
+      "language_counts": {
+        "EN": 17,
+        "HI": 10,
+        "HINGLISH": 14
+      },
+      "grade_counts": {
+        "0": 4,
+        "1": 11,
+        "2": 20,
+        "3": 6
+      },
+      "qrels_pending_rows": 41,
+      "qrels_grades_blank": 41,
+      "reviewer_blank": 41,
+      "reviewed_at_blank": 41
+    },
+    "015": {
+      "scenario_id": "P3Q-CORR-015",
+      "scenario_title": "Precautions for outdoor travel in strong sun",
+      "candidate_pair_count": 43,
+      "distinct_chunk_count": 23,
+      "language_counts": {
+        "EN": 16,
+        "HI": 10,
+        "HINGLISH": 17
+      },
+      "grade_counts": {
+        "0": 7,
+        "1": 10,
+        "2": 11,
+        "3": 15
+      },
+      "qrels_pending_rows": 43,
+      "qrels_grades_blank": 43,
+      "reviewer_blank": 43,
+      "reviewed_at_blank": 43
+    },
+    "028": {
+      "scenario_id": "P3Q-CORR-028",
+      "scenario_title": "Meaning of weather in general travel guidance",
+      "candidate_pair_count": 43,
+      "distinct_chunk_count": 23,
+      "language_counts": {
+        "EN": 17,
+        "HI": 10,
+        "HINGLISH": 16
+      },
+      "grade_counts": {
+        "0": 3,
+        "1": 17,
+        "2": 17,
+        "3": 6
+      },
+      "qrels_pending_rows": 43,
+      "qrels_grades_blank": 43,
+      "reviewer_blank": 43,
+      "reviewed_at_blank": 43
+    }
+  },
+  "source_annotation_csv": "qrels_static_annotation_ready(1).csv",
+  "source_annotation_csv_sha256": "617bdc8b1e8c139ff89bcae60f911bb10289276002e7d99b730e1a5b0f8fec60",
+  "source_annotation_xlsx": "qrels_static_annotation_template(1).xlsx",
+  "source_annotation_xlsx_sha256": "fa4bbf6292fc1797934928aad0e46dc988fef61b59a6946f826c137c373d2900",
+  "qrels_integrity_check": {
+    "scenario_rows_checked": 173,
+    "review_status_counts": {
+      "PENDING": 173
+    },
+    "relevance_grade_blank_count": 173,
+    "reviewer_blank_count": 173,
+    "reviewed_at_blank_count": 173,
+    "unique_query_chunk_pairs": 173,
+    "qrels_mutation_performed": false
+  },
+  "integration_instructions": [
+    "Append each scenario decision as a separate entry to calibration_decisions.json, preserving all existing Scenario 001–012 records.",
+    "Do not write suggested_relevance_grade values into qrels.",
+    "Do not change review_status, reviewer, reviewed_at, reviewer_notes or corpus_coverage_status in qrels.",
+    "Keep all work on the existing pre-commit branch; do not create branches, commit, push or merge.",
+    "Run the full test suite and report per-scenario record validation and qrels immutability."
+  ],
+  "source_annotation_rows_remain_pending": true
+}

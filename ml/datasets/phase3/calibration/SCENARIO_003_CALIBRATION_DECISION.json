@@ -1,0 +1,429 @@
+{
+  "scenario_id": "003",
+  "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+  "purpose": "Establish the initial relevance-grading standard for subsequent static retrieval annotation.",
+  "approved_by": "User",
+  "query_ids": {
+    "EN": "P3Q-CORR-003-EN",
+    "HI": "P3Q-CORR-003-HI",
+    "HINGLISH": "P3Q-CORR-003-HINGLISH"
+  },
+  "queries": {
+    "EN": "What heat precautions should older travelers discuss before a trip?",
+    "HI": "बुज़ुर्ग यात्री यात्रा से पहले गर्मी से बचाव के लिए क्या सलाह लें?",
+    "HINGLISH": "Older travelers ko trip se pehle heat precautions kya discuss karni chahiye?"
+  },
+  "candidate_pair_count": 39,
+  "language_counts": {
+    "EN": 16,
+    "HI": 10,
+    "HINGLISH": 13
+  },
+  "grade_counts": {
+    "0": 8,
+    "1": 18,
+    "2": 11,
+    "3": 2
+  },
+  "candidate_pairs": [
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "04907ff2ad5c",
+      "suggested_relevance_grade": 1,
+      "rationale": "Cardiac medications, including considerations for older adults; not heat-specific.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "04907ff2ad5c",
+      "suggested_relevance_grade": 1,
+      "rationale": "Cardiac medications, including considerations for older adults; not heat-specific.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "0c74fb887694",
+      "suggested_relevance_grade": 2,
+      "rationale": "Hot-weather clothing, lightweight fabrics, hats and sun protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "0c804a215335",
+      "suggested_relevance_grade": 0,
+      "rationale": "Travel insurance and emergency evacuation.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "16d233b3922c",
+      "suggested_relevance_grade": 1,
+      "rationale": "Pre-trip review of chronic conditions and medications.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "16d233b3922c",
+      "suggested_relevance_grade": 1,
+      "rationale": "Pre-trip review of chronic conditions and medications.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "16d233b3922c",
+      "suggested_relevance_grade": 1,
+      "rationale": "Pre-trip review of chronic conditions and medications.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "2b292cb224e8",
+      "suggested_relevance_grade": 1,
+      "rationale": "General pre-travel health and environmental-risk discussion.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "2b292cb224e8",
+      "suggested_relevance_grade": 1,
+      "rationale": "General pre-travel health and environmental-risk discussion.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "2b292cb224e8",
+      "suggested_relevance_grade": 1,
+      "rationale": "General pre-travel health and environmental-risk discussion.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "303d450cdf14",
+      "suggested_relevance_grade": 1,
+      "rationale": "General travel-health kit and equipment.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "303d450cdf14",
+      "suggested_relevance_grade": 1,
+      "rationale": "General travel-health kit and equipment.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "3af8ea04f1ff",
+      "suggested_relevance_grade": 2,
+      "rationale": "Pre-trip adventure safety guidance, including heat-stroke recognition.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "3af8ea04f1ff",
+      "suggested_relevance_grade": 2,
+      "rationale": "Pre-trip adventure safety guidance, including heat-stroke recognition.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "3af8ea04f1ff",
+      "suggested_relevance_grade": 2,
+      "rationale": "Pre-trip adventure safety guidance, including heat-stroke recognition.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "56b188d03c64",
+      "suggested_relevance_grade": 1,
+      "rationale": "Individual health-risk assessment and consultation.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "56b188d03c64",
+      "suggested_relevance_grade": 1,
+      "rationale": "Individual health-risk assessment and consultation.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "57ba7304f624",
+      "suggested_relevance_grade": 2,
+      "rationale": "Heat illness risk, cardiovascular health, chronic disease and medication factors.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "57ba7304f624",
+      "suggested_relevance_grade": 2,
+      "rationale": "Heat illness risk, cardiovascular health, chronic disease and medication factors.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "57ba7304f624",
+      "suggested_relevance_grade": 2,
+      "rationale": "Heat illness risk, cardiovascular health, chronic disease and medication factors.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "5dea4fe28d12",
+      "suggested_relevance_grade": 0,
+      "rationale": "Communication and navigation equipment.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "5e903f89eb65",
+      "suggested_relevance_grade": 1,
+      "rationale": "General pre-trip risk communication and activity assessment.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "5e903f89eb65",
+      "suggested_relevance_grade": 1,
+      "rationale": "General pre-trip risk communication and activity assessment.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "61680cfdd627",
+      "suggested_relevance_grade": 0,
+      "rationale": "Cognitive biases in adventure travel.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "61680cfdd627",
+      "suggested_relevance_grade": 0,
+      "rationale": "Cognitive biases in adventure travel.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "62a6c36f9554",
+      "suggested_relevance_grade": 2,
+      "rationale": "Safety kit containing a sun hat, sunscreen and oral rehydration salts.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "82f3a54f168d",
+      "suggested_relevance_grade": 2,
+      "rationale": "Chronic conditions, recurrence of previous heat illness, hydration and medical fitness.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "82f3a54f168d",
+      "suggested_relevance_grade": 2,
+      "rationale": "Chronic conditions, recurrence of previous heat illness, hydration and medical fitness.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "82f3a54f168d",
+      "suggested_relevance_grade": 2,
+      "rationale": "Chronic conditions, recurrence of previous heat illness, hydration and medical fitness.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "a9abf47c6e39",
+      "suggested_relevance_grade": 1,
+      "rationale": "General travel advice with sunscreen and other preventive measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "a9abf47c6e39",
+      "suggested_relevance_grade": 1,
+      "rationale": "General travel advice with sunscreen and other preventive measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "a9abf47c6e39",
+      "suggested_relevance_grade": 1,
+      "rationale": "General travel advice with sunscreen and other preventive measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-EN",
+      "language": "EN",
+      "chunk_id_prefix": "b70658bc76e9",
+      "suggested_relevance_grade": 3,
+      "rationale": "Heat acclimatization, limiting exercise during the first week and avoiding strenuous activity during the hottest part of the day.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "b70658bc76e9",
+      "suggested_relevance_grade": 3,
+      "rationale": "Heat acclimatization, limiting exercise during the first week and avoiding strenuous activity during the hottest part of the day.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "046aa0185eed",
+      "suggested_relevance_grade": 0,
+      "rationale": "Malaria prevention and treatment.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "046aa0185eed",
+      "suggested_relevance_grade": 0,
+      "rationale": "Malaria prevention and treatment.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "15c1036ce83d",
+      "suggested_relevance_grade": 1,
+      "rationale": "General travel-kit items, including sunscreen.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HI",
+      "language": "HI",
+      "chunk_id_prefix": "215fec9fcf46",
+      "suggested_relevance_grade": 0,
+      "rationale": "High-altitude illness prevention.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    },
+    {
+      "query_id": "P3Q-CORR-003-HINGLISH",
+      "language": "HINGLISH",
+      "chunk_id_prefix": "c7abd12307b0",
+      "suggested_relevance_grade": 0,
+      "rationale": "Sexual health and food- or water-borne illness.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_updated": false,
+      "human_annotation_recorded": false
+    }
+  ],
+  "integrity_constraints": {
+    "qrels_rows_modified": false,
+    "relevance_grade_fields_modified": false,
+    "review_status_fields_modified": false,
+    "reviewer_fields_modified": false,
+    "reviewed_at_fields_modified": false,
+    "calibration_approval_is_not_human_annotation": true
+  },
+  "note": "This standalone record documents the user-approved suggested grades only. It does not claim that the individual qrels annotation rows have been completed or approved."
+}

@@ -46,6 +46,10 @@
 - `[2026-12-30]` Froze the evaluation inputs and generated an auditable pooled relevance-annotation workflow for all 120 queries.
 - `[2026-12-30]` Generated 1,729 unique query-chunk annotation rows across BM25, dense and hybrid RRF top-10 pools; all rows are PENDING and unreviewed.
 - `[2026-12-30]` No relevance grades or human reviewers were fabricated. Benchmarking remains disabled until reviewed judgements exist.
+- `[2026-12-30]` Repaired the 120-query evaluation input without altering the original dataset or prior frozen artifacts. The corrected dataset has 40 EN, 40 HI and 40 HINGLISH queries across 40 underlying scenarios, all 12 intent IDs, and explicit static/live separation.
+- `[2026-12-30]` Generated a corrected frozen annotation pool with 1,620 unique query-chunk pairs. All rows remain PENDING and unreviewed.
+- `[2026-12-31]` Recorded Product Owner Calibration Scenario 001 as `USER_APPROVED_CALIBRATION_STANDARD` (A=3, B=2, C=1, D=0). The decision is separate from relevance annotation; no qrels row was graded or assigned reviewer metadata.
+- `[2026-12-31]` Removed unintended leading whitespace from `P3Q-CORR-004-HI` and regenerated affected query, pool, annotation and frozen artifacts.
 
 ### Known Limitations & Accepted Risks
 - Phase 1 & Phase 2 datasets are **synthetic LLM-generated candidate corpora** approved via owner bulk attestation — **not** independent row-by-row human verification, and metrics do not establish real-world user performance.

@@ -1,0 +1,19 @@
+{
+  "benchmark_ready": false,
+  "candidate_pair_count": 1620,
+  "coverage_status_counts": {
+    "NEEDS_REVIEW": 1620
+  },
+  "generated_at": "2026-12-30T18:40:22.529293+00:00",
+  "human_review_complete": false,
+  "language_candidate_pair_counts": {
+    "EN": 634,
+    "HI": 400,
+    "HINGLISH": 586
+  },
+  "query_count": 120,
+  "review_status_counts": {
+    "PENDING": 1620
+  },
+  "reviewed_record_count": 0
+}

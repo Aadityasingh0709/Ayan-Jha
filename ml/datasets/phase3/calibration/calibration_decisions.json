@@ -1,0 +1,256 @@
+[
+  {
+    "scenario": "001",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_a_suggested_grade": 3,
+    "candidate_b_suggested_grade": 2,
+    "candidate_c_suggested_grade": 1,
+    "candidate_d_suggested_grade": 0,
+    "purpose": "Establish initial relevance grading standard for subsequent annotation.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false
+  },
+  {
+    "scenario": "002",
+    "decision": "USER_APPROVED_SUGGESTED_GRADES_FOR_CALIBRATION",
+    "candidate_count": 39,
+    "purpose": "Establish an approved calibration example for relevance grading.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_002_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "003",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 39,
+    "purpose": "Establish the initial relevance-grading standard for subsequent static retrieval annotation.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_003_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "004",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 37,
+    "purpose": "Record the user-approved suggested relevance grades as a calibration decision, separate from qrels annotation.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_004_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "005",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 39,
+    "purpose": "Record the user-approved calibration judgments separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_005_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "006",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 41,
+    "purpose": "Continue the relevance-grading calibration standard for static retrieval annotation.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_006_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "007",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 40,
+    "purpose": "Record Scenario 007 calibration approval separately from qrels; reconciliation issues remain open.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_007_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "008",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 37,
+    "purpose": "Record the user-approved suggested relevance grades separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_008_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "009",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 39,
+    "purpose": "Record the user-approved Scenario 009 calibration examples separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_009_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "010",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 38,
+    "purpose": "Record the approved Scenario 010 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_010_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "011",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 45,
+    "purpose": "Record the approved Scenario 011 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_011_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "012",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 38,
+    "purpose": "Record the approved Scenario 012 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_012_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "029",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 41,
+    "purpose": "Record the approved Scenario 029 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_029_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "033",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 36,
+    "purpose": "Record the approved Scenario 033 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_033_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "037",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 39,
+    "purpose": "Record the approved Scenario 037 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_037_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "038",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 38,
+    "purpose": "Record the approved Scenario 038 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_038_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "039",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 41,
+    "purpose": "Record the approved Scenario 039 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_039_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "040",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 38,
+    "purpose": "Record the approved Scenario 040 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_040_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "034",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 40,
+    "purpose": "Record the approved Scenario 034 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_034_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "035",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 43,
+    "purpose": "Record the approved Scenario 035 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_035_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "036",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 42,
+    "purpose": "Record the approved Scenario 036 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_036_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "030",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 40,
+    "purpose": "Record the approved Scenario 030 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_030_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "031",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 39,
+    "purpose": "Record the approved Scenario 031 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_031_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "032",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 34,
+    "purpose": "Record the approved Scenario 032 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_032_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "013",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 46,
+    "purpose": "Record the approved Scenario 013 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_013_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "014",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 41,
+    "purpose": "Record the approved Scenario 014 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_014_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "015",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 43,
+    "purpose": "Record the approved Scenario 015 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_015_CALIBRATION_DECISION.json"
+  },
+  {
+    "scenario": "028",
+    "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+    "candidate_count": 43,
+    "purpose": "Record the approved Scenario 028 calibration standard separately from qrels.",
+    "counts_as_completed_relevance_annotation": false,
+    "qrels_rows_modified": false,
+    "record_path": "SCENARIO_028_CALIBRATION_DECISION.json"
+  }
+]

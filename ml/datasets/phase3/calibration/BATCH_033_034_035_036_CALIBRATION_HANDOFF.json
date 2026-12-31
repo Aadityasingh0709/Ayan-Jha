@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "record_type": "CALIBRATION_BATCH_HANDOFF",
+  "batch_id": "P3Q-CORR-BATCH-033-034-035-036",
+  "decision_date": "2026-12-31",
+  "approval_statement": "yes",
+  "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+  "scenario_ids": [
+    "P3Q-CORR-033",
+    "P3Q-CORR-034",
+    "P3Q-CORR-035",
+    "P3Q-CORR-036"
+  ],
+  "scenario_count": 4,
+  "candidate_pair_count": 161,
+  "language_counts": {
+    "EN": 61,
+    "HI": 40,
+    "HINGLISH": 60
+  },
+  "grade_counts_recomputed_from_candidate_pairs": {
+    "0": 17,
+    "1": 40,
+    "2": 63,
+    "3": 41
+  },
+  "scenario_summaries": {
+    "033": {
+      "scenario_id": "P3Q-CORR-033",
+      "scenario_title": "Pre-trip consultation topics for traveler health-risk assessment",
+      "candidate_pair_count": 36,
+      "distinct_chunk_count": 15,
+      "language_counts": {
+        "EN": 13,
+        "HI": 10,
+        "HINGLISH": 13
+      },
+      "grade_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 18,
+        "3": 17
+      },
+      "qrels_pending_rows": 36,
+      "qrels_grades_blank": 36,
+      "reviewer_blank": 36,
+      "reviewed_at_blank": 36
+    },
+    "034": {
+      "scenario_id": "P3Q-CORR-034",
+      "scenario_title": "Health information for high-altitude destinations",
+      "candidate_pair_count": 40,
+      "distinct_chunk_count": 19,
+      "language_counts": {
+        "EN": 15,
+        "HI": 10,
+        "HINGLISH": 15
+      },
+      "grade_counts": {
+        "0": 2,
+        "1": 5,
+        "2": 18,
+        "3": 15
+      },
+      "qrels_pending_rows": 40,
+      "qrels_grades_blank": 40,
+      "reviewer_blank": 40,
+      "reviewed_at_blank": 40
+    },
+    "035": {
+      "scenario_id": "P3Q-CORR-035",
+      "scenario_title": "Planning safer outdoor activity in hot conditions",
+      "candidate_pair_count": 43,
+      "distinct_chunk_count": 20,
+      "language_counts": {
+        "EN": 17,
+        "HI": 10,
+        "HINGLISH": 16
+      },
+      "grade_counts": {
+        "0": 8,
+        "1": 13,
+        "2": 16,
+        "3": 6
+      },
+      "qrels_pending_rows": 43,
+      "qrels_grades_blank": 43,
+      "reviewer_blank": 43,
+      "reviewed_at_blank": 43
+    },
+    "036": {
+      "scenario_id": "P3Q-CORR-036",
+      "scenario_title": "Weather-related preparation before international travel",
+      "candidate_pair_count": 42,
+      "distinct_chunk_count": 20,
+      "language_counts": {
+        "EN": 16,
+        "HI": 10,
+        "HINGLISH": 16
+      },
+      "grade_counts": {
+        "0": 7,
+        "1": 21,
+        "2": 11,
+        "3": 3
+      },
+      "qrels_pending_rows": 42,
+      "qrels_grades_blank": 42,
+      "reviewer_blank": 42,
+      "reviewed_at_blank": 42
+    }
+  },
+  "source_annotation_csv": "qrels_static_annotation_ready(1).csv",
+  "source_annotation_csv_sha256": "617bdc8b1e8c139ff89bcae60f911bb10289276002e7d99b730e1a5b0f8fec60",
+  "source_annotation_xlsx": "qrels_static_annotation_template(1).xlsx",
+  "source_annotation_xlsx_sha256": "fa4bbf6292fc1797934928aad0e46dc988fef61b59a6946f826c137c373d2900",
+  "qrels_integrity_check": {
+    "scenario_rows_checked": 161,
+    "review_status_counts": {
+      "PENDING": 161
+    },
+    "relevance_grade_blank_count": 161,
+    "reviewer_blank_count": 161,
+    "reviewed_at_blank_count": 161,
+    "unique_query_chunk_pairs": 161,
+    "qrels_mutation_performed": false
+  },
+  "integration_instructions": [
+    "Append each scenario decision as a separate entry to calibration_decisions.json, preserving all existing scenario records.",
+    "Do not write suggested_relevance_grade values into qrels.",
+    "Do not change review_status, relevance_grade, reviewer, reviewed_at, reviewer_notes, or corpus_coverage_status in qrels.",
+    "Preserve the source annotation CSV and XLSX files and their SHA-256 hashes.",
+    "Keep all work on the existing pre-commit branch; do not create branches, commit, push, or merge.",
+    "Run the full test suite and report per-scenario record validation, pair-weighted grade totals, and qrels immutability."
+  ],
+  "source_annotation_rows_remain_pending": true
+}

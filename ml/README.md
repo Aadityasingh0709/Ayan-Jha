@@ -94,6 +94,10 @@ The Phase 3 evaluation inputs are frozen. The 120-query pooled annotation
 workflow contains 1,729 unique query-chunk pairs, all initially PENDING.
 No human relevance decisions or benchmark metrics have been fabricated.
 
+The repaired Phase 3 query dataset is separate from the original 120-query
+dataset and prior frozen artifacts. It contains 40 aligned scenarios in EN,
+HI and HINGLISH, all 12 intent IDs, and explicit static/live separation.
+
 ## Instructions for Future AI Coding Agents
 
 - Read root [`AGENTS.md`](../AGENTS.md) and [`STATUS.md`](../STATUS.md) first.

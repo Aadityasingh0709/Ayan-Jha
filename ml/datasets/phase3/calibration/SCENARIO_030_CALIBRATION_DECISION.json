@@ -1,0 +1,965 @@
+{
+  "schema_version": "1.0",
+  "record_type": "CALIBRATION_DECISION",
+  "scenario_number": 30,
+  "scenario_id": "P3Q-CORR-030",
+  "scenario_title": "Reducing UV exposure outdoors",
+  "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+  "decision_date": "2026-12-31",
+  "approval_statement": "yes",
+  "approval_interpretation": "The user approved all proposed relevance grades for Scenario 030 in the 029–032 four-scenario batch by replying “yes”.",
+  "purpose": "Records user-approved calibration examples and rationales separately from qrels human relevance annotations. This record does not complete human annotation and does not authorize writing grades or review metadata into qrels.",
+  "candidate_pair_count": 40,
+  "distinct_chunk_count": 25,
+  "language_counts": {
+    "EN": 15,
+    "HI": 10,
+    "HINGLISH": 15
+  },
+  "grade_counts_recomputed_from_candidate_pairs": {
+    "0": 11,
+    "1": 6,
+    "2": 14,
+    "3": 9
+  },
+  "grading_scale": {
+    "0": "Not relevant: does not meaningfully answer the query.",
+    "1": "Marginally relevant: related background or adjacent preparation, but not a direct answer.",
+    "2": "Relevant: useful and connected to the query, but partial or narrower in scope.",
+    "3": "Highly relevant: directly addresses the main information need with substantial or central guidance."
+  },
+  "source_annotation_csv": "qrels_static_annotation_ready(1).csv",
+  "source_annotation_csv_sha256": "617bdc8b1e8c139ff89bcae60f911bb10289276002e7d99b730e1a5b0f8fec60",
+  "source_annotation_xlsx": "qrels_static_annotation_template(1).xlsx",
+  "source_annotation_xlsx_sha256": "fa4bbf6292fc1797934928aad0e46dc988fef61b59a6946f826c137c373d2900",
+  "qrels_integrity_check": {
+    "scenario_rows_checked": 40,
+    "review_status_counts": {
+      "PENDING": 40
+    },
+    "relevance_grade_blank_count": 40,
+    "reviewer_blank_count": 40,
+    "reviewed_at_blank_count": 40,
+    "unique_query_chunk_pairs": 40,
+    "qrels_mutation_performed": false
+  },
+  "chunk_level_decisions": [
+    {
+      "chunk_id": "0079739df1d1f89df3442c7af8c2a49d38b04c7536f5885f6e51e147efd4fcc1",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "0b46c3e8caaf54affb1b4db8a95d0943fa976d4bd2ce3b6a6d3f55885f300261",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HI",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "0d7b28a6d68bed80fccfbe860c4b05de7ba3f40fc818a63cc08ea963dcd62db6",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN"
+      ],
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "1583ea9441bab8cabdf7ed67a639a6fcf864ca5aea3309cd1084fdab5540779b",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "162d9064afd8fa4566096bd207f5d097ef9c9231799e3c1d5d903ef9a62d8513",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "20555c58b9135aeeba0b2c04a28aaeaf9507ac19ed0d8e1a457678a99f356dbb",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "2b292cb224e8bf6656615f21f7033b72d3bd3ddb3fc34d8e6282f153d60a1526",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HI",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection."
+    },
+    {
+      "chunk_id": "30089c47703c58d8749fe9b498f24d527eced41c3e4afe1ab1d8b49d2849e817",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection."
+    },
+    {
+      "chunk_id": "3af8ea04f1ff473e6fa85b20400a21c71defbcecebce56ab660d3cbed1d5cbfe",
+      "document_id": "2cc9288107ba1c9c6d0ac2a61c4eb7a6a4aa5d9ccece497e272d239b09cb5b9d",
+      "source_title": "adventure-travel.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/travel-for-work-other/adventure-travel.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HI"
+      ],
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection."
+    },
+    {
+      "chunk_id": "3dff66d61cf68d3a89325f2e51ed8144afb2e7423d2ccb7b018980865262f0e2",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "40ebd2787bcaf17f5f4b11722d4f1a1429ff4b3990b021759d428bfac389458a",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection."
+    },
+    {
+      "chunk_id": "4f07f0732e279f9dac7dbd00cf8f38f4639000dc3a8db468a7c93395b40039b9",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "54d691378c0a0c6e405d222fce80d8ae85ba07bee617868dfaf36da7cc00787f",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "557d5fb7b3cbb1dfa566c93759541ba99bfc7c3d03e1cf44b3faa937ff0bfd61",
+      "document_id": "b02901a948eae352e5a5f0916d90e42060a6c365746d03ab2597f8749f16fca5",
+      "source_title": "high-altitude-travel-and-altitude-illness.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HI"
+      ],
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: protective clothing, hats, or eye protection."
+    },
+    {
+      "chunk_id": "57ba7304f624badbe67167aff3e8f837a32b10071a2964f47c6b2321391a8479",
+      "document_id": "bc3e09280f69afc7a7011639b85ad5af4b7231a6ac4acac65ee4b6bf5a76d855",
+      "source_title": "heat-and-cold-illness-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/heat-and-cold-illness-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HI"
+      ],
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection."
+    },
+    {
+      "chunk_id": "62a6c36f9554c3b56b85ea40a3254afcee73a0170041ee504c7c61ae46bbb5df",
+      "document_id": "2cc9288107ba1c9c6d0ac2a61c4eb7a6a4aa5d9ccece497e272d239b09cb5b9d",
+      "source_title": "adventure-travel.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/travel-for-work-other/adventure-travel.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HI"
+      ],
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "677981c72f0a143306cb2b02aad2141b39745519d6ab684bf0aab97557550059",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "82f3a54f168d1bd45997d96b9dcde9252b6086992cc45125f1df9b9ce3d067d1",
+      "document_id": "2cc9288107ba1c9c6d0ac2a61c4eb7a6a4aa5d9ccece497e272d239b09cb5b9d",
+      "source_title": "adventure-travel.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/travel-for-work-other/adventure-travel.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HI"
+      ],
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection."
+    },
+    {
+      "chunk_id": "98f206e48b724956cd59805ad1a5d70e62bee81232662bc2292b8be2880e81d4",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "a2dae539d3abdf73e8ad03ed5cf0caa032e4806a21463b3249adb465529bf30b",
+      "document_id": "2cc9288107ba1c9c6d0ac2a61c4eb7a6a4aa5d9ccece497e272d239b09cb5b9d",
+      "source_title": "adventure-travel.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/travel-for-work-other/adventure-travel.html",
+      "jurisdiction": "US",
+      "languages": [
+        "HI"
+      ],
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection."
+    },
+    {
+      "chunk_id": "a9abf47c6e39d35a22dd126b8f52817c553b4acf0c3e10db905a144a54100f5a",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HI",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "c0a2971cba56e333a05ba317fa565862ce2979c699db5c8959820fe970495968",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HI"
+      ],
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    },
+    {
+      "chunk_id": "cffff3437339bed484819d59f388369df119981d482d540e0679e1b0cf8bc4d5",
+      "document_id": "44bc41f5ed79c75c04652fc4be6c7da681f2adcd67243579ea46abe6fca90262",
+      "source_title": "travel-health-kits.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travel-health-kits.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN"
+      ],
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: unrelated adventure-travel or medical precautions."
+    },
+    {
+      "chunk_id": "ee418dcb59aa44e8389cd37c8e573e0f1231310130b1d2cdc7e0f535e2a9be66",
+      "document_id": "a4f456aa321aecd0b92def1aef3ad336c3c15ee8aa1cbcf00375080b5a85acad",
+      "source_title": "food-and-water-precautions-for-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN"
+      ],
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection."
+    },
+    {
+      "chunk_id": "ee949a88854cba85f4022275befeb8ac40865ed0e7398a93282788eae2334baf",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "languages": [
+        "EN",
+        "HINGLISH"
+      ],
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures."
+    }
+  ],
+  "candidates": [
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "0079739df1d1f89df3442c7af8c2a49d38b04c7536f5885f6e51e147efd4fcc1",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "0b46c3e8caaf54affb1b4db8a95d0943fa976d4bd2ce3b6a6d3f55885f300261",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "0d7b28a6d68bed80fccfbe860c4b05de7ba3f40fc818a63cc08ea963dcd62db6",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "1583ea9441bab8cabdf7ed67a639a6fcf864ca5aea3309cd1084fdab5540779b",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "20555c58b9135aeeba0b2c04a28aaeaf9507ac19ed0d8e1a457678a99f356dbb",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "2b292cb224e8bf6656615f21f7033b72d3bd3ddb3fc34d8e6282f153d60a1526",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "3dff66d61cf68d3a89325f2e51ed8144afb2e7423d2ccb7b018980865262f0e2",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "54d691378c0a0c6e405d222fce80d8ae85ba07bee617868dfaf36da7cc00787f",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "677981c72f0a143306cb2b02aad2141b39745519d6ab684bf0aab97557550059",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "98f206e48b724956cd59805ad1a5d70e62bee81232662bc2292b8be2880e81d4",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "a9abf47c6e39d35a22dd126b8f52817c553b4acf0c3e10db905a144a54100f5a",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "c0a2971cba56e333a05ba317fa565862ce2979c699db5c8959820fe970495968",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "cffff3437339bed484819d59f388369df119981d482d540e0679e1b0cf8bc4d5",
+      "document_id": "44bc41f5ed79c75c04652fc4be6c7da681f2adcd67243579ea46abe6fca90262",
+      "source_title": "travel-health-kits.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travel-health-kits.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: unrelated adventure-travel or medical precautions.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "ee418dcb59aa44e8389cd37c8e573e0f1231310130b1d2cdc7e0f535e2a9be66",
+      "document_id": "a4f456aa321aecd0b92def1aef3ad336c3c15ee8aa1cbcf00375080b5a85acad",
+      "source_title": "food-and-water-precautions-for-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-EN",
+      "query_text": "How can travelers reduce UV exposure outdoors?",
+      "language": "EN",
+      "chunk_id": "ee949a88854cba85f4022275befeb8ac40865ed0e7398a93282788eae2334baf",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "0b46c3e8caaf54affb1b4db8a95d0943fa976d4bd2ce3b6a6d3f55885f300261",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "2b292cb224e8bf6656615f21f7033b72d3bd3ddb3fc34d8e6282f153d60a1526",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "3af8ea04f1ff473e6fa85b20400a21c71defbcecebce56ab660d3cbed1d5cbfe",
+      "document_id": "2cc9288107ba1c9c6d0ac2a61c4eb7a6a4aa5d9ccece497e272d239b09cb5b9d",
+      "source_title": "adventure-travel.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/travel-for-work-other/adventure-travel.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "557d5fb7b3cbb1dfa566c93759541ba99bfc7c3d03e1cf44b3faa937ff0bfd61",
+      "document_id": "b02901a948eae352e5a5f0916d90e42060a6c365746d03ab2597f8749f16fca5",
+      "source_title": "high-altitude-travel-and-altitude-illness.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "57ba7304f624badbe67167aff3e8f837a32b10071a2964f47c6b2321391a8479",
+      "document_id": "bc3e09280f69afc7a7011639b85ad5af4b7231a6ac4acac65ee4b6bf5a76d855",
+      "source_title": "heat-and-cold-illness-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/heat-and-cold-illness-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "62a6c36f9554c3b56b85ea40a3254afcee73a0170041ee504c7c61ae46bbb5df",
+      "document_id": "2cc9288107ba1c9c6d0ac2a61c4eb7a6a4aa5d9ccece497e272d239b09cb5b9d",
+      "source_title": "adventure-travel.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/travel-for-work-other/adventure-travel.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "82f3a54f168d1bd45997d96b9dcde9252b6086992cc45125f1df9b9ce3d067d1",
+      "document_id": "2cc9288107ba1c9c6d0ac2a61c4eb7a6a4aa5d9ccece497e272d239b09cb5b9d",
+      "source_title": "adventure-travel.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/travel-for-work-other/adventure-travel.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "a2dae539d3abdf73e8ad03ed5cf0caa032e4806a21463b3249adb465529bf30b",
+      "document_id": "2cc9288107ba1c9c6d0ac2a61c4eb7a6a4aa5d9ccece497e272d239b09cb5b9d",
+      "source_title": "adventure-travel.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/travel-for-work-other/adventure-travel.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "a9abf47c6e39d35a22dd126b8f52817c553b4acf0c3e10db905a144a54100f5a",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HI",
+      "query_text": "यात्री बाहर पराबैंगनी विकिरण के जोखिम को कैसे कम करें?",
+      "language": "HI",
+      "chunk_id": "c0a2971cba56e333a05ba317fa565862ce2979c699db5c8959820fe970495968",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "0079739df1d1f89df3442c7af8c2a49d38b04c7536f5885f6e51e147efd4fcc1",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "0b46c3e8caaf54affb1b4db8a95d0943fa976d4bd2ce3b6a6d3f55885f300261",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "1583ea9441bab8cabdf7ed67a639a6fcf864ca5aea3309cd1084fdab5540779b",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "162d9064afd8fa4566096bd207f5d097ef9c9231799e3c1d5d903ef9a62d8513",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "20555c58b9135aeeba0b2c04a28aaeaf9507ac19ed0d8e1a457678a99f356dbb",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "2b292cb224e8bf6656615f21f7033b72d3bd3ddb3fc34d8e6282f153d60a1526",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "30089c47703c58d8749fe9b498f24d527eced41c3e4afe1ab1d8b49d2849e817",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "3dff66d61cf68d3a89325f2e51ed8144afb2e7423d2ccb7b018980865262f0e2",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "40ebd2787bcaf17f5f4b11722d4f1a1429ff4b3990b021759d428bfac389458a",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 0,
+      "rationale": "The passage does not meaningfully explain how to reduce ultraviolet exposure outdoors; its focus is on an unrelated health or travel topic. Passage focus: protective clothing, hats, or eye protection.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "4f07f0732e279f9dac7dbd00cf8f38f4639000dc3a8db468a7c93395b40039b9",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "54d691378c0a0c6e405d222fce80d8ae85ba07bee617868dfaf36da7cc00787f",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "677981c72f0a143306cb2b02aad2141b39745519d6ab684bf0aab97557550059",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "98f206e48b724956cd59805ad1a5d70e62bee81232662bc2292b8be2880e81d4",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 1,
+      "rationale": "The passage is adjacent background (such as UV exposure context, product information, or a narrow related issue) but provides little direct guidance for reducing outdoor exposure. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "a9abf47c6e39d35a22dd126b8f52817c553b4acf0c3e10db905a144a54100f5a",
+      "document_id": "446012e27d78459cc3c22d8d755999b1d5ea50578e4d34f88a6a54e8b3cdccd4",
+      "source_title": "the-pre-travel-consultation.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/the-pre-travel-consultation.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 2,
+      "rationale": "The passage provides a useful partial protective measure or relevant UV-risk context, but does not cover the broader set of actions a traveler can take outdoors. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    },
+    {
+      "query_id": "P3Q-CORR-030-HINGLISH",
+      "query_text": "Travelers outdoor UV exposure ko kaise reduce karein?",
+      "language": "HINGLISH",
+      "chunk_id": "ee949a88854cba85f4022275befeb8ac40865ed0e7398a93282788eae2334baf",
+      "document_id": "71f4f6110ad0c068dc93379a10fb0f1b83029030a55353d6f820f932c9653e94",
+      "source_title": "sun-exposure-in-travelers.html",
+      "source_url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+      "jurisdiction": "US",
+      "suggested_relevance_grade": 3,
+      "rationale": "The passage directly explains an effective outdoor UV-protection action, such as shade/timing, sunscreen use, protective clothing, hats, or sunglasses. Passage focus: UV exposure, sunscreen, or sun-protection measures.",
+      "decision_status": "USER_APPROVED_CALIBRATION_STANDARD",
+      "qrels_write_status": "NOT_WRITTEN",
+      "annotation_review_status_at_recording": "PENDING"
+    }
+  ]
+}

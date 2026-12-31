@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "record_type": "CALIBRATION_BATCH_HANDOFF",
+  "batch_id": "P3Q-CORR-BATCH-029-030-031-032",
+  "decision_date": "2026-12-31",
+  "approval_statement": "yes",
+  "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+  "scenario_ids": [
+    "P3Q-CORR-029",
+    "P3Q-CORR-030",
+    "P3Q-CORR-031",
+    "P3Q-CORR-032"
+  ],
+  "scenario_count": 4,
+  "candidate_pair_count": 154,
+  "language_counts": {
+    "EN": 58,
+    "HI": 40,
+    "HINGLISH": 56
+  },
+  "grade_counts_recomputed_from_candidate_pairs": {
+    "0": 34,
+    "1": 29,
+    "2": 54,
+    "3": 37
+  },
+  "scenario_summaries": {
+    "029": {
+      "scenario_id": "P3Q-CORR-029",
+      "scenario_title": "Sun protection packing for a tropical trip",
+      "candidate_pair_count": 41,
+      "distinct_chunk_count": 23,
+      "language_counts": {
+        "EN": 16,
+        "HI": 10,
+        "HINGLISH": 15
+      },
+      "grade_counts_recomputed_from_candidate_pairs": {
+        "0": 8,
+        "1": 2,
+        "2": 14,
+        "3": 17
+      }
+    },
+    "030": {
+      "scenario_id": "P3Q-CORR-030",
+      "scenario_title": "Reducing UV exposure outdoors",
+      "candidate_pair_count": 40,
+      "distinct_chunk_count": 25,
+      "language_counts": {
+        "EN": 15,
+        "HI": 10,
+        "HINGLISH": 15
+      },
+      "grade_counts_recomputed_from_candidate_pairs": {
+        "0": 11,
+        "1": 6,
+        "2": 14,
+        "3": 9
+      }
+    },
+    "031": {
+      "scenario_id": "P3Q-CORR-031",
+      "scenario_title": "Environmental factors increasing heat risk while hiking",
+      "candidate_pair_count": 39,
+      "distinct_chunk_count": 21,
+      "language_counts": {
+        "EN": 15,
+        "HI": 10,
+        "HINGLISH": 14
+      },
+      "grade_counts_recomputed_from_candidate_pairs": {
+        "0": 11,
+        "1": 14,
+        "2": 9,
+        "3": 5
+      }
+    },
+    "032": {
+      "scenario_id": "P3Q-CORR-032",
+      "scenario_title": "Common emergency supplies for a basic kit",
+      "candidate_pair_count": 34,
+      "distinct_chunk_count": 16,
+      "language_counts": {
+        "EN": 12,
+        "HI": 10,
+        "HINGLISH": 12
+      },
+      "grade_counts_recomputed_from_candidate_pairs": {
+        "0": 4,
+        "1": 7,
+        "2": 17,
+        "3": 6
+      }
+    }
+  },
+  "source_annotation_csv": "qrels_static_annotation_ready(1).csv",
+  "source_annotation_csv_sha256": "617bdc8b1e8c139ff89bcae60f911bb10289276002e7d99b730e1a5b0f8fec60",
+  "source_annotation_xlsx": "qrels_static_annotation_template(1).xlsx",
+  "source_annotation_xlsx_sha256": "fa4bbf6292fc1797934928aad0e46dc988fef61b59a6946f826c137c373d2900",
+  "qrels_integrity_check": {
+    "scenario_rows_checked": 154,
+    "review_status_counts": {
+      "PENDING": 154
+    },
+    "relevance_grade_blank_count": 154,
+    "reviewer_blank_count": 154,
+    "reviewed_at_blank_count": 154,
+    "unique_query_chunk_pairs": 154,
+    "qrels_mutation_performed": false
+  },
+  "integration_instructions": [
+    "Copy the four SCENARIO_NNN_CALIBRATION_DECISION.md and .json records into the repository calibration decision-record location used by the existing scenarios.",
+    "Merge these four scenario records into the existing calibration_decisions.json/register without deleting or rewriting prior approved records.",
+    "Keep qrels_static_annotation_ready(1).csv and qrels_static_annotation_template(1).xlsx byte-for-byte unchanged; do not write grades, reviewer identifiers, timestamps, notes, or review-status changes into either annotation artifact.",
+    "Confirm all 154 candidate pairs retain qrels_write_status=NOT_WRITTEN and annotation_review_status_at_recording=PENDING in the decision records.",
+    "Run the repository calibration/schema/integrity test suite and report test results, decision-register hash, and unchanged source CSV/XLSX hashes. Do not perform Git operations unless separately authorized."
+  ],
+  "source_annotation_rows_remain_pending": true
+}

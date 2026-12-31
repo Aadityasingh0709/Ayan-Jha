@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "record_type": "CALIBRATION_BATCH_HANDOFF",
+  "batch_id": "P3Q-CORR-BATCH-037-038-039-040",
+  "decision_date": "2026-12-31",
+  "approval_statement": "yes",
+  "decision": "USER_APPROVED_CALIBRATION_STANDARD",
+  "scenario_ids": [
+    "P3Q-CORR-037",
+    "P3Q-CORR-038",
+    "P3Q-CORR-039",
+    "P3Q-CORR-040"
+  ],
+  "scenario_count": 4,
+  "candidate_pair_count": 156,
+  "distinct_chunk_count_across_batch": 53,
+  "language_counts": {
+    "EN": 59,
+    "HINGLISH": 57,
+    "HI": 40
+  },
+  "grade_counts_recomputed_from_candidate_pairs": {
+    "0": 31,
+    "1": 51,
+    "2": 38,
+    "3": 36
+  },
+  "scenario_summaries": {
+    "037": {
+      "scenario_id": "P3Q-CORR-037",
+      "scenario_title": "Basic food and water precautions to reduce illness while traveling",
+      "candidate_pair_count": 39,
+      "distinct_chunk_count": 19,
+      "language_counts": {
+        "EN": 15,
+        "HINGLISH": 14,
+        "HI": 10
+      },
+      "grade_counts": {
+        "0": 10,
+        "1": 9,
+        "2": 11,
+        "3": 9
+      },
+      "qrels_pending_rows": 39,
+      "qrels_grades_blank": 39,
+      "reviewer_blank": 39,
+      "reviewed_at_blank": 39
+    },
+    "038": {
+      "scenario_id": "P3Q-CORR-038",
+      "scenario_title": "Responding to symptoms of altitude illness",
+      "candidate_pair_count": 38,
+      "distinct_chunk_count": 17,
+      "language_counts": {
+        "EN": 14,
+        "HINGLISH": 14,
+        "HI": 10
+      },
+      "grade_counts": {
+        "0": 9,
+        "1": 17,
+        "2": 6,
+        "3": 6
+      },
+      "qrels_pending_rows": 38,
+      "qrels_grades_blank": 38,
+      "reviewer_blank": 38,
+      "reviewed_at_blank": 38
+    },
+    "039": {
+      "scenario_id": "P3Q-CORR-039",
+      "scenario_title": "Clothing and equipment for sun and heat exposure",
+      "candidate_pair_count": 41,
+      "distinct_chunk_count": 21,
+      "language_counts": {
+        "HINGLISH": 16,
+        "EN": 15,
+        "HI": 10
+      },
+      "grade_counts": {
+        "0": 3,
+        "1": 12,
+        "2": 12,
+        "3": 14
+      },
+      "qrels_pending_rows": 41,
+      "qrels_grades_blank": 41,
+      "reviewer_blank": 41,
+      "reviewed_at_blank": 41
+    },
+    "040": {
+      "scenario_id": "P3Q-CORR-040",
+      "scenario_title": "Weather preparation for an adventure itinerary",
+      "candidate_pair_count": 38,
+      "distinct_chunk_count": 17,
+      "language_counts": {
+        "EN": 15,
+        "HINGLISH": 13,
+        "HI": 10
+      },
+      "grade_counts": {
+        "0": 9,
+        "1": 13,
+        "2": 9,
+        "3": 7
+      },
+      "qrels_pending_rows": 38,
+      "qrels_grades_blank": 38,
+      "reviewer_blank": 38,
+      "reviewed_at_blank": 38
+    }
+  },
+  "source_annotation_csv": "qrels_static_annotation_ready(1).csv",
+  "source_annotation_csv_sha256": "617bdc8b1e8c139ff89bcae60f911bb10289276002e7d99b730e1a5b0f8fec60",
+  "source_annotation_xlsx": "qrels_static_annotation_template(1).xlsx",
+  "source_annotation_xlsx_sha256": "fa4bbf6292fc1797934928aad0e46dc988fef61b59a6946f826c137c373d2900",
+  "qrels_integrity_check": {
+    "scenario_rows_checked": 156,
+    "review_status_counts": {
+      "PENDING": 156
+    },
+    "relevance_grade_blank_count": 156,
+    "reviewer_blank_count": 156,
+    "reviewed_at_blank_count": 156,
+    "unique_query_chunk_pairs": 156,
+    "qrels_mutation_performed": false
+  },
+  "integration_instructions": [
+    "Append each scenario decision as a separate entry to calibration_decisions.json, preserving all existing records.",
+    "Copy the four SCENARIO_NNN_CALIBRATION_DECISION.md and .json records into the same calibration decision-record location used by earlier scenarios.",
+    "Do not write suggested_relevance_grade values into qrels.",
+    "Do not change review_status, relevance_grade, reviewer, reviewed_at, reviewer_notes, or corpus_coverage_status in qrels.",
+    "Preserve the source annotation CSV and XLSX byte-for-byte and retain their SHA-256 hashes.",
+    "Keep all work on the existing pre-commit branch; do not create branches, commit, push, or merge.",
+    "Run the full test suite and report per-scenario record validation, pair-weighted grade totals, qrels immutability, and updated calibration register hash."
+  ],
+  "source_annotation_rows_remain_pending": true
+}
