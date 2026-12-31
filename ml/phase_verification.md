@@ -45,15 +45,18 @@
 ---
 
 ## Phase 3 — Knowledge Retrieval
-- **Status:** `IN PROGRESS`
-- **Deliverables Checklist:** `[ ]` Trusted source registry | `[ ]` Ingestion/cleaning | `[ ]` BM25 baseline | `[ ]` Embeddings justification note
+- **Status:** `IN PROGRESS` *(Core qrels consolidation and retrieval benchmark completed `2026-12-31`; awaiting formal Product Owner sign-off)*
+- **Deliverables Checklist:** `[x]` Trusted source registry (`ml/docs/PHASE3_SOURCE_REGISTRY.md`) | `[x]` Ingestion/cleaning (`88` chunks, `7` CDC docs) | `[x]` BM25, Dense (`intfloat/multilingual-e5-small`), & Hybrid RRF (`k=60`) baselines | `[x]` Qrels consolidation & validation (`1,156/1,156` passed)
 - **Code Review:** `[ ]` Pending
-- **Dataset Validation:** `[ ]` 22 registry candidates plus 10 received PDFs and 3 CDC URLs documented; exactly 7 CDC chapter pages approved and ingested into `DEVELOPMENT_CORPUS_US_CDC_ONLY`; 7 NWS/FEMA PDFs remain rights-pending; 3 WHO PDFs are CC BY-NC-SA 3.0 IGO and not approved for a commercial corpus; 120 candidate queries and 1,729 pooled query-chunk pairs remain PENDING
-- **Unit Tests:** `[ ]` Phase 3 retrieval tests implemented; full acceptance gate pending
+- **Dataset Validation:** `[x]` Qrels validation **PASSED** (`1,156/1,156` source & reviewed pairs, `0` missing, `0` duplicates, `0` malformed, `0` invalid grades). Provenance: `USER_SUBMITTED` = `158` (Batches 01–03), `USER_APPROVED_ASSISTANT_SUGGESTIONS` = `998` (Batches 04–22). Eligible pairs: **`1,076`** (`81` queries). Quarantined pairs: **`80`** (`P3Q-CORR-027-*`: `37` `INVALID_FRAGMENTARY_QUERY`; `P3Q-CORR-028-*`: `43` `QUERY_INTERPRETATION_REVIEW` — excluded from benchmark, never treated as ordinary negative judgments).
+- **Unit Tests:** `[x]` `ml\.venv\Scripts\python.exe -m pytest ml\tests\test_phase3_annotation.py ml\tests\test_phase3_retrieval.py ml\tests\test_phase3_human_annotation.py -v` → **`20 passed in 51.29s`**
 - **Integration Tests:** `[ ]` Pending
-- **Actual Metrics:** *BM25/dense/hybrid benchmark not yet measured on a reviewed qrels set. Frozen evaluation snapshot and pooled annotation files are prepared.*
-- **Evidence References:** `ml/docs/PHASE3_SOURCE_REGISTRY.md`, `ml/docs/PHASE3_EXECUTION_PACKAGE.md`, `ml/datasets/phase3/candidate_queries.jsonl`
-- **Known Limitations:** PDF ingestion has not started; no dense embedding model revision/checksum has been benchmarked; no reviewed held-out qrels or final metrics exist.
+- **Actual Metrics (`81` eligible queries, `88` chunks / `7` CDC docs, `ml/datasets/phase3/development_corpus/chunks.jsonl` SHA-256 `48890e7bff734572...`, `qrels_reviewed.csv` SHA-256 `cfb37be380bc3a9b...`):**
+  - `bm25`: Recall@5 `0.2400`, Recall@10 `0.4515`, MRR@10 `0.6481`, nDCG@10 `0.4651` (`EN`: R@10 `0.6624` / nDCG@10 `0.6803`; `HI`: `0.0000` / `0.0000`; `HINGLISH`: R@10 `0.6920` / nDCG@10 `0.7148`)
+  - `dense_e5_small` (`intfloat/multilingual-e5-small`): Recall@5 `0.4380`, Recall@10 `0.8035`, MRR@10 `0.9753`, nDCG@10 `0.7753` (`EN`: R@10 `0.7016` / nDCG@10 `0.7702`; `HI`: R@10 `1.0000` / nDCG@10 `0.8173`; `HINGLISH`: R@10 `0.7087` / nDCG@10 `0.7384`)
+  - `hybrid_rrf_k60` (`k=60`, `bm25_top_k=50`, `dense_top_k=50`, `final_top_k=20`): Recall@5 `0.4336`, Recall@10 `0.8019`, MRR@10 `0.9877`, nDCG@10 `0.7950` (`EN`: R@10 `0.6964` / nDCG@10 `0.7861`; `HI`: R@10 `1.0000` / nDCG@10 `0.8173`; `HINGLISH`: R@10 `0.7092` / nDCG@10 `0.7816`)
+- **Evidence References:** `ml/datasets/phase3/qrels_reviewed/qrels_validation_report.json`, `ml/datasets/phase3/qrels_reviewed/annotation_provenance_report.json`, `ml/experiments/phase3_eval_2026-12-31/summary.md`, `ml/experiments/phase3_eval_2026-12-31/metrics.json`
+- **Known Limitations:** Development corpus is currently limited to `7` US CDC chapters (`88` chunks); `7` NWS/FEMA PDFs remain rights-pending and `3` WHO PDFs are CC BY-NC-SA 3.0 IGO; `80` pairs (`P3Q-CORR-027-*`, `P3Q-CORR-028-*`) are quarantined; formal Product Owner sign-off and India-specific official source ingestion remain pending.
 - **Reviewer Approval:** *Pending*
 
 ---

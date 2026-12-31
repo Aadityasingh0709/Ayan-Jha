@@ -1,6 +1,6 @@
 # Shakti ML Workstream — Live Operational Execution Record
 
-**PROJECT STATUS:** `SHAKTI ML PHASE 3 IN PROGRESS — GLOBAL HYBRID KNOWLEDGE RETRIEVAL` *(Platform Phase 0 remains open/blocked)*
+**PROJECT STATUS:** `SHAKTI ML PHASE 3 IN PROGRESS — QRELS VALIDATED & BENCHMARK COMPLETED` *(Awaiting Product Owner sign-off; Platform Phase 0 remains open/blocked)*
 **ACTIVE PHASE:** `PHASE 3 — KNOWLEDGE RETRIEVAL` (`IN PROGRESS`)
 **PHASE 2 IMPLEMENTATION / VERSION:** `rules_based_entity_extractor_v1.0.0` (`ml/src/entities/extractor.py`)
 **PHASE 2 COMPLETION DATE:** `2026-12-29`
@@ -50,6 +50,8 @@
 - `[2026-12-30]` Generated a corrected frozen annotation pool with 1,620 unique query-chunk pairs. All rows remain PENDING and unreviewed.
 - `[2026-12-31]` Recorded Product Owner Calibration Scenario 001 as `USER_APPROVED_CALIBRATION_STANDARD` (A=3, B=2, C=1, D=0). The decision is separate from relevance annotation; no qrels row was graded or assigned reviewer metadata.
 - `[2026-12-31]` Removed unintended leading whitespace from `P3Q-CORR-004-HI` and regenerated affected query, pool, annotation and frozen artifacts.
+- `[2026-12-31]` Repaired `ml/src/retrieval/qrels_consolidation.py` (configurable workbook directory, `REVIEWED` status support, batch-based provenance, quarantine of `P3Q-CORR-027-*` and `P3Q-CORR-028-*`), regenerated `ml/datasets/phase3/qrels_reviewed/` (`1,156/1,156` validated, `1,076` eligible, `80` quarantined; `USER_SUBMITTED=158`, `USER_APPROVED_ASSISTANT_SUGGESTIONS=998`), and completed BM25 / Dense (`intfloat/multilingual-e5-small` rev `614241f622f53c4eeff9890bdc4f31cfecc418b3`) / Hybrid RRF (`k=60`) benchmark evaluation (`ml/experiments/phase3_eval_2026-12-31/summary.md`) on `81` eligible queries (`88` chunks / `7` CDC docs, `ml/datasets/phase3/development_corpus/chunks.jsonl`).
+- `[2026-12-31]` Verified Phase 3 automated test suite: `pytest ml/tests/test_phase3_annotation.py ml/tests/test_phase3_retrieval.py ml/tests/test_phase3_human_annotation.py -v` → **`20 passed`**.
 
 ### Known Limitations & Accepted Risks
 - Phase 1 & Phase 2 datasets are **synthetic LLM-generated candidate corpora** approved via owner bulk attestation — **not** independent row-by-row human verification, and metrics do not establish real-world user performance.
@@ -59,6 +61,4 @@
 - `35` Phase 1 near-duplicate pairs (`>= 90%`) and `10` repeated target-text groups were retained and grouped strictly within the same split.
 
 ### Next Approved Task
-Continue Phase 3 retrieval work. Keep the phase `IN PROGRESS` until source
-authority/reuse rights, a reviewed leakage-safe relevance set, reproducible
-BM25/dense/hybrid evaluation, and all acceptance criteria have actual evidence.
+Review Phase 3 benchmark evidence (`ml/phase_verification.md`, `ml/experiments/phase3_eval_2026-12-31/summary.md`) and obtain formal Product Owner sign-off. Keep Phase 3 `IN PROGRESS` until source authority/reuse rights and acceptance sign-off are complete.

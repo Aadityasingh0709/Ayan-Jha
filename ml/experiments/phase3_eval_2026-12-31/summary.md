@@ -2,7 +2,9 @@
 
 - **Evaluated (UTC):** `2026-12-31T13:19:14.124560+00:00`
 - **Qrels:** `ml/datasets/phase3/qrels_reviewed/qrels_reviewed.csv` (SHA-256: `cfb37be380bc3a9b...`)
-- **Corpus:** `ml/datasets/phase3/processed/chunks.jsonl` (`88` chunks, `7` documents)
+- **Corpus:** `ml/datasets/phase3/development_corpus/chunks.jsonl` (SHA-256: `48890e7bff734572...`, `88` chunks, `7` documents)
+- **Dense Model:** `intfloat/multilingual-e5-small` (`ml/models/embedding/multilingual-e5-small`)
+- **Retrieval Parameters:** `bm25_top_k=50`, `dense_top_k=50`, `rrf_k=60`, `final_top_k=20`, `normalize_embeddings=True`
 - **Eligible Queries:** `81` | **Excluded Pairs:** `80` (`{'INVALID_FRAGMENTARY_QUERY': 37, 'QUERY_INTERPRETATION_REVIEW': 43}`)
 
 ## Overall Metrics (Eligible Queries with >=1 Relevant Chunk)
