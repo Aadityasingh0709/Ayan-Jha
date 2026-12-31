@@ -1,5 +1,5 @@
 {
-  "evaluated_at_utc": "2026-12-31T13:19:14.124560+00:00",
+  "evaluated_at_utc": "2026-12-31T14:26:53.678762+00:00",
   "qrels_csv": "ml/datasets/phase3/qrels_reviewed/qrels_reviewed.csv",
   "qrels_csv_sha256": "cfb37be380bc3a9bf7017f582c7a63cd6762f0f74fb4f9e8cf7cc92f8bdcd9d9",
   "corpus_chunks_jsonl": "ml/datasets/phase3/development_corpus/chunks.jsonl",
@@ -7,6 +7,8 @@
   "corpus_chunk_count": 88,
   "corpus_document_count": 7,
   "dense_model_id": "intfloat/multilingual-e5-small",
+  "dense_model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "dense_model_fileset_sha256": "ba20b1c54df9df1f927726b7fff41228c8957a5edb851a84f8cbfd555e532794",
   "dense_model_path": "ml/models/embedding/multilingual-e5-small",
   "retrieval_parameters": {
     "bm25_top_k": 50,

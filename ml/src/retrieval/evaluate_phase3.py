@@ -26,6 +26,7 @@ PHASE3_DIR = Path(__file__).resolve().parents[2] / "datasets" / "phase3"
 QRELS_CSV = PHASE3_DIR / "qrels_reviewed" / "qrels_reviewed.csv"
 CHUNKS_JSONL = PHASE3_DIR / "development_corpus" / "chunks.jsonl"
 EMBEDDING_MODEL_DIR = Path(__file__).resolve().parents[2] / "models" / "embedding" / "multilingual-e5-small"
+EMBEDDING_META_JSON = Path(__file__).resolve().parents[2] / "models" / "embedding" / "model_metadata.json"
 OUT_DIR = Path(__file__).resolve().parents[2] / "experiments" / "phase3_eval_2026-12-31"
 
 
@@ -152,6 +153,7 @@ def run_evaluation() -> dict[str, Any]:
         dense_rankings[qid] = [cid for cid, _ in d_res[:20]]
         hybrid_rankings[qid] = [cid for cid, _ in h_res[:20]]
 
+    emb_meta = json.loads(EMBEDDING_META_JSON.read_text(encoding="utf-8"))
     results = {
         "evaluated_at_utc": datetime.now(timezone.utc).isoformat(),
         "qrels_csv": "ml/datasets/phase3/qrels_reviewed/qrels_reviewed.csv",
@@ -160,7 +162,9 @@ def run_evaluation() -> dict[str, Any]:
         "corpus_chunks_sha256": sha256(CHUNKS_JSONL),
         "corpus_chunk_count": len(chunks),
         "corpus_document_count": len({c.get("document_id") for c in chunks}),
-        "dense_model_id": "intfloat/multilingual-e5-small",
+        "dense_model_id": emb_meta["model_id"],
+        "dense_model_revision": emb_meta["revision"],
+        "dense_model_fileset_sha256": emb_meta["fileset_sha256"],
         "dense_model_path": "ml/models/embedding/multilingual-e5-small",
         "retrieval_parameters": {
             "bm25_top_k": 50,
