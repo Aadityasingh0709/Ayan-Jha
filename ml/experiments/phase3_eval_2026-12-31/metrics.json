@@ -44,10 +44,10 @@
         },
         "HI": {
           "query_count": 27,
-          "recall_at_5": 0.0,
-          "recall_at_10": 0.0,
-          "mrr_at_10": 0.0,
-          "ndcg_at_10": 0.0
+          "recall_at_5": 0,
+          "recall_at_10": 0,
+          "mrr_at_10": 0,
+          "ndcg_at_10": 0
         },
         "HINGLISH": {
           "query_count": 27,
@@ -78,7 +78,7 @@
         "HI": {
           "query_count": 27,
           "recall_at_5": 0.5416,
-          "recall_at_10": 1.0,
+          "recall_at_10": 1,
           "mrr_at_10": 0.9815,
           "ndcg_at_10": 0.8173
         },
@@ -105,13 +105,13 @@
           "query_count": 27,
           "recall_at_5": 0.3666,
           "recall_at_10": 0.6964,
-          "mrr_at_10": 1.0,
+          "mrr_at_10": 1,
           "ndcg_at_10": 0.7861
         },
         "HI": {
           "query_count": 27,
           "recall_at_5": 0.5416,
-          "recall_at_10": 1.0,
+          "recall_at_10": 1,
           "mrr_at_10": 0.9815,
           "ndcg_at_10": 0.8173
         },
@@ -125,5 +125,7 @@
       },
       "queries_with_zero_relevant_excluded": 0
     }
-  }
+  },
+  "dense_model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "dense_model_metadata": "ml/models/embedding/model_metadata.json"
 }
