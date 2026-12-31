@@ -110,7 +110,8 @@ class HybridRetriever:
             allowed_chunk_ids=eligible_ids,
         )
 
-        # 4. Evidence sufficiency / NO_ANSWER checks (RRF score is NOT a probability)
+        # 4. Evidence sufficiency / NO_ANSWER checks (RRF score is NOT a probability;
+        # min_dense_score is an uncalibrated conservative development heuristic)
         if not bm25_hits and not dense_hits:
             return RetrievalResponse(
                 status=RetrievalStatus.NO_ANSWER.value,
@@ -125,7 +126,8 @@ class HybridRetriever:
             )
 
         max_dense = max((score for _, score in dense_hits), default=0.0)
-        if not bm25_hits and max_dense < min_dense_score:
+        max_bm25 = max((score for _, score in bm25_hits), default=0.0)
+        if max_dense < min_dense_score:
             return RetrievalResponse(
                 status=RetrievalStatus.NO_ANSWER.value,
                 results=[],
@@ -134,15 +136,16 @@ class HybridRetriever:
                 reason=RetrievalReasonCode.BELOW_EVIDENCE_THRESHOLD.value,
                 diagnostics={
                     "eligible_chunk_count": len(eligible_ids),
-                    "bm25_hit_count": 0,
+                    "bm25_hit_count": len(bm25_hits),
+                    "max_bm25_score": round(max_bm25, 4),
                     "max_dense_score": round(max_dense, 4),
                     "min_dense_score": min_dense_score,
                 },
             )
 
-        # 5. Hybrid RRF fusion over eligible candidates only
-        fused = reciprocal_rank_fusion(bm25_hits, dense_hits, top_k=top_k)
-        if not fused:
+        # 5. Hybrid RRF fusion over broader eligible candidate pool BEFORE top_k truncation
+        pool_fused = reciprocal_rank_fusion(bm25_hits, dense_hits, top_k=pool_k)
+        if not pool_fused:
             return RetrievalResponse(
                 status=RetrievalStatus.NO_ANSWER.value,
                 results=[],
@@ -155,8 +158,8 @@ class HybridRetriever:
         bm25_positions = {chunk_id: rank for rank, (chunk_id, _) in enumerate(bm25_hits, start=1)}
         dense_positions = {chunk_id: rank for rank, (chunk_id, _) in enumerate(dense_hits, start=1)}
 
-        results: list[dict[str, Any]] = []
-        for rank, (chunk_id, score) in enumerate(fused, start=1):
+        pool_results: list[dict[str, Any]] = []
+        for rank, (chunk_id, score) in enumerate(pool_fused, start=1):
             document = dict(self.documents[chunk_id])
             document["freshness_status"] = computed_freshness_by_id.get(
                 chunk_id, document.get("freshness_status", "UNKNOWN")
@@ -170,27 +173,39 @@ class HybridRetriever:
                     "retrieval_method": "HYBRID_RRF",
                 }
             )
-            results.append(document)
+            pool_results.append(document)
 
-        # 6. Structured conflict detection across eligible returned results
-        conflicts = detect_conflicts(results)
+        # 6. Structured conflict detection across broader eligible pool (not just top_k)
+        conflicts = detect_conflicts(pool_results)
         if conflicts:
+            conflict_chunk_ids = {
+                src["chunk_id"]
+                for conflict in conflicts
+                for src in conflict.get("conflicting_sources", [])
+                if src.get("chunk_id")
+            }
+            top_results = pool_results[:top_k]
+            top_ids = {r["chunk_id"] for r in top_results}
+            extra_conflict_results = [
+                r for r in pool_results[top_k:] if r["chunk_id"] in conflict_chunk_ids and r["chunk_id"] not in top_ids
+            ]
             return RetrievalResponse(
                 status=RetrievalStatus.CONFLICTING_SOURCES.value,
-                results=results,
+                results=top_results + extra_conflict_results,
                 conflicts=conflicts,
                 excluded_sources=excluded,
                 reason=RetrievalReasonCode.AUTHORITATIVE_SOURCES_DISAGREE.value,
                 diagnostics={
                     "eligible_chunk_count": len(eligible_ids),
                     "total_chunk_count": len(self.documents),
+                    "pool_candidate_count": len(pool_results),
                     "conflict_count": len(conflicts),
                 },
             )
 
         return RetrievalResponse(
             status=RetrievalStatus.ANSWER_FOUND.value,
-            results=results,
+            results=pool_results[:top_k],
             conflicts=[],
             excluded_sources=excluded,
             reason=None,

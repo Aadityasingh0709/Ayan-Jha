@@ -3,7 +3,7 @@
 **Date:** 2026-12-31  
 **Branch:** `pre-commit`  
 **Starting Baseline Commit:** `12872e9f8d16e8652904def1c372a6a7e5321570`  
-**Status:** `IMPLEMENTED — PENDING INDEPENDENT VERIFICATION` *(NOT `PASS`; user-facing retrieval integration remains gated until independent review completes.)*
+**Status:** `P3-CR-02: PASS — INDEPENDENTLY VERIFIED` *(Independent Reviewer: subagent `660181aa-2183-43c7-b38e-1c3e9e2c3366`, `2026-12-31`. User-facing retrieval integration gate lifted strictly within `DEVELOPMENT_CORPUS_US_CDC_ONLY` / `APPROVED_TEXT_ONLY_WITH_ATTRIBUTION` scope.)*
 
 ---
 
@@ -45,8 +45,8 @@ Prior to this change, `HybridRetriever.search()` in `ml/src/retrieval/retriever.
 
 ## 3. Verification & Benchmark Regression
 
-- **Safety & Integration Tests (`ml/tests/test_p3_cr_02_safety.py`, `ml/tests/test_phase3_integration.py`):** Verified rights matrix, jurisdiction & unresolved fail-closed behavior, freshness/validity edge cases with injectable `now`, `NO_ANSWER` abstention, pre-ranking discovery of eligible chunks ranked below top-`k` in an unfiltered pool, `CONFLICTING_SOURCES` vs. non-conflicting jurisdiction/window differences, and BM25/Dense/RRF determinism.
-- **Full ML Test Suite:** Executed `ml\.venv\Scripts\python.exe -m pytest ml\tests -v` (all Phase 1, Phase 2, Phase 3, and P3-CR-02 tests).
+- **Safety & Integration Tests (`ml/tests/test_p3_cr_02_safety.py`, `ml/tests/test_phase3_integration.py`):** **`12 passed in 0.94s`** (`9` safety tests + `3` integration/regression tests), covering operation-specific rights enforcement (Finding A), `ingest_sources()` centralized eligibility gate (Finding B), pool-level conflict detection below `top_k` & distinct `source_id`/region/window/audience checks (Finding C), weak BM25-only and Dense-only `NO_ANSWER` abstention (Finding D), jurisdiction/freshness edge cases, and BM25/Dense/RRF determinism.
+- **Full ML Test Suite:** Executed `ml\.venv\Scripts\python.exe -m pytest ml\tests -v` → **`78 passed in 22.49s`** (`0` failed, `0` skipped).
 - **Phase 3 Benchmark Regression (`ml\.venv\Scripts\python.exe -m ml.src.retrieval.evaluate_phase3`):**
   - `bm25`: `q=81`, R@5=`0.2400`, R@10=`0.4515`, MRR@10=`0.6481`, nDCG@10=`0.4651`
   - `dense_e5_small`: `q=81`, R@5=`0.4380`, R@10=`0.8035`, MRR@10=`0.9753`, nDCG@10=`0.7753`
@@ -60,7 +60,8 @@ Prior to this change, `HybridRetriever.search()` in `ml/src/retrieval/retriever.
 - Conflict detection relies on explicit `structured_claim` metadata (`subject`, `value`, `audience`); free-text contradiction detection without structured claims is not implemented.
 - `min_dense_score=0.25` is not empirically calibrated on negative queries because the reviewed CDC qrels contain no negative-only queries.
 - The development corpus remains US CDC English-only (`88` chunks); India official sources (IMD, NDMA Sachet) and original-language Hindi sources remain deferred in `ml/docs/PHASE3_DEFERRED_WORK.md`.
-- User-facing retrieval integration remains gated until independent review verifies this implementation and updates `P3-CR-02` to `PASS`.
+- `build_document_record()` does not yet propagate `allowed_operations`; this does not affect `APPROVED_TEXT_ONLY_WITH_ATTRIBUTION` (CDC corpus), but must be added before ingesting generic `APPROVED` sources.
+- User-facing retrieval integration is lifted **strictly within `DEVELOPMENT_CORPUS_US_CDC_ONLY` (`US`, `APPROVED_TEXT_ONLY_WITH_ATTRIBUTION`)**. India/global integration remains gated on `ml/docs/PHASE3_DEFERRED_WORK.md` items 3–7.
 
 ---
 

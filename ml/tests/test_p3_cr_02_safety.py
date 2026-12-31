@@ -43,8 +43,13 @@ def _doc(
     validity_status: str = "CURRENT",
     document_class: str = "EVERGREEN",
     attribution: str = "Official Agency",
+    allowed_operations: list[str] | None = None,
+    jurisdiction_region: str | None = None,
     structured_claim: dict | None = None,
 ) -> dict:
+    ops = allowed_operations
+    if ops is None and rights_status == "APPROVED":
+        ops = ["TEXT_RETRIEVAL_WITH_ATTRIBUTION"]
     d = {
         "document_id": doc_id or f"doc_{cid}",
         "chunk_id": cid,
@@ -65,6 +70,8 @@ def _doc(
         "validity_status": validity_status,
         "freshness_status": "FRESH",
         "rights_status": rights_status,
+        "allowed_operations": ops,
+        "jurisdiction_region": jurisdiction_region,
         "document_class": document_class,
         "attribution": attribution,
         "text_original": text,
@@ -82,28 +89,86 @@ def _build_hybrid(docs: list[dict], embeddings: np.ndarray | None = None) -> Hyb
 
 
 def test_rights_eligibility_matrix() -> None:
-    # Approved with matching jurisdiction -> eligible
-    ok, code, _ = check_rights_eligibility({"rights_status": "APPROVED"})
-    assert ok is True and code is None
-
-    # Unapproved / unknown -> blocked
-    ok, code, _ = check_rights_eligibility({"rights_status": "UNKNOWN_STATE"})
+    # Generic APPROVED WITHOUT explicit allowed_operations must fail closed
+    ok, code, _ = check_rights_eligibility({"rights_status": "APPROVED"}, RetrievalOperation.TEXT_RETRIEVAL_WITH_ATTRIBUTION.value)
     assert ok is False and code == RetrievalReasonCode.RIGHTS_RESTRICTION.value
 
-    # Rights pending -> blocked
-    ok, code, _ = check_rights_eligibility({"rights_status": "PENDING"})
-    assert ok is False and code == RetrievalReasonCode.RIGHTS_RESTRICTION.value
+    # Explicit operation authorization matrix for APPROVED
+    text_only_approved = {
+        "rights_status": "APPROVED",
+        "allowed_operations": ["TEXT_RETRIEVAL_WITH_ATTRIBUTION"],
+        "attribution": "Source: Agency",
+    }
+    assert check_rights_eligibility(text_only_approved, RetrievalOperation.TEXT_RETRIEVAL_WITH_ATTRIBUTION.value)[0] is True
+    assert check_rights_eligibility(text_only_approved, RetrievalOperation.TEXT_RETRIEVAL_NO_ATTRIBUTION.value)[0] is False
+    assert check_rights_eligibility(text_only_approved, RetrievalOperation.COMMERCIAL_REUSE.value)[0] is False
+    assert check_rights_eligibility(text_only_approved, RetrievalOperation.MEDIA_REDISTRIBUTION.value)[0] is False
 
-    # Restricted -> blocked
-    ok, code, _ = check_rights_eligibility({"rights_status": "RESTRICTED"})
-    assert ok is False and code == RetrievalReasonCode.RIGHTS_RESTRICTION.value
+    # Commercial & media redistribution require explicit authorization
+    full_approved = {
+        "rights_status": "APPROVED",
+        "allowed_operations": [
+            "TEXT_RETRIEVAL_WITH_ATTRIBUTION",
+            "TEXT_RETRIEVAL_NO_ATTRIBUTION",
+            "COMMERCIAL_REUSE",
+            "MEDIA_REDISTRIBUTION",
+        ],
+        "attribution": "Source: Agency",
+    }
+    for op in RetrievalOperation:
+        assert check_rights_eligibility(full_approved, op.value)[0] is True
+
+    # Unapproved / unknown / pending / restricted / rejected -> blocked
+    for bad_status in ("UNKNOWN_STATE", "PENDING", "RESTRICTED", "REJECTED"):
+        ok, code, _ = check_rights_eligibility({"rights_status": bad_status})
+        assert ok is False and code == RetrievalReasonCode.RIGHTS_RESTRICTION.value
 
     # CDC text-only with attribution -> eligible ONLY for TEXT_RETRIEVAL_WITH_ATTRIBUTION
     cdc = {"rights_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION", "attribution": "Source: CDC"}
     ok_attr, _, _ = check_rights_eligibility(cdc, RetrievalOperation.TEXT_RETRIEVAL_WITH_ATTRIBUTION.value)
     assert ok_attr is True
-    ok_no_attr, code_no_attr, _ = check_rights_eligibility(cdc, RetrievalOperation.TEXT_RETRIEVAL_NO_ATTRIBUTION.value)
-    assert ok_no_attr is False and code_no_attr == RetrievalReasonCode.RIGHTS_RESTRICTION.value
+    for op in (
+        RetrievalOperation.TEXT_RETRIEVAL_NO_ATTRIBUTION.value,
+        RetrievalOperation.COMMERCIAL_REUSE.value,
+        RetrievalOperation.MEDIA_REDISTRIBUTION.value,
+    ):
+        ok_op, code_op, _ = check_rights_eligibility(cdc, op)
+        assert ok_op is False and code_op == RetrievalReasonCode.RIGHTS_RESTRICTION.value
+
+
+def test_ingestion_enforces_centralized_source_eligibility(tmp_path) -> None:
+    from ml.src.retrieval.ingestion import ingest_sources
+
+    html_dir = tmp_path / "html"
+    html_dir.mkdir()
+    (html_dir / "valid").write_text("<html><body><p>Heat safety guidance.</p></body></html>", encoding="utf-8")
+    (html_dir / "pending").write_text("<html><body><p>Pending text.</p></body></html>", encoding="utf-8")
+
+    valid_cdc = {
+        "source_id": "SRC_VALID",
+        "publisher_name": "US CDC",
+        "authority_tier": "NATIONAL_PUBLIC_HEALTH",
+        "jurisdiction_country_codes": ["US"],
+        "content_domain": "heat_health",
+        "canonical_url": "https://www.cdc.gov/yellow-book/valid",
+        "licence_or_terms_url": "https://www.cdc.gov/other/about_cdcgov.html",
+        "reuse_permission_status": "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION",
+        "ingestion_status": "APPROVED_FOR_INGESTION",
+        "document_class": "DEVELOPMENT_CORPUS_US_CDC_ONLY",
+        "attribution": "US CDC",
+    }
+    # Bypass attempt: APPROVED_FOR_INGESTION but reuse_permission_status=PENDING
+    pending_bypass = dict(valid_cdc, source_id="SRC_PENDING", canonical_url="https://example.gov/pending", reuse_permission_status="PENDING")
+    restricted_src = dict(valid_cdc, source_id="SRC_RESTRICTED", canonical_url="https://example.gov/restricted", reuse_permission_status="RESTRICTED")
+    missing_meta = {"source_id": "SRC_MISSING", "ingestion_status": "APPROVED_FOR_INGESTION", "reuse_permission_status": "APPROVED"}
+
+    out_dir = tmp_path / "out"
+    manifest = ingest_sources([valid_cdc, pending_bypass, restricted_src, missing_meta], out_dir, html_dir=html_dir)
+    assert manifest["document_count"] == 1
+    assert manifest["documents"][0]["source_id"] == "SRC_VALID"
+    assert manifest["excluded_source_count"] == 3
+    excluded_ids = {s["source_id"] for s in manifest["excluded_sources"]}
+    assert excluded_ids == {"SRC_PENDING", "SRC_RESTRICTED", "SRC_MISSING"}
 
 
 def test_jurisdiction_eligibility_and_unresolved() -> None:
@@ -162,17 +227,24 @@ def test_no_answer_on_no_eligible_docs_and_weak_candidates() -> None:
     assert r1.status == RetrievalStatus.NO_ANSWER.value
     assert r1.reason == RetrievalReasonCode.RIGHTS_RESTRICTION.value
 
-    # BM25 has 0 hits and Dense is below threshold -> NO_ANSWER
-    valid_doc = _doc("c2", "heatwave precautions")
-    # Orthogonal query vs doc embeddings -> dense cosine = 0.0
-    dense = DenseRetriever(["c2"], np.array([[1.0, 0.0, 0.0, 0.0]]))
-    h2 = HybridRetriever([valid_doc], dense, lambda _q: np.array([0.0, 1.0, 0.0, 0.0]))
-    r2 = h2.search("xyzzy_unrelated_query", context=RetrievalContext(country_code="US", now=NOW), min_dense_score=0.25)
-    assert r2.status == RetrievalStatus.NO_ANSWER.value
-    assert r2.reason in {
-        RetrievalReasonCode.NO_RETRIEVAL_CANDIDATES.value,
-        RetrievalReasonCode.BELOW_EVIDENCE_THRESHOLD.value,
-    }
+    # Weak BM25-only match (BM25 non-empty, Dense below threshold) -> NO_ANSWER
+    valid_doc = _doc("c2", "heatwave precautions water shade")
+    dense_weak = DenseRetriever(["c2"], np.array([[1.0, 0.0, 0.0, 0.0]]))
+    h_weak_bm25 = HybridRetriever([valid_doc], dense_weak, lambda _q: np.array([0.0, 1.0, 0.0, 0.0]))
+    r_weak_bm25 = h_weak_bm25.search("heatwave", context=RetrievalContext(country_code="US", now=NOW), min_dense_score=0.25)
+    assert r_weak_bm25.status == RetrievalStatus.NO_ANSWER.value
+    assert r_weak_bm25.reason == RetrievalReasonCode.BELOW_EVIDENCE_THRESHOLD.value
+
+    # Weak Dense-only match (BM25 empty, Dense below threshold) -> NO_ANSWER
+    r_weak_dense = h_weak_bm25.search("xyzzy_unrelated_query", context=RetrievalContext(country_code="US", now=NOW), min_dense_score=0.25)
+    assert r_weak_dense.status == RetrievalStatus.NO_ANSWER.value
+    assert r_weak_dense.reason == RetrievalReasonCode.BELOW_EVIDENCE_THRESHOLD.value
+
+    # Strong BM25 + Dense evidence -> ANSWER_FOUND
+    h_strong = _build_hybrid([valid_doc])
+    r_strong = h_strong.search("heatwave precautions", context=RetrievalContext(country_code="US", now=NOW), min_dense_score=0.25)
+    assert r_strong.status == RetrievalStatus.ANSWER_FOUND.value
+    assert len(r_strong.results) == 1
 
 
 def test_eligible_doc_below_topk_still_discoverable_pre_ranking() -> None:
@@ -268,7 +340,81 @@ def test_conflicting_sources_and_non_conflicting_differences() -> None:
     r_diff_jur = h_diff_jur.search("severe heat threshold", context=RetrievalContext(country_code=None, now=NOW))
     assert r_diff_jur.status == RetrievalStatus.ANSWER_FOUND.value
     assert r_diff_jur.conflicts == []
-    assert d_future is not None
+
+    # Non-overlapping validity periods (d1 ends 2027-06-30, d_future starts 2027-07-01) -> NOT a conflict
+    d_nonoverlap = _doc(
+        "c4",
+        "Severe heat threshold is 42C for late 2027.",
+        doc_id="d4",
+        source_id="SRC_D",
+        jurisdiction="IN",
+        valid_from="2027-07-01T00:00:00+00:00",
+        valid_until="2027-12-31T00:00:00+00:00",
+        structured_claim={"subject": "severe_heat_threshold", "value": "42C", "audience": "GENERAL"},
+    )
+    h_nonoverlap = _build_hybrid([d1, d_nonoverlap])
+    r_nonoverlap = h_nonoverlap.search("severe heat threshold", context=RetrievalContext(country_code="IN", now=NOW))
+    assert r_nonoverlap.status == RetrievalStatus.ANSWER_FOUND.value
+    assert r_nonoverlap.conflicts == []
+
+
+def test_conflict_below_topk_same_source_region_and_audience() -> None:
+    # 1. Contradictory source ranked below top_k=1 must STILL be caught in broader pool
+    d_top = _doc(
+        "c_top",
+        "Severe heat threshold advisory 40C.",
+        doc_id="d_top",
+        source_id="SRC_A",
+        jurisdiction="IN",
+        structured_claim={"subject": "severe_heat_threshold", "value": "40C", "audience": "GENERAL"},
+    )
+    d_low = _doc(
+        "c_low",
+        "Heat threshold 45C.",
+        doc_id="d_low",
+        source_id="SRC_B",
+        jurisdiction="IN",
+        structured_claim={"subject": "severe_heat_threshold", "value": "45C", "audience": "GENERAL"},
+    )
+    embs = np.array([[1.0, 0.0, 0.0, 0.0], [0.7, 0.7, 0.0, 0.0]])
+    h_pool = _build_hybrid([d_top, d_low], embeddings=embs)
+    r_pool = h_pool.search("severe heat threshold", top_k=1, context=RetrievalContext(country_code="IN", now=NOW))
+    assert r_pool.status == RetrievalStatus.CONFLICTING_SOURCES.value
+    cited = {s["source_id"] for s in r_pool.conflicts[0]["conflicting_sources"]}
+    assert cited == {"SRC_A", "SRC_B"}
+    assert {r["chunk_id"] for r in r_pool.results} == {"c_top", "c_low"}
+
+    # 2. Different documents from the SAME source_id must NOT trigger cross-source conflict
+    d_same_src = _doc(
+        "c_same",
+        "Severe heat threshold 45C.",
+        doc_id="d_v2",
+        source_id="SRC_A",
+        jurisdiction="IN",
+        structured_claim={"subject": "severe_heat_threshold", "value": "45C", "audience": "GENERAL"},
+    )
+    h_same = _build_hybrid([d_top, d_same_src])
+    r_same = h_same.search("severe heat threshold", context=RetrievalContext(country_code="IN", now=NOW))
+    assert r_same.status == RetrievalStatus.ANSWER_FOUND.value
+    assert r_same.conflicts == []
+
+    # 3. Different regions -> NOT a conflict
+    d_wb = _doc("c_wb", "Heat threshold 40C.", source_id="SRC_WB", jurisdiction="IN", jurisdiction_region="WB",
+                structured_claim={"subject": "severe_heat_threshold", "value": "40C", "audience": "GENERAL"})
+    d_mh = _doc("c_mh", "Heat threshold 45C.", source_id="SRC_MH", jurisdiction="IN", jurisdiction_region="MH",
+                structured_claim={"subject": "severe_heat_threshold", "value": "45C", "audience": "GENERAL"})
+    r_reg = _build_hybrid([d_wb, d_mh]).search("heat threshold", context=RetrievalContext(country_code="IN", now=NOW))
+    assert r_reg.status == RetrievalStatus.ANSWER_FOUND.value
+    assert r_reg.conflicts == []
+
+    # 4. Different audiences -> NOT a conflict
+    d_w = _doc("c_w", "Heat threshold 38C.", source_id="SRC_W", jurisdiction="IN",
+               structured_claim={"subject": "severe_heat_threshold", "value": "38C", "audience": "OUTDOOR_WORKERS"})
+    d_i = _doc("c_i", "Heat threshold 35C.", source_id="SRC_I", jurisdiction="IN",
+               structured_claim={"subject": "severe_heat_threshold", "value": "35C", "audience": "INFANTS"})
+    r_aud = _build_hybrid([d_w, d_i]).search("heat threshold", context=RetrievalContext(country_code="IN", now=NOW))
+    assert r_aud.status == RetrievalStatus.ANSWER_FOUND.value
+    assert r_aud.conflicts == []
 
 
 def test_existing_bm25_dense_rrf_determinism_regression() -> None:

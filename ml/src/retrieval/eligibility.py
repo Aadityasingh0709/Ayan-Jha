@@ -24,6 +24,33 @@ def check_rights_eligibility(
 
     rights = str(document.get("rights_status") or document.get("reuse_permission_status") or "").strip().upper()
     if rights == "APPROVED":
+        raw_ops = document.get("allowed_operations")
+        if raw_ops is None:
+            raw_ops = document.get("permitted_operations")
+        if not isinstance(raw_ops, (list, tuple, set)):
+            return (
+                False,
+                RetrievalReasonCode.RIGHTS_RESTRICTION.value,
+                f"APPROVED record lacks explicit allowed_operations for {operation}",
+            )
+        allowed_ops = {str(op or "").strip().upper() for op in raw_ops if str(op or "").strip()}
+        if operation not in allowed_ops:
+            return (
+                False,
+                RetrievalReasonCode.RIGHTS_RESTRICTION.value,
+                f"Operation {operation} not in explicit allowed_operations",
+            )
+        if operation == RetrievalOperation.TEXT_RETRIEVAL_WITH_ATTRIBUTION.value:
+            has_attribution = bool(
+                str(document.get("attribution") or "").strip()
+                or str(document.get("publisher_name") or "").strip()
+            )
+            if not has_attribution:
+                return (
+                    False,
+                    RetrievalReasonCode.RIGHTS_RESTRICTION.value,
+                    "TEXT_RETRIEVAL_WITH_ATTRIBUTION requires attribution metadata",
+                )
         return True, None, "APPROVED"
 
     if rights == "APPROVED_TEXT_ONLY_WITH_ATTRIBUTION":

@@ -77,6 +77,7 @@ def test_freshness_and_no_answer_behavior() -> None:
             "text_original": "heatwave safety guidelines",
             "jurisdiction": "US",
             "rights_status": "APPROVED",
+            "allowed_operations": ["TEXT_RETRIEVAL_WITH_ATTRIBUTION"],
             "valid_until": "2026-01-01T00:00:00+00:00",
             "canonical_url": "https://example.gov/1",
             "publisher_name": "Gov",

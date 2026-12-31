@@ -12,6 +12,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from ml.src.retrieval.freshness import freshness_status
+from ml.src.retrieval.source_registry import eligible_for_ingestion, validate_source
 from ml.src.retrieval.normalization import normalize_text
 
 USER_AGENT = "ShaktiML-Phase3-Development/1.0"
@@ -96,8 +97,22 @@ def ingest_sources(
     documents = []
     seen_hashes: set[str] = set()
     duplicates = []
+    excluded_sources = []
     for source in sources:
-        if source["ingestion_status"] != "APPROVED_FOR_INGESTION":
+        if not eligible_for_ingestion(source):
+            reasons = validate_source(source)
+            ing_status = str(source.get("ingestion_status") or "MISSING").strip().upper()
+            if ing_status != "APPROVED_FOR_INGESTION":
+                reasons.append(f"INGESTION_STATUS_{ing_status}")
+            excluded_sources.append(
+                {
+                    "source_id": source.get("source_id"),
+                    "canonical_url": source.get("canonical_url"),
+                    "ingestion_status": source.get("ingestion_status"),
+                    "reuse_permission_status": source.get("reuse_permission_status"),
+                    "exclusion_reasons": sorted(set(reasons)),
+                }
+            )
             continue
         if html_dir is not None:
             file_name = source["canonical_url"].rstrip("/").split("/")[-1]
@@ -119,6 +134,8 @@ def ingest_sources(
         "retrieved_at": retrieved_at,
         "document_count": len(documents),
         "duplicate_document_count": len(duplicates),
+        "excluded_source_count": len(excluded_sources),
+        "excluded_sources": excluded_sources,
         "documents": [
             {
                 "document_id": document["document_id"],

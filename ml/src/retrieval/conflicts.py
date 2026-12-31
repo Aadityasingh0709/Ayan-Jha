@@ -68,7 +68,9 @@ def detect_conflicts(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
         doc_a, cl_a = entries[i]
         for j in range(i + 1, len(entries)):
             doc_b, cl_b = entries[j]
-            if doc_a.get("source_id") == doc_b.get("source_id") and doc_a.get("document_id") == doc_b.get("document_id"):
+            src_a = str(doc_a.get("source_id") or "").strip().upper()
+            src_b = str(doc_b.get("source_id") or "").strip().upper()
+            if not src_a or not src_b or src_a == src_b:
                 continue
 
             subj_a = str(cl_a["subject"]).strip().lower()
@@ -78,7 +80,12 @@ def detect_conflicts(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
             jur_a = str(doc_a.get("jurisdiction") or "").strip().upper()
             jur_b = str(doc_b.get("jurisdiction") or "").strip().upper()
-            if jur_a != jur_b:
+            if not jur_a or not jur_b or jur_a != jur_b:
+                continue
+
+            reg_a = str(doc_a.get("jurisdiction_region") or doc_a.get("region") or "").strip().upper()
+            reg_b = str(doc_b.get("jurisdiction_region") or doc_b.get("region") or "").strip().upper()
+            if reg_a and reg_b and reg_a not in {"ALL", "NATIONAL"} and reg_b not in {"ALL", "NATIONAL"} and reg_a != reg_b:
                 continue
 
             if not _periods_overlap(
