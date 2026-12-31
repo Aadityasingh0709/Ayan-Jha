@@ -26,6 +26,7 @@ PHASE3_DIR = Path(__file__).resolve().parents[2] / "datasets" / "phase3"
 QRELS_CSV = PHASE3_DIR / "qrels_reviewed" / "qrels_reviewed.csv"
 CHUNKS_JSONL = PHASE3_DIR / "development_corpus" / "chunks.jsonl"
 EMBEDDING_MODEL_DIR = Path(__file__).resolve().parents[2] / "models" / "embedding" / "multilingual-e5-small"
+EMBEDDING_MODEL_METADATA = Path(__file__).resolve().parents[2] / "models" / "embedding" / "model_metadata.json"
 OUT_DIR = Path(__file__).resolve().parents[2] / "experiments" / "phase3_eval_2026-12-31"
 
 
@@ -95,6 +96,14 @@ def compute_metrics(
 
 
 def run_evaluation() -> dict[str, Any]:
+    # Read the pinned local model metadata so benchmark outputs identify the
+    # exact embedding revision used by the checked-in model artifact.
+    model_metadata = json.loads(EMBEDDING_MODEL_METADATA.read_text(encoding="utf-8"))
+    dense_model_id = model_metadata.get("model_id")
+    dense_model_revision = model_metadata.get("revision")
+    if dense_model_id != "intfloat/multilingual-e5-small" or not dense_model_revision:
+        raise RuntimeError("Embedding model metadata is missing the expected model ID or revision.")
+
     # Load chunks
     chunks: list[dict[str, Any]] = []
     with CHUNKS_JSONL.open(encoding="utf-8") as f:
@@ -160,8 +169,10 @@ def run_evaluation() -> dict[str, Any]:
         "corpus_chunks_sha256": sha256(CHUNKS_JSONL),
         "corpus_chunk_count": len(chunks),
         "corpus_document_count": len({c.get("document_id") for c in chunks}),
-        "dense_model_id": "intfloat/multilingual-e5-small",
+        "dense_model_id": dense_model_id,
+        "dense_model_revision": dense_model_revision,
         "dense_model_path": "ml/models/embedding/multilingual-e5-small",
+        "dense_model_metadata": "ml/models/embedding/model_metadata.json",
         "retrieval_parameters": {
             "bm25_top_k": 50,
             "dense_top_k": 50,
@@ -190,6 +201,10 @@ def run_evaluation() -> dict[str, Any]:
         f"- **Evaluated (UTC):** `{results['evaluated_at_utc']}`",
         f"- **Qrels:** `{results['qrels_csv']}` (SHA-256: `{results['qrels_csv_sha256'][:16]}...`)",
         f"- **Corpus:** `{results['corpus_chunks_jsonl']}` (`{results['corpus_chunk_count']}` chunks, `{results['corpus_document_count']}` documents)",
+        f"- **Dense Model:** `{results['dense_model_id']}` (`{results['dense_model_path']}`)",
+        f"- **Dense Model Revision:** `{results['dense_model_revision']}`",
+        f"- **Dense Model Metadata:** `{results['dense_model_metadata']}`",
+        f"- **Retrieval Parameters:** `bm25_top_k={results['retrieval_parameters']['bm25_top_k']}`, `dense_top_k={results['retrieval_parameters']['dense_top_k']}`, `rrf_k={results['retrieval_parameters']['rrf_k']}`, `final_top_k={results['retrieval_parameters']['final_top_k']}`, `normalize_embeddings={results['retrieval_parameters']['normalize_embeddings']}`",
         f"- **Eligible Queries:** `{results['eligible_query_count']}` | **Excluded Pairs:** `{results['excluded_pair_count']}` (`{results['excluded_reasons']}`)",
         "",
         "## Overall Metrics (Eligible Queries with >=1 Relevant Chunk)",

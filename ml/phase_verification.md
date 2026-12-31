@@ -49,7 +49,7 @@
 - **Deliverables Checklist:** `[x]` Trusted source registry (`ml/docs/PHASE3_SOURCE_REGISTRY.md`) | `[x]` Ingestion/cleaning (`88` chunks, `7` CDC docs) | `[x]` BM25, Dense (`intfloat/multilingual-e5-small`), & Hybrid RRF (`k=60`) baselines | `[x]` Qrels consolidation & validation (`1,156/1,156` passed)
 - **Code Review:** `[ ]` Pending
 - **Dataset Validation:** `[x]` Qrels validation **PASSED** (`1,156/1,156` source & reviewed pairs, `0` missing, `0` duplicates, `0` malformed, `0` invalid grades). Provenance: `USER_SUBMITTED` = `158` (Batches 01–03), `USER_APPROVED_ASSISTANT_SUGGESTIONS` = `998` (Batches 04–22). Eligible pairs: **`1,076`** (`81` queries). Quarantined pairs: **`80`** (`P3Q-CORR-027-*`: `37` `INVALID_FRAGMENTARY_QUERY`; `P3Q-CORR-028-*`: `43` `QUERY_INTERPRETATION_REVIEW` — excluded from benchmark, never treated as ordinary negative judgments).
-- **Unit Tests:** `[x]` `ml\.venv\Scripts\python.exe -m pytest ml\tests\test_phase3_annotation.py ml\tests\test_phase3_retrieval.py ml\tests\test_phase3_human_annotation.py -v` → **`20 passed in 51.29s`**
+- **Unit Tests:** `[x]` `ml\.venv\Scripts\python.exe -m pytest ml\tests\test_phase3_annotation.py ml\tests\test_phase3_retrieval.py ml\tests\test_phase3_human_annotation.py -v` → **`20 passed in 13.72s`**
 - **Integration Tests:** `[ ]` Pending
 - **Actual Metrics (`81` eligible queries, `88` chunks / `7` CDC docs, `ml/datasets/phase3/development_corpus/chunks.jsonl` SHA-256 `48890e7bff734572...`, `qrels_reviewed.csv` SHA-256 `cfb37be380bc3a9b...`):**
   - `bm25`: Recall@5 `0.2400`, Recall@10 `0.4515`, MRR@10 `0.6481`, nDCG@10 `0.4651` (`EN`: R@10 `0.6624` / nDCG@10 `0.6803`; `HI`: `0.0000` / `0.0000`; `HINGLISH`: R@10 `0.6920` / nDCG@10 `0.7148`)
