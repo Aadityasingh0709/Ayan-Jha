@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-12-31T10:17:13.789013+00:00",
+  "grade_counts": {
+    "0": 238,
+    "1": 276,
+    "2": 312,
+    "3": 330
+  },
+  "provenance_counts": {
+    "USER_APPROVED_ASSISTANT_SUGGESTIONS": 918,
+    "USER_SUBMITTED": 238
+  },
+  "review_status_counts": {
+    "REVIEWED": 1156
+  },
+  "source_workbooks": [
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 59,
+      "sha256": "1bdb2a12ec7ee21d20cf33177866124733f7b9b2fbee5991544f0881787e6697",
+      "workbook": "BATCH-01_annotation_progress_pairs_001-059.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 49,
+      "sha256": "1359a31fe71c35d57c6140bdfc618de03bdd07143acb387e911024607f989e6d",
+      "workbook": "BATCH-02_annotation_progress_pairs_001-049.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 50,
+      "sha256": "5f1181ef44f597b7632a095786be6e0104245893ec494cd1629e25428ce5fc8f",
+      "workbook": "BATCH-03_annotation_progress_pairs_001-050.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 54,
+      "sha256": "c4819574abc02eabbea8b4f9fa1ca1651d229e85fde04e436f7f5321eda97372",
+      "workbook": "BATCH-04_annotation_progress_pairs_001-054.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 51,
+      "sha256": "4c37a34f806236ab60050e4e03ac9e53923f2b1fce76f07deb529570e478f19b",
+      "workbook": "BATCH-05_annotation_progress_pairs_001-051.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 52,
+      "sha256": "3d9a741130013b3fd0fbc90ad0f84c3ad61dc89956d4a29c1f69c74dd5a7d83b",
+      "workbook": "BATCH-06_annotation_progress_pairs_001-052.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 54,
+      "sha256": "954384988a360f8260cb8feb029e0645dc0210dd8561a04b6dfa7471d7fb197f",
+      "workbook": "BATCH-07_annotation_progress_pairs_001-054.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 50,
+      "sha256": "8209828fc0c22a79f5fcc56e4bb25a8377eb538a741bf11f3f83b9d33e86e960",
+      "workbook": "BATCH-08_annotation_progress_pairs_001-050.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 56,
+      "sha256": "b555b0af4b179c472f826d457bf4a3011571b3d598921e82622495d795bd4027",
+      "workbook": "BATCH-09_annotation_progress_pairs_001-056.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 63,
+      "sha256": "dcd2b44172262d6b472b8cdb4e92a173b830aec5d18fac20ca92509dfc3ced27",
+      "workbook": "BATCH-10_annotation_progress_pairs_001-063.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 50,
+      "sha256": "6a590dfc1be6030f0dd3091a99437aa25471b4d59fe9af581e81eb561c413699",
+      "workbook": "BATCH-11_annotation_progress_pairs_001-050.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 54,
+      "sha256": "cbfe808f5d54fcc71f50794ed85cd2e16721f9b5f1ba56d9e42db6a58beac756",
+      "workbook": "BATCH-12_annotation_progress_pairs_001-054.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 59,
+      "sha256": "a95bf13052a50c6ac0597a5460264e61f159b9acd367e6a7f13dcadf55df84c9",
+      "workbook": "BATCH-13_annotation_progress_pairs_001-059.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 50,
+      "sha256": "b770d210bc68d8853fa10c2889ca78d2bc1854c5de081356510c76274fe69342",
+      "workbook": "BATCH-14_annotation_progress_pairs_001-050.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 54,
+      "sha256": "2dbf8b59d21fd1922b74bf64e1790c0364fa99a2de26a2282af0f4c129c8c05d",
+      "workbook": "BATCH-15_annotation_progress_pairs_001-054.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 47,
+      "sha256": "189fdda6c9905b99201c4fa7164e7b51a4868ebacb2eb5a23f154e2d5b538770",
+      "workbook": "BATCH-16_annotation_progress_pairs_001-047.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 48,
+      "sha256": "90b6038ec889588286dfe5c23d800052a319ab6655cf153e174f2de166bbc629",
+      "workbook": "BATCH-17_annotation_progress_pairs_001-048.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 58,
+      "sha256": "8db64335aeab7f6064f68c3deb4401d78e1bdf7b132f938eb59a890ab99d6c11",
+      "workbook": "BATCH-18_annotation_progress_pairs_001-058.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 57,
+      "sha256": "9a115a054bc0b68dfc5898f39b7b0688e2b532e1b25f048f9935bd97c49014e6",
+      "workbook": "BATCH-19_annotation_progress_pairs_001-057.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 48,
+      "sha256": "bb1e7f0e76dc5e305d3e04a5d3860079b035a5273271626c30b3b9c08bf244ca",
+      "workbook": "BATCH-20_annotation_progress_pairs_001-048.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 55,
+      "sha256": "f3de1895b176ace37956802eb771967c25ac139ec468c9fcade81062d16bef28",
+      "workbook": "BATCH-21_annotation_progress_pairs_001-055.xlsx"
+    },
+    {
+      "annotation_sheet_present": true,
+      "instructions_sheet_present": true,
+      "row_count": 38,
+      "sha256": "a369d5d7a7352fc0d31fee4345cd50d532c5bfb73687df7728fe3a9677307127",
+      "workbook": "BATCH-22_annotation_progress_pairs_001-038.xlsx"
+    }
+  ]
+}

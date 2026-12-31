@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-12-31T10:17:13.790551+00:00",
+  "reviewed_csv_sha256": "8096e497b6171cc3907d593f6c00daeabcb2147b34ab8004eebdecb896a0c006",
+  "reviewed_pair_count": 1156,
+  "source_csv_sha256": "617bdc8b1e8c139ff89bcae60f911bb10289276002e7d99b730e1a5b0f8fec60",
+  "source_xlsx_sha256": "fa4bbf6292fc1797934928aad0e46dc988fef61b59a6946f826c137c373d2900",
+  "status": "FROZEN_PENDING_INDEPENDENT_REVIEW"
+}

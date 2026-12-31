@@ -1,0 +1,15 @@
+{
+  "duplicate_pair_count": 0,
+  "generated_at": "2026-12-31T10:17:13.781042+00:00",
+  "invalid_grade_count": 0,
+  "malformed_record_count": 1156,
+  "missing_pair_count": 0,
+  "non_pending_review_count": 1156,
+  "passed": false,
+  "reviewed_pair_count": 1156,
+  "source_hashes": {
+    "csv": "617bdc8b1e8c139ff89bcae60f911bb10289276002e7d99b730e1a5b0f8fec60",
+    "xlsx": "fa4bbf6292fc1797934928aad0e46dc988fef61b59a6946f826c137c373d2900"
+  },
+  "source_pair_count": 1156
+}

@@ -1,0 +1,270 @@
+{
+  "batches": [
+    {
+      "batch_id": "BATCH-01",
+      "csv_sha256": "cea9491906b2ecec053a80de5ba7bc25af8090f3799374867adaf6a1122dd049",
+      "pair_count": 59,
+      "query_ids": [
+        "P3Q-CORR-001-EN",
+        "P3Q-CORR-001-HI",
+        "P3Q-CORR-001-HINGLISH",
+        "P3Q-CORR-002-EN"
+      ],
+      "xlsx_sha256": "0474e91d4c0380269ebe54a14c2498b9931f9cd1ee341b00365ee8915bf9f946"
+    },
+    {
+      "batch_id": "BATCH-02",
+      "csv_sha256": "049c82f34b9397760ba9076ebacff196fc962fa55327e2bd7be9c84b3a217d41",
+      "pair_count": 49,
+      "query_ids": [
+        "P3Q-CORR-002-HI",
+        "P3Q-CORR-002-HINGLISH",
+        "P3Q-CORR-003-EN",
+        "P3Q-CORR-003-HI"
+      ],
+      "xlsx_sha256": "ddd8c999da4a986ce860d804f96dd57c5d0aaa8d158a612b68900f4172bfb871"
+    },
+    {
+      "batch_id": "BATCH-03",
+      "csv_sha256": "583594072d8dcb637e3b6c1aa9123a747971d4b5dbd70c4b66ca9672ed497452",
+      "pair_count": 50,
+      "query_ids": [
+        "P3Q-CORR-003-HINGLISH",
+        "P3Q-CORR-004-EN",
+        "P3Q-CORR-004-HI",
+        "P3Q-CORR-004-HINGLISH"
+      ],
+      "xlsx_sha256": "e1bc7a71aadb8eeca52fd2e8c96a3c688cb335e9b5d8d06f065edcc2258d9dd0"
+    },
+    {
+      "batch_id": "BATCH-04",
+      "csv_sha256": "10eac259c67a79e513f4b5fc380ec0904a0ceb1920e3066a40100199fc2d08de",
+      "pair_count": 54,
+      "query_ids": [
+        "P3Q-CORR-005-EN",
+        "P3Q-CORR-005-HI",
+        "P3Q-CORR-005-HINGLISH",
+        "P3Q-CORR-006-EN"
+      ],
+      "xlsx_sha256": "db1be7122da580b03d810d724324fc28471ea88590c0fddbc832e62802557573"
+    },
+    {
+      "batch_id": "BATCH-05",
+      "csv_sha256": "f7ed19f83576f61f1623fc1c16802f55cabcaa7ae3294d50d498c5f5d0b26e8f",
+      "pair_count": 51,
+      "query_ids": [
+        "P3Q-CORR-006-HI",
+        "P3Q-CORR-006-HINGLISH",
+        "P3Q-CORR-007-EN",
+        "P3Q-CORR-007-HI"
+      ],
+      "xlsx_sha256": "cae7fe17b58c2816714c6320cee343d7a79e75e23344ce8dabad9b3d8f551f69"
+    },
+    {
+      "batch_id": "BATCH-06",
+      "csv_sha256": "9985061f45893d8a7fd47ff139b3ec63807ae3b103b842f906799a0e6ae25889",
+      "pair_count": 52,
+      "query_ids": [
+        "P3Q-CORR-007-HINGLISH",
+        "P3Q-CORR-008-EN",
+        "P3Q-CORR-008-HI",
+        "P3Q-CORR-008-HINGLISH"
+      ],
+      "xlsx_sha256": "cd84eff6ae2cdb65dde7cee1ac45a05e0ef3cd568b02d579da8e66b0ee255fcd"
+    },
+    {
+      "batch_id": "BATCH-07",
+      "csv_sha256": "f2df7ef66e47fd458cd32214b03f2a59f2a0984ca7aa4030b7d585ae5bb08d3d",
+      "pair_count": 54,
+      "query_ids": [
+        "P3Q-CORR-009-EN",
+        "P3Q-CORR-009-HI",
+        "P3Q-CORR-009-HINGLISH",
+        "P3Q-CORR-010-EN"
+      ],
+      "xlsx_sha256": "decea0c2733291ec515601cd21949228285d37ae460bc0f5293fedf3797228b5"
+    },
+    {
+      "batch_id": "BATCH-08",
+      "csv_sha256": "db1e2d06b614a138ce04107b9434c7b84ab1e67f4180ce1f715cf8f250cba6bf",
+      "pair_count": 50,
+      "query_ids": [
+        "P3Q-CORR-010-HI",
+        "P3Q-CORR-010-HINGLISH",
+        "P3Q-CORR-011-EN",
+        "P3Q-CORR-011-HI"
+      ],
+      "xlsx_sha256": "eeaf44bc4d2fe81209be5f723ad152b5e591b3b72553a219accaf9d1321c994e"
+    },
+    {
+      "batch_id": "BATCH-09",
+      "csv_sha256": "f20f7d5597d462024c936ab42acafcbbedbde440dd788d275727d9d32d668ce6",
+      "pair_count": 56,
+      "query_ids": [
+        "P3Q-CORR-011-HINGLISH",
+        "P3Q-CORR-012-EN",
+        "P3Q-CORR-012-HI",
+        "P3Q-CORR-012-HINGLISH"
+      ],
+      "xlsx_sha256": "5924a25ef3330027b178fbd210bbecceb4d5fb8e840563bd443fb4b7d9766dcb"
+    },
+    {
+      "batch_id": "BATCH-10",
+      "csv_sha256": "b5c716cfc732f3eac247f73395a34c544f8df2abf59bf70ec9488b645501883a",
+      "pair_count": 63,
+      "query_ids": [
+        "P3Q-CORR-013-EN",
+        "P3Q-CORR-013-HI",
+        "P3Q-CORR-013-HINGLISH",
+        "P3Q-CORR-014-EN"
+      ],
+      "xlsx_sha256": "3ee7aca678c2a36b2b368039f975ae4ba7e552822444972385569b4090404788"
+    },
+    {
+      "batch_id": "BATCH-11",
+      "csv_sha256": "5c2ed8259fa61f3c10784fb7b048f20beecdb9d11a8ffe846cef5b09b3b5b7b0",
+      "pair_count": 50,
+      "query_ids": [
+        "P3Q-CORR-014-HI",
+        "P3Q-CORR-014-HINGLISH",
+        "P3Q-CORR-015-EN",
+        "P3Q-CORR-015-HI"
+      ],
+      "xlsx_sha256": "5f290bbd4e3a712c4f38e2665d0b80f57ea497161357f3563d1df19997002562"
+    },
+    {
+      "batch_id": "BATCH-12",
+      "csv_sha256": "2cccaeeeda06f6d05df6d690e6dadd12c75884013d9d663dcd93d34ac967dd65",
+      "pair_count": 54,
+      "query_ids": [
+        "P3Q-CORR-015-HINGLISH",
+        "P3Q-CORR-027-EN",
+        "P3Q-CORR-027-HI",
+        "P3Q-CORR-027-HINGLISH"
+      ],
+      "xlsx_sha256": "5ec31461dd3fa9dc2e8376518964ead71de345166ba32a7c0b8f6a79f7338847"
+    },
+    {
+      "batch_id": "BATCH-13",
+      "csv_sha256": "55b2b1c85297e5f5226974732213b5a06e65b0d7ded37170df41a5d7d35d3913",
+      "pair_count": 59,
+      "query_ids": [
+        "P3Q-CORR-028-EN",
+        "P3Q-CORR-028-HI",
+        "P3Q-CORR-028-HINGLISH",
+        "P3Q-CORR-029-EN"
+      ],
+      "xlsx_sha256": "1ba8c7565ae908fb94b5c668c165cfd54bd2b7e8fa3066f3ec6519703b79d670"
+    },
+    {
+      "batch_id": "BATCH-14",
+      "csv_sha256": "f581666e2cd82bd72d30b4329d8986c9616a1726907e408816eca714b0eba4a8",
+      "pair_count": 50,
+      "query_ids": [
+        "P3Q-CORR-029-HI",
+        "P3Q-CORR-029-HINGLISH",
+        "P3Q-CORR-030-EN",
+        "P3Q-CORR-030-HI"
+      ],
+      "xlsx_sha256": "ce74370474c74280b955acaf35a858c18740d511f75850cb17f7c5b30d3dd507"
+    },
+    {
+      "batch_id": "BATCH-15",
+      "csv_sha256": "f2fd1868f9bdef0f0cfb7e329969c2007d6551c89c539fd0abf1458b31c8b72f",
+      "pair_count": 54,
+      "query_ids": [
+        "P3Q-CORR-030-HINGLISH",
+        "P3Q-CORR-031-EN",
+        "P3Q-CORR-031-HI",
+        "P3Q-CORR-031-HINGLISH"
+      ],
+      "xlsx_sha256": "6b31cdb0e4d11d4e66a7230015acbd274e5051fca38ac02c95279886483a1d0e"
+    },
+    {
+      "batch_id": "BATCH-16",
+      "csv_sha256": "b84c1dc3c829591c86a5583cfa0d261cba2c7bebd1fefed5cefc8db552d2c35d",
+      "pair_count": 47,
+      "query_ids": [
+        "P3Q-CORR-032-EN",
+        "P3Q-CORR-032-HI",
+        "P3Q-CORR-032-HINGLISH",
+        "P3Q-CORR-033-EN"
+      ],
+      "xlsx_sha256": "a0474053b8de6654cbdbc684a97722e333bbafc872748c17bc3fc2f21593402c"
+    },
+    {
+      "batch_id": "BATCH-17",
+      "csv_sha256": "2f050a0b0ccf335f6039c30fdd7c335136d45f45bddf8190df77529e652bea6f",
+      "pair_count": 48,
+      "query_ids": [
+        "P3Q-CORR-033-HI",
+        "P3Q-CORR-033-HINGLISH",
+        "P3Q-CORR-034-EN",
+        "P3Q-CORR-034-HI"
+      ],
+      "xlsx_sha256": "04313c882c7df49c56a1a76d832a6d2bcd48fda66079f504d09eaa9dcca1b8ef"
+    },
+    {
+      "batch_id": "BATCH-18",
+      "csv_sha256": "f31832336822f4c47c31cdb972ed1a0515c74bda6b2a6c7ee3bb5b69decc836d",
+      "pair_count": 58,
+      "query_ids": [
+        "P3Q-CORR-034-HINGLISH",
+        "P3Q-CORR-035-EN",
+        "P3Q-CORR-035-HI",
+        "P3Q-CORR-035-HINGLISH"
+      ],
+      "xlsx_sha256": "447fe242aa251c283a889dd4467f8144c79df5c1c88320654ecac59c5e798d4a"
+    },
+    {
+      "batch_id": "BATCH-19",
+      "csv_sha256": "a588f19586f8d437eafc4a45f55ee6c80682aa54c49a33f9d7d6692f878b2f89",
+      "pair_count": 57,
+      "query_ids": [
+        "P3Q-CORR-036-EN",
+        "P3Q-CORR-036-HI",
+        "P3Q-CORR-036-HINGLISH",
+        "P3Q-CORR-037-EN"
+      ],
+      "xlsx_sha256": "6590cb82d0bacaec83e9be90c21d2e505db6313cc709da2bfec5ec9d1655b1b8"
+    },
+    {
+      "batch_id": "BATCH-20",
+      "csv_sha256": "4f2eeb452a2fca62ef16da791a3678ed6ecfec7f988dd4809c6ea7236e3c5491",
+      "pair_count": 48,
+      "query_ids": [
+        "P3Q-CORR-037-HI",
+        "P3Q-CORR-037-HINGLISH",
+        "P3Q-CORR-038-EN",
+        "P3Q-CORR-038-HI"
+      ],
+      "xlsx_sha256": "ca27b267240c31f171407534d9314011f614a670906d32c1602496335466e808"
+    },
+    {
+      "batch_id": "BATCH-21",
+      "csv_sha256": "536a8aadff0a61d4a23921cc29381eb805b22545a5238683cd56e584425232f1",
+      "pair_count": 55,
+      "query_ids": [
+        "P3Q-CORR-038-HINGLISH",
+        "P3Q-CORR-039-EN",
+        "P3Q-CORR-039-HI",
+        "P3Q-CORR-039-HINGLISH"
+      ],
+      "xlsx_sha256": "c1dd5e3bda63093e224f9e5e38d50ad06ba3c7bbc0c771aaad80cc3e89e4c162"
+    },
+    {
+      "batch_id": "BATCH-22",
+      "csv_sha256": "fe73ab165c4581ee7c3e4a026e7d817cc4dfc5e02d93fdab3c89541b051ffcf6",
+      "pair_count": 38,
+      "query_ids": [
+        "P3Q-CORR-040-EN",
+        "P3Q-CORR-040-HI",
+        "P3Q-CORR-040-HINGLISH"
+      ],
+      "xlsx_sha256": "1dc6bf69cb4d80361f36e293255e39b9d64ca30ae626aa7701ec7afc7799c123"
+    }
+  ],
+  "generated_at": "2026-12-31T07:26:58.673463+00:00",
+  "source_csv_sha256": "617bdc8b1e8c139ff89bcae60f911bb10289276002e7d99b730e1a5b0f8fec60",
+  "source_xlsx_sha256": "fa4bbf6292fc1797934928aad0e46dc988fef61b59a6946f826c137c373d2900"
+}

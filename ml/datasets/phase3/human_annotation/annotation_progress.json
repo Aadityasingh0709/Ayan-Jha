@@ -1,0 +1,302 @@
+{
+  "batch_size": 4,
+  "batches": [
+    {
+      "batch_id": "BATCH-01",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-01_annotation.csv",
+      "pair_count": 59,
+      "query_ids": [
+        "P3Q-CORR-001-EN",
+        "P3Q-CORR-001-HI",
+        "P3Q-CORR-001-HINGLISH",
+        "P3Q-CORR-002-EN"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-01_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-02",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-02_annotation.csv",
+      "pair_count": 49,
+      "query_ids": [
+        "P3Q-CORR-002-HI",
+        "P3Q-CORR-002-HINGLISH",
+        "P3Q-CORR-003-EN",
+        "P3Q-CORR-003-HI"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-02_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-03",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-03_annotation.csv",
+      "pair_count": 50,
+      "query_ids": [
+        "P3Q-CORR-003-HINGLISH",
+        "P3Q-CORR-004-EN",
+        "P3Q-CORR-004-HI",
+        "P3Q-CORR-004-HINGLISH"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-03_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-04",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-04_annotation.csv",
+      "pair_count": 54,
+      "query_ids": [
+        "P3Q-CORR-005-EN",
+        "P3Q-CORR-005-HI",
+        "P3Q-CORR-005-HINGLISH",
+        "P3Q-CORR-006-EN"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-04_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-05",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-05_annotation.csv",
+      "pair_count": 51,
+      "query_ids": [
+        "P3Q-CORR-006-HI",
+        "P3Q-CORR-006-HINGLISH",
+        "P3Q-CORR-007-EN",
+        "P3Q-CORR-007-HI"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-05_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-06",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-06_annotation.csv",
+      "pair_count": 52,
+      "query_ids": [
+        "P3Q-CORR-007-HINGLISH",
+        "P3Q-CORR-008-EN",
+        "P3Q-CORR-008-HI",
+        "P3Q-CORR-008-HINGLISH"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-06_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-07",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-07_annotation.csv",
+      "pair_count": 54,
+      "query_ids": [
+        "P3Q-CORR-009-EN",
+        "P3Q-CORR-009-HI",
+        "P3Q-CORR-009-HINGLISH",
+        "P3Q-CORR-010-EN"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-07_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-08",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-08_annotation.csv",
+      "pair_count": 50,
+      "query_ids": [
+        "P3Q-CORR-010-HI",
+        "P3Q-CORR-010-HINGLISH",
+        "P3Q-CORR-011-EN",
+        "P3Q-CORR-011-HI"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-08_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-09",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-09_annotation.csv",
+      "pair_count": 56,
+      "query_ids": [
+        "P3Q-CORR-011-HINGLISH",
+        "P3Q-CORR-012-EN",
+        "P3Q-CORR-012-HI",
+        "P3Q-CORR-012-HINGLISH"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-09_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-10",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-10_annotation.csv",
+      "pair_count": 63,
+      "query_ids": [
+        "P3Q-CORR-013-EN",
+        "P3Q-CORR-013-HI",
+        "P3Q-CORR-013-HINGLISH",
+        "P3Q-CORR-014-EN"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-10_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-11",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-11_annotation.csv",
+      "pair_count": 50,
+      "query_ids": [
+        "P3Q-CORR-014-HI",
+        "P3Q-CORR-014-HINGLISH",
+        "P3Q-CORR-015-EN",
+        "P3Q-CORR-015-HI"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-11_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-12",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-12_annotation.csv",
+      "pair_count": 54,
+      "query_ids": [
+        "P3Q-CORR-015-HINGLISH",
+        "P3Q-CORR-027-EN",
+        "P3Q-CORR-027-HI",
+        "P3Q-CORR-027-HINGLISH"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-12_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-13",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-13_annotation.csv",
+      "pair_count": 59,
+      "query_ids": [
+        "P3Q-CORR-028-EN",
+        "P3Q-CORR-028-HI",
+        "P3Q-CORR-028-HINGLISH",
+        "P3Q-CORR-029-EN"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-13_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-14",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-14_annotation.csv",
+      "pair_count": 50,
+      "query_ids": [
+        "P3Q-CORR-029-HI",
+        "P3Q-CORR-029-HINGLISH",
+        "P3Q-CORR-030-EN",
+        "P3Q-CORR-030-HI"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-14_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-15",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-15_annotation.csv",
+      "pair_count": 54,
+      "query_ids": [
+        "P3Q-CORR-030-HINGLISH",
+        "P3Q-CORR-031-EN",
+        "P3Q-CORR-031-HI",
+        "P3Q-CORR-031-HINGLISH"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-15_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-16",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-16_annotation.csv",
+      "pair_count": 47,
+      "query_ids": [
+        "P3Q-CORR-032-EN",
+        "P3Q-CORR-032-HI",
+        "P3Q-CORR-032-HINGLISH",
+        "P3Q-CORR-033-EN"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-16_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-17",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-17_annotation.csv",
+      "pair_count": 48,
+      "query_ids": [
+        "P3Q-CORR-033-HI",
+        "P3Q-CORR-033-HINGLISH",
+        "P3Q-CORR-034-EN",
+        "P3Q-CORR-034-HI"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-17_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-18",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-18_annotation.csv",
+      "pair_count": 58,
+      "query_ids": [
+        "P3Q-CORR-034-HINGLISH",
+        "P3Q-CORR-035-EN",
+        "P3Q-CORR-035-HI",
+        "P3Q-CORR-035-HINGLISH"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-18_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-19",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-19_annotation.csv",
+      "pair_count": 57,
+      "query_ids": [
+        "P3Q-CORR-036-EN",
+        "P3Q-CORR-036-HI",
+        "P3Q-CORR-036-HINGLISH",
+        "P3Q-CORR-037-EN"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-19_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-20",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-20_annotation.csv",
+      "pair_count": 48,
+      "query_ids": [
+        "P3Q-CORR-037-HI",
+        "P3Q-CORR-037-HINGLISH",
+        "P3Q-CORR-038-EN",
+        "P3Q-CORR-038-HI"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-20_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-21",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-21_annotation.csv",
+      "pair_count": 55,
+      "query_ids": [
+        "P3Q-CORR-038-HINGLISH",
+        "P3Q-CORR-039-EN",
+        "P3Q-CORR-039-HI",
+        "P3Q-CORR-039-HINGLISH"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-21_annotation.xlsx"
+    },
+    {
+      "batch_id": "BATCH-22",
+      "csv_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-22_annotation.csv",
+      "pair_count": 38,
+      "query_ids": [
+        "P3Q-CORR-040-EN",
+        "P3Q-CORR-040-HI",
+        "P3Q-CORR-040-HINGLISH"
+      ],
+      "status": "PENDING",
+      "xlsx_path": "C:\\Users\\HP\\OneDrive\\Desktop\\ayan jha\\ml\\datasets\\phase3\\human_annotation\\batches\\BATCH-22_annotation.xlsx"
+    }
+  ],
+  "candidate_pair_count": 1156,
+  "completed_pair_count": 0,
+  "completed_query_count": 0,
+  "first_batch_ready": true,
+  "generated_at": "2026-12-31T07:26:58.673463+00:00",
+  "pending_pair_count": 1156,
+  "pending_query_count": 87,
+  "phase": "SHAKTI_PHASE3_HUMAN_ANNOTATION",
+  "source_csv_sha256": "617bdc8b1e8c139ff89bcae60f911bb10289276002e7d99b730e1a5b0f8fec60",
+  "source_xlsx_sha256": "fa4bbf6292fc1797934928aad0e46dc988fef61b59a6946f826c137c373d2900",
+  "static_query_count": 87,
+  "status": "NOT_STARTED"
+}
