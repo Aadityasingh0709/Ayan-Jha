@@ -616,7 +616,7 @@ def test_runtime_absolute_24h_cap_expires_actively_slid_session() -> None:
         cur = res.state
     assert cur.expires_at == (T0 + timedelta(seconds=86400)).isoformat()
 
-    # At exact 24h boundary (only 10m after last commit, well inside 30m sliding window), session MUST expire
+    # At exact 24h boundary (15m after last 23h45m commit, well inside 30m sliding window), session MUST expire
     t_24h = T0 + timedelta(seconds=86400)
     rolled = mgr.load_session(session_id="sess_24h_01", owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=t_24h)
     assert rolled.status == SessionLifecycleStatus.EXPIRED_ROLLED_OVER
@@ -626,3 +626,154 @@ def test_runtime_absolute_24h_cap_expires_actively_slid_session() -> None:
     assert rolled.state.version == 1
     assert rolled.state.slots == {}
     assert rolled.state.last_idempotency_key is None
+
+
+# Issue A: Expired session while AWAITING_CLARIFICATION clears pending_clarification & rotates cleanly
+@pytest.mark.parametrize("entry_point", ["load_session", "commit_turn", "reset_session"])
+def test_expiry_while_awaiting_clarification_rolls_over_cleanly(entry_point: str) -> None:
+    from ml.src.conversation import ClarificationReason, ClarificationStatus, PendingClarification
+
+    store = InMemorySessionStore()
+    mgr = SessionManager(store)
+    c = mgr.create_session(
+        owner_type=OwnerType.AUTHENTICATED_USER,
+        owner_id="usr_1",
+        now=T0,
+        session_id=f"sess_clr_{entry_point}",
+        conversation_id=f"conv_clr_{entry_point}",
+    )
+    t1 = T0 + timedelta(seconds=10)
+    cand = c.state.__class__.from_dict(deepcopy(c.state.to_dict()))
+    cand.current_intent_id = "I05"
+    cand.current_intent = "PACKING_ADVICE"
+    cand.current_topic = "packing_trip"
+    cand.session_status = SessionStatus.AWAITING_CLARIFICATION
+    cand.unresolved_fields = ["destination"]
+    cand.pending_clarification = PendingClarification(
+        clarification_id="clr_001",
+        field="destination",
+        reason=ClarificationReason.MISSING_MANDATORY,
+        candidates=[],
+        status=ClarificationStatus.PENDING,
+        asked_at=t1.isoformat(),
+        attempts=1,
+    )
+    committed = mgr.commit_turn(
+        session_id=c.active_session_id,
+        owner_type=OwnerType.AUTHENTICATED_USER,
+        owner_id="usr_1",
+        candidate_state=cand,
+        expected_version=1,
+        now=t1,
+        idempotency_key="k_clr",
+        handoff=_handoff(c.active_conversation_id, 1, 2),
+    )
+    exp_dt = datetime.fromisoformat(committed.state.expires_at)
+
+    if entry_point == "load_session":
+        res = mgr.load_session(
+            session_id=c.active_session_id,
+            owner_type=OwnerType.AUTHENTICATED_USER,
+            owner_id="usr_1",
+            now=exp_dt,
+        )
+    elif entry_point == "commit_turn":
+        res = mgr.commit_turn(
+            session_id=c.active_session_id,
+            owner_type=OwnerType.AUTHENTICATED_USER,
+            owner_id="usr_1",
+            candidate_state=committed.state,
+            expected_version=2,
+            now=exp_dt,
+        )
+    else:
+        res = mgr.reset_session(
+            session_id=c.active_session_id,
+            owner_type=OwnerType.AUTHENTICATED_USER,
+            owner_id="usr_1",
+            expected_version=2,
+            now=exp_dt,
+        )
+
+    assert res.status == SessionLifecycleStatus.EXPIRED_ROLLED_OVER
+    assert res.expired_state is not None
+    assert res.expired_state.session_status == SessionStatus.EXPIRED
+    assert res.expired_state.pending_clarification is None
+    assert res.expired_state.last_idempotency_key is None
+    validate_conversation_state(res.expired_state)
+    old_rec = store.get(c.active_session_id, policy=SessionPolicyConfig())
+    assert old_rec is not None and old_rec.cached_handoff is None
+
+    assert res.state.session_status == SessionStatus.ACTIVE
+    assert res.state.version == 1
+    assert res.state.pending_clarification is None
+    assert res.state.slots == {} and res.state.current_intent is None
+    assert res.state.last_idempotency_key is None
+    validate_conversation_state(res.state)
+
+
+# Issue B: reset_session clears last_idempotency_key and cached_handoff on old RESET record
+def test_reset_clears_last_idempotency_key_and_replay_cache() -> None:
+    store = InMemorySessionStore()
+    mgr = SessionManager(store)
+    c = mgr.create_session(
+        owner_type=OwnerType.AUTHENTICATED_USER,
+        owner_id="usr_1",
+        now=T0,
+        session_id="sess_rst_key",
+        conversation_id="conv_rst_key",
+    )
+    rst = mgr.reset_session(
+        session_id="sess_rst_key",
+        owner_type=OwnerType.AUTHENTICATED_USER,
+        owner_id="usr_1",
+        expected_version=1,
+        now=T0 + timedelta(seconds=10),
+        idempotency_key="k_reset_nonempty",
+    )
+    assert rst.status == SessionLifecycleStatus.RESET_COMPLETED
+    assert rst.previous_state is not None
+    assert rst.previous_state.last_idempotency_key is None
+    old_rec = store.get("sess_rst_key", policy=SessionPolicyConfig())
+    assert old_rec is not None
+    assert old_rec.state.last_idempotency_key is None
+    assert old_rec.cached_handoff is None
+    assert rst.state.last_idempotency_key is None
+
+
+# Issue C: Direct store rotate_session enforces owner match, terminal old status, and ACTIVE v1 replacement
+def test_store_rotate_session_enforces_owner_and_status_safeguards() -> None:
+    store = InMemorySessionStore()
+    policy = SessionPolicyConfig()
+    mgr = SessionManager(store, policy=policy)
+    c1 = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0, session_id="sess_rot_c1", conversation_id="conv_rot_c1")
+    c2 = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_2", now=T0, session_id="sess_rot_c2", conversation_id="conv_rot_c2")
+
+    term_ok = c1.state.__class__.from_dict(deepcopy(c1.state.to_dict()))
+    term_ok.session_status = SessionStatus.RESET
+    term_ok.version = 2
+
+    # 1. Cross-owner replacement rejected without mutating c1
+    repl_wrong_owner = c2.state.__class__.from_dict(deepcopy(c2.state.to_dict()))
+    repl_wrong_owner.session_id = "sess_rot_new1"
+    repl_wrong_owner.conversation_id = "conv_rot_new1"
+    with pytest.raises(UnauthorizedSessionAccessError):
+        store.rotate_session(
+            "sess_rot_c1",
+            1,
+            StoredSessionRecord(state=term_ok),
+            StoredSessionRecord(state=repl_wrong_owner),
+            policy=policy,
+        )
+    assert store.get("sess_rot_c1", policy=policy).state.session_status == SessionStatus.ACTIVE
+
+    # 2. Non-terminal old record rejected without mutating c1
+    with pytest.raises(StateValidationError, match="terminal old status"):
+        store.rotate_session(
+            "sess_rot_c1",
+            1,
+            StoredSessionRecord(state=c1.state),
+            StoredSessionRecord(state=c1.state.__class__.from_dict(dict(c1.state.to_dict(), session_id="sess_rot_new2", conversation_id="conv_rot_new2"))),
+            policy=policy,
+        )
+    assert store.get("sess_rot_c1", policy=policy).state.session_status == SessionStatus.ACTIVE

@@ -256,12 +256,32 @@ class InMemorySessionStore:
         new_sid = val_replacement.state.session_id
         if new_sid == old_session_id:
             raise StateValidationError("Replacement session_id must differ from old_session_id")
+        term_status = (
+            val_terminal.state.session_status
+            if isinstance(val_terminal.state.session_status, SessionStatus)
+            else SessionStatus(str(val_terminal.state.session_status))
+        )
+        if term_status not in {SessionStatus.EXPIRED, SessionStatus.RESET, SessionStatus.CLOSED}:
+            raise StateValidationError(
+                f"rotate_session requires terminal old status (EXPIRED/RESET/CLOSED), got {term_status.value!r}"
+            )
+        repl_status = (
+            val_replacement.state.session_status
+            if isinstance(val_replacement.state.session_status, SessionStatus)
+            else SessionStatus(str(val_replacement.state.session_status))
+        )
+        if repl_status != SessionStatus.ACTIVE or val_replacement.state.version != 1:
+            raise StateValidationError("rotate_session requires replacement record to be ACTIVE with version=1")
         with self._lock:
             current = self._records.get(old_session_id)
             if current is None:
                 raise SessionNotFoundError(f"Session not found: {old_session_id}")
             if current.state.version != expected_version:
                 raise ConcurrencyConflictError(expected_version, current.state.version)
+            cur_owner = (str(current.state.owner_type), current.state.owner_id)
+            repl_owner = (str(val_replacement.state.owner_type), val_replacement.state.owner_id)
+            if repl_owner != cur_owner:
+                raise UnauthorizedSessionAccessError("Replacement session owner must match current session owner")
             if new_sid in self._records:
                 raise DuplicateSessionError(f"Replacement session already exists: {new_sid}")
             self._records[old_session_id] = _clone_record(val_terminal)
@@ -355,6 +375,7 @@ class SessionManager:
         last_active_dt = parse_utc_timestamp(old_state.last_active_at, "last_active_at")
         old_state.session_status = SessionStatus.EXPIRED
         old_state.version = old_state.version + 1
+        old_state.pending_clarification = None
         old_state.last_idempotency_key = None
         old_state.updated_at = max(now_dt, created_dt).isoformat()
         old_state.expires_at = compute_expected_expires_at(created_dt, last_active_dt, self.policy).isoformat()
@@ -635,7 +656,7 @@ class SessionManager:
         reset_old.unresolved_fields = []
         reset_old.pending_clarification = None
         reset_old.retrieval_context = ConversationRetrievalContext()
-        reset_old.last_idempotency_key = idempotency_key
+        reset_old.last_idempotency_key = None
         reset_old.updated_at = now_iso
         # Preserve original created_at & last_active_at so reset never extends the old session's TTL cap
         reset_old.expires_at = compute_expected_expires_at(
