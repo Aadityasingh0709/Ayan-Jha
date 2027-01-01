@@ -157,6 +157,11 @@ def _normalize_owner(owner_type: OwnerType | str, owner_id: str) -> tuple[OwnerT
     return norm_type, owner_id
 
 
+def _owner_pair(state: ConversationState) -> tuple[OwnerType, str]:
+    o_type = state.owner_type if isinstance(state.owner_type, OwnerType) else OwnerType(str(state.owner_type))
+    return o_type, state.owner_id
+
+
 class SessionStore(Protocol):
     """Injectable storage boundary for Phase 4.4 session lifecycle (ADR-0018)."""
 
@@ -265,6 +270,14 @@ class InMemorySessionStore:
             raise StateValidationError(
                 f"rotate_session requires terminal old status (EXPIRED/RESET/CLOSED), got {term_status.value!r}"
             )
+        if not _is_strict_int(val_terminal.state.version) or val_terminal.state.version < 2:
+            raise StateValidationError(
+                f"rotate_session requires terminal record version >= 2, got {val_terminal.state.version!r}"
+            )
+        if val_terminal.state.last_idempotency_key is not None or val_terminal.cached_handoff is not None:
+            raise StateValidationError(
+                "rotate_session terminal record must clear last_idempotency_key and cached_handoff"
+            )
         repl_status = (
             val_replacement.state.session_status
             if isinstance(val_replacement.state.session_status, SessionStatus)
@@ -278,9 +291,21 @@ class InMemorySessionStore:
                 raise SessionNotFoundError(f"Session not found: {old_session_id}")
             if current.state.version != expected_version:
                 raise ConcurrencyConflictError(expected_version, current.state.version)
-            cur_owner = (str(current.state.owner_type), current.state.owner_id)
-            repl_owner = (str(val_replacement.state.owner_type), val_replacement.state.owner_id)
-            if repl_owner != cur_owner:
+            if val_terminal.state.version != expected_version + 1:
+                raise StateValidationError(
+                    f"rotate_session requires terminal record version == expected_version + 1 ({expected_version + 1}), "
+                    f"got {val_terminal.state.version!r}"
+                )
+            cur_owner = _owner_pair(current.state)
+            if _owner_pair(val_terminal.state) != cur_owner:
+                raise UnauthorizedSessionAccessError("Terminal session owner must match current session owner")
+            if val_terminal.state.conversation_id != current.state.conversation_id:
+                raise StateValidationError("Terminal record cannot alter conversation_id")
+            cur_created = parse_utc_timestamp(current.state.created_at, "current.created_at")
+            term_created = parse_utc_timestamp(val_terminal.state.created_at, "terminal.created_at")
+            if term_created != cur_created:
+                raise StateValidationError("Terminal record cannot alter created_at")
+            if _owner_pair(val_replacement.state) != cur_owner:
                 raise UnauthorizedSessionAccessError("Replacement session owner must match current session owner")
             if new_sid in self._records:
                 raise DuplicateSessionError(f"Replacement session already exists: {new_sid}")
@@ -613,7 +638,6 @@ class SessionManager:
         owner_id: str,
         expected_version: int,
         now: datetime | str,
-        idempotency_key: str | None = None,
         new_session_id: str | None = None,
         new_conversation_id: str | None = None,
     ) -> SessionLifecycleResult:

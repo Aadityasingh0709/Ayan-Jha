@@ -285,7 +285,6 @@ def test_reset_clears_context_and_stale_reset_fails() -> None:
         owner_id="usr_1",
         expected_version=2,
         now=T0 + timedelta(seconds=20),
-        idempotency_key="k_rst",
     )
     assert rst.status == SessionLifecycleStatus.RESET_COMPLETED
     assert rst.previous_state is not None
@@ -712,8 +711,12 @@ def test_expiry_while_awaiting_clarification_rolls_over_cleanly(entry_point: str
     validate_conversation_state(res.state)
 
 
-# Issue B: reset_session clears last_idempotency_key and cached_handoff on old RESET record
+# Issue B: reset_session has no idempotency_key parameter and clears replay metadata
 def test_reset_clears_last_idempotency_key_and_replay_cache() -> None:
+    import inspect
+
+    assert "idempotency_key" not in inspect.signature(SessionManager.reset_session).parameters
+
     store = InMemorySessionStore()
     mgr = SessionManager(store)
     c = mgr.create_session(
@@ -723,13 +726,23 @@ def test_reset_clears_last_idempotency_key_and_replay_cache() -> None:
         session_id="sess_rst_key",
         conversation_id="conv_rst_key",
     )
+    t1 = T0 + timedelta(seconds=5)
+    mgr.commit_turn(
+        session_id="sess_rst_key",
+        owner_type=OwnerType.AUTHENTICATED_USER,
+        owner_id="usr_1",
+        candidate_state=_with_destination(c.state, "Darjeeling", t1.isoformat()),
+        expected_version=1,
+        now=t1,
+        idempotency_key="k_before_reset",
+        handoff=_handoff("conv_rst_key", 1, 2),
+    )
     rst = mgr.reset_session(
         session_id="sess_rst_key",
         owner_type=OwnerType.AUTHENTICATED_USER,
         owner_id="usr_1",
-        expected_version=1,
+        expected_version=2,
         now=T0 + timedelta(seconds=10),
-        idempotency_key="k_reset_nonempty",
     )
     assert rst.status == SessionLifecycleStatus.RESET_COMPLETED
     assert rst.previous_state is not None
@@ -777,3 +790,104 @@ def test_store_rotate_session_enforces_owner_and_status_safeguards() -> None:
             policy=policy,
         )
     assert store.get("sess_rot_c1", policy=policy).state.session_status == SessionStatus.ACTIVE
+
+
+# Change A: Direct store rotate_session terminal-record identity, version, and replay-clear invariants
+@pytest.mark.parametrize(
+    ("mutation_kind", "exc_cls"),
+    [
+        ("owner_id", UnauthorizedSessionAccessError),
+        ("owner_type", UnauthorizedSessionAccessError),
+        ("conversation_id", StateValidationError),
+        ("created_at", StateValidationError),
+        ("wrong_version", StateValidationError),
+        ("replay_key", StateValidationError),
+        ("cached_handoff", StateValidationError),
+    ],
+)
+def test_store_rotate_session_rejects_tampered_terminal_record_without_mutation(
+    mutation_kind: str,
+    exc_cls: type[Exception],
+) -> None:
+    store = InMemorySessionStore()
+    policy = SessionPolicyConfig()
+    mgr = SessionManager(store, policy=policy)
+    c1 = mgr.create_session(
+        owner_type=OwnerType.AUTHENTICATED_USER,
+        owner_id="usr_1",
+        now=T0,
+        session_id="sess_term_chk",
+        conversation_id="conv_term_chk",
+    )
+
+    term = c1.state.__class__.from_dict(deepcopy(c1.state.to_dict()))
+    term.session_status = SessionStatus.RESET
+    term.version = 2
+    term_handoff = None
+
+    if mutation_kind == "owner_id":
+        term.owner_id = "usr_tampered"
+    elif mutation_kind == "owner_type":
+        term.owner_type = OwnerType.ANONYMOUS_SESSION
+    elif mutation_kind == "conversation_id":
+        term.conversation_id = "conv_tampered"
+    elif mutation_kind == "created_at":
+        shifted = (T0 - timedelta(minutes=5)).isoformat()
+        term.created_at = shifted
+    elif mutation_kind == "wrong_version":
+        term.version = 3
+    elif mutation_kind == "replay_key":
+        term.last_idempotency_key = "k_stale"
+    elif mutation_kind == "cached_handoff":
+        term_handoff = _handoff("conv_term_chk", 1, 2)
+
+    repl = c1.state.__class__.from_dict(deepcopy(c1.state.to_dict()))
+    repl.session_id = "sess_term_new"
+    repl.conversation_id = "conv_term_new"
+
+    with pytest.raises(exc_cls):
+        store.rotate_session(
+            "sess_term_chk",
+            1,
+            StoredSessionRecord(state=term, cached_handoff=term_handoff),
+            StoredSessionRecord(state=repl, cached_handoff=None),
+            policy=policy,
+        )
+
+    old_after = store.get("sess_term_chk", policy=policy)
+    assert old_after is not None
+    assert old_after.state.session_status == SessionStatus.ACTIVE
+    assert old_after.state.version == 1
+    assert old_after.state.owner_id == "usr_1"
+    assert store.get("sess_term_new", policy=policy) is None
+
+
+def test_store_rotate_session_valid_rotation_succeeds() -> None:
+    store = InMemorySessionStore()
+    policy = SessionPolicyConfig()
+    mgr = SessionManager(store, policy=policy)
+    c1 = mgr.create_session(
+        owner_type=OwnerType.AUTHENTICATED_USER,
+        owner_id="usr_1",
+        now=T0,
+        session_id="sess_rot_ok",
+        conversation_id="conv_rot_ok",
+    )
+    term = c1.state.__class__.from_dict(deepcopy(c1.state.to_dict()))
+    term.session_status = SessionStatus.EXPIRED
+    term.version = 2
+    repl = c1.state.__class__.from_dict(deepcopy(c1.state.to_dict()))
+    repl.session_id = "sess_rot_ok_new"
+    repl.conversation_id = "conv_rot_ok_new"
+
+    old_rec, new_rec = store.rotate_session(
+        "sess_rot_ok",
+        1,
+        StoredSessionRecord(state=term, cached_handoff=None),
+        StoredSessionRecord(state=repl, cached_handoff=None),
+        policy=policy,
+    )
+    assert old_rec.state.session_status == SessionStatus.EXPIRED
+    assert old_rec.state.version == 2
+    assert new_rec.state.session_status == SessionStatus.ACTIVE
+    assert new_rec.state.version == 1
