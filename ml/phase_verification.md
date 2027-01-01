@@ -62,8 +62,8 @@
 ---
 
 ## Phase 4 — Conversation Management
-- **Status:** `BLOCKED` (Locked until Phase 3 `PASS`)
-- **Deliverables Checklist:** `[ ]` State schema | `[ ]` Follow-up/correction resolver | `[ ]` Clarification prompts | `[ ]` Session TTL
+- **Status:** `IN PROGRESS — PLANNING & ARCHITECTURE` *(Architecture & state schema kickoff `2027-01-01`; see [`ml/docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md`](docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md), [`ml/docs/PHASE4_CONVERSATION_STATE_SCHEMA.md`](docs/PHASE4_CONVERSATION_STATE_SCHEMA.md), [`ml/docs/PHASE4_MULTITURN_TEST_PLAN.md`](docs/PHASE4_MULTITURN_TEST_PLAN.md). No Python implementation code written yet.)*
+- **Deliverables Checklist:** `[ ]` State schema (`ml/src/conversation/`) | `[ ]` Follow-up/correction resolver | `[ ]` Clarification prompts | `[ ]` Session TTL
 - **Code Review:** `[ ]` Pending
 - **Dataset Validation:** `[ ]` Multi-turn test scenarios reviewed
 - **Unit Tests:** `[ ]` Pending

@@ -35,6 +35,8 @@ Use [`ADR_TEMPLATE.md`](ADR_TEMPLATE.md) when proposing a new decision.
 | `ADR-0015` | Data retention, deletion, consent & location-privacy policy | `NEEDS REVIEW` | Mandatory for health and location data protection. |
 | `ADR-0016` | Clinical/public-health governance for heat-risk scoring & emergency alerts | `NEEDS REVIEW` | Required before exposing health guidance to consumers. |
 | `ADR-0017` | Hosting, deployment, observability & incident ownership | `NEEDS REVIEW` | Required before staging/production release. |
+| `ADR-0018` | Conversation state persistence & ownership boundary (Phase 4) | `Proposed` | [`ADR-0018-conversation-state-persistence-and-ownership.md`](ADR-0018-conversation-state-persistence-and-ownership.md) |
+| `ADR-0019` | Conversation session TTL, expiration & clarification limits (Phase 4) | `Proposed` | [`ADR-0019-conversation-session-ttl-and-lifecycle.md`](ADR-0019-conversation-session-ttl-and-lifecycle.md) |
 
 ---
 

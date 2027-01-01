@@ -1,7 +1,7 @@
 # Shakti ML Workstream — Live Operational Execution Record
 
-**PROJECT STATUS:** `SHAKTI ML PHASE 3 PASS (LIMITED DEVELOPMENT BASELINE) — PHASE 4 AUTHORISED (P3-CR-02: PASS — INDEPENDENTLY VERIFIED WITHIN CDC US SCOPE)` *(Platform Phase 0 remains open/blocked)*
-**ACTIVE PHASE:** `PHASE 3 — KNOWLEDGE RETRIEVAL` (`PASS — LIMITED DEVELOPMENT BASELINE`)
+**PROJECT STATUS:** `SHAKTI ML PHASE 4 IN PROGRESS (PLANNING & ARCHITECTURE) — PHASE 3 PASS (LIMITED DEVELOPMENT BASELINE, P3-CR-02 PASS WITHIN US CDC SCOPE)` *(Platform Phase 0 remains open/blocked)*
+**ACTIVE PHASE:** `PHASE 4 — CONVERSATION MANAGEMENT` (`IN PROGRESS — PLANNING & ARCHITECTURE`)
 **PHASE 2 IMPLEMENTATION / VERSION:** `rules_based_entity_extractor_v1.0.0` (`ml/src/entities/extractor.py`)
 **PHASE 2 COMPLETION DATE:** `2026-12-29`
 **PHASE 2 FINAL DATASET:** `ml/datasets/phase2/shakti_phase2_reviewed_candidates.csv` (`967` records, SHA-256 `FB54A8B1EF070DA15FBB879E623B028058F17305CC4CF57AE901183716B0A7CF`)
@@ -55,6 +55,7 @@
 - `[2026-12-31]` Completed post-patch reproducibility run (`evaluate_phase3.py` dynamically loading `revision=614241f622f53c4eeff9890bdc4f31cfecc418b3` from `model_metadata.json`, identical metrics), independent code review (`ml/reviews/PHASE3_CODE_REVIEW.md`), source coverage matrix (`ml/docs/PHASE3_SOURCE_COVERAGE_MATRIX.md`), and integration/regression tests (`ml/tests/test_phase3_integration.py`, `ml/experiments/phase3_eval_2026-12-31/INTEGRATION_TEST_REPORT.md`) — **`23 passed in 15.24s`**. Phase 3 remains `IN PROGRESS` awaiting Product Owner sign-off.
 - `[2026-12-31]` **Product Owner Scope Decision (`ml/docs/PHASE3_PRODUCT_OWNER_ACCEPTANCE.md`):** Closed **Phase 3 — Knowledge Retrieval** as `PASS` (`LIMITED DEVELOPMENT BASELINE — PRODUCT OWNER ACCEPTED SCOPE DEVIATION`). India sources (IMD, NDMA Sachet), global coverage, and `P3-CR-02` (`HybridRetriever` runtime filtering/no-answer/conflicting-source) are tracked in `ml/docs/PHASE3_DEFERRED_WORK.md`; retrieval must not be exposed to users until `P3-CR-02` is resolved.
 - `[2026-12-31]` **P3-CR-02 Final Correction & Independent Verification (`ml/docs/P3_CR_02_FINAL_REVIEW_PACKAGE.md`):** Resolved Findings A–D (operation-specific `allowed_operations` on `APPROVED`, `ingest_sources()` centralized `eligible_for_ingestion()` gate, pool-level `detect_conflicts()` before `top_k` truncation with distinct `source_id` & region/window/audience checks, and `max_dense < min_dense_score` applied even with BM25 hits). Verified `12 passed in 0.94s` targeted safety/integration tests, `78 passed in 22.49s` full `ml/tests` suite, and identical Phase 3 benchmark regression (`81` queries). Independent Code Reviewer subagent (`660181aa-2183-43c7-b38e-1c3e9e2c3366`) marked **`P3-CR-02: PASS — INDEPENDENTLY VERIFIED`**; user-facing retrieval integration gate lifted strictly within `DEVELOPMENT_CORPUS_US_CDC_ONLY` (`US`, `APPROVED_TEXT_ONLY_WITH_ATTRIBUTION`) scope.
+- `[2027-01-01]` **Phase 4 — Conversation Management Kickoff (Planning & Architecture):** Created `ml/docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md`, `ml/docs/PHASE4_CONVERSATION_STATE_SCHEMA.md`, `ml/docs/PHASE4_MULTITURN_TEST_PLAN.md`, `docs/decisions/ADR-0018-conversation-state-persistence-and-ownership.md`, and `docs/decisions/ADR-0019-conversation-session-ttl-and-lifecycle.md`. No Python implementation code written yet; awaiting Product Owner approval to begin Phase 4.1 (`schemas.py` & `state_validator.py`).
 
 ### Known Limitations & Accepted Risks
 - Phase 1 & Phase 2 datasets are **synthetic LLM-generated candidate corpora** approved via owner bulk attestation — **not** independent row-by-row human verification, and metrics do not establish real-world user performance.
@@ -64,4 +65,4 @@
 - `35` Phase 1 near-duplicate pairs (`>= 90%`) and `10` repeated target-text groups were retained and grouped strictly within the same split.
 
 ### Next Approved Task
-**Phase 4 — Conversation Management** may begin within its approved scope, **without integrating or exposing the retrieval pipeline to users until `P3-CR-02` is resolved and verified**.
+**Phase 4 — Conversation Management (Planning & Architecture):** Review and approve `ml/docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md`, `ml/docs/PHASE4_CONVERSATION_STATE_SCHEMA.md`, `ADR-0018`, and `ADR-0019` before beginning **Phase 4.1** implementation. *(Note: `P3-CR-02` is independently verified and the retrieval integration gate is lifted strictly within `DEVELOPMENT_CORPUS_US_CDC_ONLY` (`US`, `APPROVED_TEXT_ONLY_WITH_ATTRIBUTION`); India/global retrieval readiness remains deferred per `ml/docs/PHASE3_DEFERRED_WORK.md`.)*
