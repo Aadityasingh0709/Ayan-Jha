@@ -173,6 +173,16 @@ class SessionStore(Protocol):
         policy: SessionPolicyConfig,
     ) -> StoredSessionRecord: ...
 
+    def rotate_session(
+        self,
+        old_session_id: str,
+        expected_version: int,
+        terminal_record: StoredSessionRecord,
+        replacement_record: StoredSessionRecord,
+        *,
+        policy: SessionPolicyConfig,
+    ) -> tuple[StoredSessionRecord, StoredSessionRecord]: ...
+
 
 class InMemorySessionStore:
     """Thread-safe in-memory SessionStore for deterministic unit tests and local dev ONLY.
@@ -213,6 +223,10 @@ class InMemorySessionStore:
         if not _is_strict_int(expected_version) or expected_version < 1:
             raise StateValidationError("expected_version must be a strict integer >= 1")
         validated = _validate_record(_clone_record(new_record), policy)
+        if validated.state.session_id != session_id:
+            raise StateValidationError(
+                f"Record session_id {validated.state.session_id!r} does not match CAS key {session_id!r}"
+            )
         with self._lock:
             current = self._records.get(session_id)
             if current is None:
@@ -221,6 +235,38 @@ class InMemorySessionStore:
                 raise ConcurrencyConflictError(expected_version, current.state.version)
             self._records[session_id] = _clone_record(validated)
             return _clone_record(validated)
+
+    def rotate_session(
+        self,
+        old_session_id: str,
+        expected_version: int,
+        terminal_record: StoredSessionRecord,
+        replacement_record: StoredSessionRecord,
+        *,
+        policy: SessionPolicyConfig,
+    ) -> tuple[StoredSessionRecord, StoredSessionRecord]:
+        if not _is_strict_int(expected_version) or expected_version < 1:
+            raise StateValidationError("expected_version must be a strict integer >= 1")
+        val_terminal = _validate_record(_clone_record(terminal_record), policy)
+        val_replacement = _validate_record(_clone_record(replacement_record), policy)
+        if val_terminal.state.session_id != old_session_id:
+            raise StateValidationError(
+                f"Terminal record session_id {val_terminal.state.session_id!r} does not match {old_session_id!r}"
+            )
+        new_sid = val_replacement.state.session_id
+        if new_sid == old_session_id:
+            raise StateValidationError("Replacement session_id must differ from old_session_id")
+        with self._lock:
+            current = self._records.get(old_session_id)
+            if current is None:
+                raise SessionNotFoundError(f"Session not found: {old_session_id}")
+            if current.state.version != expected_version:
+                raise ConcurrencyConflictError(expected_version, current.state.version)
+            if new_sid in self._records:
+                raise DuplicateSessionError(f"Replacement session already exists: {new_sid}")
+            self._records[old_session_id] = _clone_record(val_terminal)
+            self._records[new_sid] = _clone_record(val_replacement)
+            return _clone_record(val_terminal), _clone_record(val_replacement)
 
 
 class SessionManager:
@@ -309,15 +355,9 @@ class SessionManager:
         last_active_dt = parse_utc_timestamp(old_state.last_active_at, "last_active_at")
         old_state.session_status = SessionStatus.EXPIRED
         old_state.version = old_state.version + 1
+        old_state.last_idempotency_key = None
         old_state.updated_at = max(now_dt, created_dt).isoformat()
         old_state.expires_at = compute_expected_expires_at(created_dt, last_active_dt, self.policy).isoformat()
-
-        expired_record = self._store.compare_and_swap(
-            old_state.session_id,
-            stored.state.version,
-            StoredSessionRecord(state=old_state, cached_handoff=None),
-            policy=self.policy,
-        )
 
         fresh_sid = new_session_id or self._id_factory("sess")
         fresh_cid = new_conversation_id or self._id_factory("conv")
@@ -329,7 +369,10 @@ class SessionManager:
             now_dt=now_dt,
             now_iso=now_iso,
         )
-        created_record = self._store.create(
+        expired_record, created_record = self._store.rotate_session(
+            old_state.session_id,
+            stored.state.version,
+            StoredSessionRecord(state=old_state, cached_handoff=None),
             StoredSessionRecord(state=fresh_state, cached_handoff=None),
             policy=self.policy,
         )
@@ -428,6 +471,10 @@ class SessionManager:
             raise StateValidationError("expected_version must be a strict integer >= 1")
         now_dt, now_iso = _parse_utc_now(now)
 
+        if idempotency_key is not None:
+            if not isinstance(idempotency_key, str) or not idempotency_key.strip() or len(idempotency_key) > 128:
+                raise StateValidationError("idempotency_key must be a non-empty string <= 128 chars")
+
         stored = self._store.get(session_id, policy=self.policy)
         if stored is None:
             raise SessionNotFoundError(f"Session not found: {session_id}")
@@ -447,30 +494,40 @@ class SessionManager:
                 new_conversation_id=new_conversation_id,
             )
 
-        if idempotency_key is not None:
-            if not isinstance(idempotency_key, str) or not idempotency_key.strip() or len(idempotency_key) > 128:
-                raise StateValidationError("idempotency_key must be a non-empty string <= 128 chars")
-            if stored.state.last_idempotency_key == idempotency_key:
-                if stored.cached_handoff is not None:
-                    return SessionLifecycleResult(
-                        status=SessionLifecycleStatus.IDEMPOTENT_REPLAY,
-                        state=stored.state,
-                        active_session_id=stored.state.session_id,
-                        active_conversation_id=stored.state.conversation_id,
-                        replayed_handoff=_clone_handoff(stored.cached_handoff),
-                        reason="Replayed cached Phase5Handoff for matching idempotency_key without mutating state.",
-                    )
+        if idempotency_key is not None and stored.state.last_idempotency_key == idempotency_key:
+            if stored.cached_handoff is not None:
                 return SessionLifecycleResult(
-                    status=SessionLifecycleStatus.IDEMPOTENT_REPLAY_NO_PAYLOAD,
+                    status=SessionLifecycleStatus.IDEMPOTENT_REPLAY,
                     state=stored.state,
                     active_session_id=stored.state.session_id,
                     active_conversation_id=stored.state.conversation_id,
-                    replayed_handoff=None,
-                    reason="Matching idempotency_key has no cached Phase5Handoff payload; no second commit performed.",
+                    replayed_handoff=_clone_handoff(stored.cached_handoff),
+                    reason="Replayed cached Phase5Handoff for matching idempotency_key without mutating state.",
                 )
+            return SessionLifecycleResult(
+                status=SessionLifecycleStatus.IDEMPOTENT_REPLAY_NO_PAYLOAD,
+                state=stored.state,
+                active_session_id=stored.state.session_id,
+                active_conversation_id=stored.state.conversation_id,
+                replayed_handoff=None,
+                reason="Matching idempotency_key has no cached Phase5Handoff payload; no second commit performed.",
+            )
 
         if not isinstance(candidate_state, ConversationState):
             raise StateValidationError("candidate_state must be a ConversationState")
+
+        try:
+            cand_status = (
+                candidate_state.session_status
+                if isinstance(candidate_state.session_status, SessionStatus)
+                else SessionStatus(str(candidate_state.session_status))
+            )
+        except ValueError as exc:
+            raise StateValidationError(f"Invalid session_status: {candidate_state.session_status!r}") from exc
+        if cand_status in {SessionStatus.RESET, SessionStatus.CLOSED, SessionStatus.EXPIRED}:
+            raise StateValidationError(
+                f"commit_turn cannot transition session_status to terminal state {cand_status.value!r}"
+            )
 
         # Reject identity, owner, or created_at tampering
         cand_owner_type = (
@@ -495,13 +552,12 @@ class SessionManager:
         next_state.updated_at = now_iso
         next_state.last_active_at = now_iso
         next_state.expires_at = compute_expected_expires_at(stored_created_dt, now_dt, self.policy).isoformat()
-        if idempotency_key is not None:
-            next_state.last_idempotency_key = idempotency_key
+        next_state.last_idempotency_key = idempotency_key
 
         next_state = validate_conversation_state(next_state, policy=self.policy)
 
         validated_handoff: Phase5Handoff | None = None
-        if handoff is not None:
+        if idempotency_key is not None and handoff is not None:
             validated_handoff = validate_phase5_handoff(_clone_handoff(handoff), policy=self.policy)
             if validated_handoff.conversation_id != next_state.conversation_id:
                 raise StateValidationError("Phase5Handoff.conversation_id does not match committed state")
@@ -586,13 +642,6 @@ class SessionManager:
             stored_created_dt, stored_last_active_dt, self.policy
         ).isoformat()
 
-        reset_record = self._store.compare_and_swap(
-            session_id,
-            expected_version,
-            StoredSessionRecord(state=reset_old, cached_handoff=None),
-            policy=self.policy,
-        )
-
         fresh_sid = new_session_id or self._id_factory("sess")
         fresh_cid = new_conversation_id or self._id_factory("conv")
         fresh_state = self._build_clean_state(
@@ -603,7 +652,10 @@ class SessionManager:
             now_dt=now_dt,
             now_iso=now_iso,
         )
-        created_record = self._store.create(
+        reset_record, created_record = self._store.rotate_session(
+            session_id,
+            expected_version,
+            StoredSessionRecord(state=reset_old, cached_handoff=None),
             StoredSessionRecord(state=fresh_state, cached_handoff=None),
             policy=self.policy,
         )

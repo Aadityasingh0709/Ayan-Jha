@@ -426,3 +426,203 @@ def test_idempotency_replay_no_payload_and_bounded_cache() -> None:
     )
     assert replay_no_payload.status == SessionLifecycleStatus.IDEMPOTENT_REPLAY_NO_PAYLOAD
     assert replay_no_payload.state.version == 3
+
+
+# Issue 1: Unkeyed commit clears previous last_idempotency_key & cached_handoff (K1 can never replay H2)
+def test_unkeyed_commit_clears_idempotency_key_and_cached_handoff() -> None:
+    store = InMemorySessionStore()
+    mgr = SessionManager(store)
+    c = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0, session_id="sess_unkey_01", conversation_id="conv_unkey_01")
+
+    t1 = T0 + timedelta(seconds=10)
+    h1 = _handoff("conv_unkey_01", 1, 2, turn_id="turn_0001")
+    r1 = mgr.commit_turn(
+        session_id="sess_unkey_01",
+        owner_type=OwnerType.AUTHENTICATED_USER,
+        owner_id="usr_1",
+        candidate_state=_with_destination(c.state, "Darjeeling", t1.isoformat()),
+        expected_version=1,
+        now=t1,
+        idempotency_key="K1",
+        handoff=h1,
+    )
+    assert r1.state.last_idempotency_key == "K1"
+
+    # Unkeyed commit (idempotency_key=None) cloned from r1.state (which still has K1)
+    t2 = T0 + timedelta(seconds=20)
+    h2 = _handoff("conv_unkey_01", 2, 3, turn_id="turn_0002")
+    r2 = mgr.commit_turn(
+        session_id="sess_unkey_01",
+        owner_type=OwnerType.AUTHENTICATED_USER,
+        owner_id="usr_1",
+        candidate_state=_with_destination(r1.state, "Shimla", t2.isoformat()),
+        expected_version=2,
+        now=t2,
+        idempotency_key=None,
+        handoff=h2,
+    )
+    assert r2.status == SessionLifecycleStatus.COMMITTED
+    assert r2.state.last_idempotency_key is None
+    assert r2.replayed_handoff is None
+    stored_after = store.get("sess_unkey_01", policy=SessionPolicyConfig())
+    assert stored_after is not None and stored_after.cached_handoff is None
+
+    # Retrying K1 with stale expected_version=2 must NOT replay H2; it must fail CAS conflict
+    with pytest.raises(ConcurrencyConflictError):
+        mgr.commit_turn(
+            session_id="sess_unkey_01",
+            owner_type=OwnerType.AUTHENTICATED_USER,
+            owner_id="usr_1",
+            candidate_state=_with_destination(r1.state, "Darjeeling", (T0 + timedelta(seconds=25)).isoformat()),
+            expected_version=2,
+            now=T0 + timedelta(seconds=25),
+            idempotency_key="K1",
+        )
+
+
+# Issue 2: Atomic rollover & reset (duplicate replacement ID leaves old session untouched; competing rotation race)
+def test_atomic_rotation_duplicate_id_fails_without_partial_mutation_and_concurrent_race() -> None:
+    store = InMemorySessionStore()
+    mgr = SessionManager(store)
+    # Create an existing colliding session ID
+    mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_2", now=T0, session_id="sess_taken_01", conversation_id="conv_taken_01")
+
+    # 2A. Expired rollover with colliding replacement ID -> DuplicateSessionError, old session untouched
+    c_exp = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0, session_id="sess_rot_exp", conversation_id="conv_rot_exp")
+    with pytest.raises(DuplicateSessionError):
+        mgr.load_session(
+            session_id="sess_rot_exp",
+            owner_type=OwnerType.AUTHENTICATED_USER,
+            owner_id="usr_1",
+            now=T0 + timedelta(seconds=1800),
+            new_session_id="sess_taken_01",
+            new_conversation_id="conv_new_01",
+        )
+    old_after_exp_fail = store.get("sess_rot_exp", policy=SessionPolicyConfig())
+    assert old_after_exp_fail is not None
+    assert old_after_exp_fail.state.session_status == SessionStatus.ACTIVE
+    assert old_after_exp_fail.state.version == 1
+
+    # 2B. Reset with colliding replacement ID -> DuplicateSessionError, old session untouched
+    c_rst = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0, session_id="sess_rot_rst", conversation_id="conv_rot_rst")
+    with pytest.raises(DuplicateSessionError):
+        mgr.reset_session(
+            session_id="sess_rot_rst",
+            owner_type=OwnerType.AUTHENTICATED_USER,
+            owner_id="usr_1",
+            expected_version=1,
+            now=T0 + timedelta(seconds=10),
+            new_session_id="sess_taken_01",
+            new_conversation_id="conv_new_02",
+        )
+    old_after_rst_fail = store.get("sess_rot_rst", policy=SessionPolicyConfig())
+    assert old_after_rst_fail is not None
+    assert old_after_rst_fail.state.session_status == SessionStatus.ACTIVE
+    assert old_after_rst_fail.state.version == 1
+
+    # 2F. Concurrent competing reset race from same expected_version=1: exactly 1 wins
+    c_race = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0, session_id="sess_rot_race", conversation_id="conv_rot_race")
+    barrier = threading.Barrier(2)
+    outcomes: list[str] = []
+    lock = threading.Lock()
+
+    def _reset_worker(new_sid: str, new_cid: str) -> None:
+        barrier.wait()
+        try:
+            res = mgr.reset_session(
+                session_id="sess_rot_race",
+                owner_type=OwnerType.AUTHENTICATED_USER,
+                owner_id="usr_1",
+                expected_version=1,
+                now=T0 + timedelta(seconds=15),
+                new_session_id=new_sid,
+                new_conversation_id=new_cid,
+            )
+            with lock:
+                outcomes.append(res.status.value)
+        except Exception as exc:
+            with lock:
+                outcomes.append(type(exc).__name__)
+
+    t1 = threading.Thread(target=_reset_worker, args=("sess_win_a", "conv_win_a"))
+    t2 = threading.Thread(target=_reset_worker, args=("sess_win_b", "conv_win_b"))
+    t1.start()
+    t2.start()
+    t1.join()
+    t2.join()
+    assert outcomes.count("RESET_COMPLETED") == 1
+    assert len(outcomes) == 2
+
+
+# Issue 3: InMemorySessionStore.compare_and_swap rejects mismatched session_id
+def test_store_cas_rejects_mismatched_session_id() -> None:
+    store = InMemorySessionStore()
+    policy = SessionPolicyConfig()
+    mgr = SessionManager(store, policy=policy)
+    c1 = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0, session_id="sess_cas_key1", conversation_id="conv_cas_key1")
+    c2 = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0, session_id="sess_cas_key2", conversation_id="conv_cas_key2")
+
+    wrong_rec = StoredSessionRecord(state=c2.state, cached_handoff=None)
+    with pytest.raises(StateValidationError, match="does not match"):
+        store.compare_and_swap("sess_cas_key1", 1, wrong_rec, policy=policy)
+    assert store.get("sess_cas_key1", policy=policy).state.session_id == "sess_cas_key1"
+
+
+# Issue 4: commit_turn rejects terminal candidate statuses (RESET, CLOSED, EXPIRED)
+@pytest.mark.parametrize("terminal_status", [SessionStatus.RESET, SessionStatus.CLOSED, SessionStatus.EXPIRED])
+def test_commit_turn_rejects_terminal_candidate_statuses(terminal_status: SessionStatus) -> None:
+    store = InMemorySessionStore()
+    mgr = SessionManager(store)
+    c = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0, session_id="sess_term_01", conversation_id="conv_term_01")
+    cand = _with_destination(c.state, "Darjeeling", (T0 + timedelta(seconds=10)).isoformat())
+    cand.session_status = terminal_status
+    with pytest.raises(StateValidationError, match="terminal state"):
+        mgr.commit_turn(
+            session_id="sess_term_01",
+            owner_type=OwnerType.AUTHENTICATED_USER,
+            owner_id="usr_1",
+            candidate_state=cand,
+            expected_version=1,
+            now=T0 + timedelta(seconds=10),
+        )
+    still_active = mgr.load_session(session_id="sess_term_01", owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0 + timedelta(seconds=11))
+    assert still_active.state.session_status == SessionStatus.ACTIVE
+    assert still_active.state.version == 1
+
+
+# Issue 5: Runtime 24h absolute lifetime cap expires an actively kept-alive session at created_at + 86400s
+def test_runtime_absolute_24h_cap_expires_actively_slid_session() -> None:
+    store = InMemorySessionStore()
+    mgr = SessionManager(store)
+    c = mgr.create_session(owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=T0, session_id="sess_24h_01", conversation_id="conv_24h_01")
+
+    # Commit at 23h50m (sliding deadline would be 24h20m, capped to 24h00m)
+    t_recent = T0 + timedelta(hours=23, minutes=50)
+    # First keep session alive with intermediate commits every 25m
+    cur = c.state
+    for step in range(1, 58):
+        t_step = T0 + timedelta(minutes=25 * step)
+        if t_step > t_recent:
+            break
+        res = mgr.commit_turn(
+            session_id="sess_24h_01",
+            owner_type=OwnerType.AUTHENTICATED_USER,
+            owner_id="usr_1",
+            candidate_state=_with_destination(cur, "Darjeeling", t_step.isoformat()),
+            expected_version=cur.version,
+            now=t_step,
+            idempotency_key=f"k_{step}",
+        )
+        cur = res.state
+    assert cur.expires_at == (T0 + timedelta(seconds=86400)).isoformat()
+
+    # At exact 24h boundary (only 10m after last commit, well inside 30m sliding window), session MUST expire
+    t_24h = T0 + timedelta(seconds=86400)
+    rolled = mgr.load_session(session_id="sess_24h_01", owner_type=OwnerType.AUTHENTICATED_USER, owner_id="usr_1", now=t_24h)
+    assert rolled.status == SessionLifecycleStatus.EXPIRED_ROLLED_OVER
+    assert rolled.expired_state is not None
+    assert rolled.expired_state.session_status == SessionStatus.EXPIRED
+    assert rolled.state.session_status == SessionStatus.ACTIVE
+    assert rolled.state.version == 1
+    assert rolled.state.slots == {}
+    assert rolled.state.last_idempotency_key is None
