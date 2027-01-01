@@ -62,14 +62,14 @@
 ---
 
 ## Phase 4 — Conversation Management
-- **Status:** `IN PROGRESS — PLANNING & ARCHITECTURE` *(Architecture & state schema kickoff `2027-01-01`; see [`ml/docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md`](docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md), [`ml/docs/PHASE4_CONVERSATION_STATE_SCHEMA.md`](docs/PHASE4_CONVERSATION_STATE_SCHEMA.md), [`ml/docs/PHASE4_MULTITURN_TEST_PLAN.md`](docs/PHASE4_MULTITURN_TEST_PLAN.md). No Python implementation code written yet.)*
-- **Deliverables Checklist:** `[ ]` State schema (`ml/src/conversation/`) | `[ ]` Follow-up/correction resolver | `[ ]` Clarification prompts | `[ ]` Session TTL
+- **Status:** `IN PROGRESS — PLANNING & ARCHITECTURE` *(Phase 4.1 is **`AUTHORIZED / READY TO START`**, not yet implemented or passed; `ADR-0018` bounded `SessionStore` abstraction & `ADR-0019` runtime TTL/clarification policy approved `2027-01-01`. No Python implementation code written yet.)*
+- **Deliverables Checklist:** `[ ]` Phase 4.1 State schema & validator (`AUTHORIZED / READY TO START`) | `[ ]` Phase 4.2 Follow-up/correction resolver | `[ ]` Phase 4.3 Clarification manager | `[ ]` Phase 4.4 Session TTL (`1800s`/`86400s`/`2`) | `[ ]` Phase 4.5 Multi-turn eval
 - **Code Review:** `[ ]` Pending
 - **Dataset Validation:** `[ ]` Multi-turn test scenarios reviewed
 - **Unit Tests:** `[ ]` Pending
-- **Integration Tests:** `[ ]` Backend session boundary
+- **Integration Tests:** `[ ]` Durable persistence boundary deferred pending `ADR-0003` & `ADR-0004`
 - **Actual Metrics:** *Not yet measured.*
-- **Evidence References:** *None yet.*
+- **Evidence References:** `ml/docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md`, `ml/docs/PHASE4_CONVERSATION_STATE_SCHEMA.md`, `ml/docs/PHASE4_MULTITURN_TEST_PLAN.md`, `docs/decisions/ADR-0018-conversation-state-persistence-and-ownership.md`, `docs/decisions/ADR-0019-conversation-session-ttl-and-lifecycle.md`
 - **Known Limitations:** *TBD*
 - **Reviewer Approval:** *Pending*
 

@@ -167,8 +167,8 @@ Phase 5 distinguishes downstream actions strictly via `handoff_status`:
 
 ## 8. Session Lifecycle, TTL, Security & Reliability
 
-- **Persistence (`ADR-0018`, Proposed):** In-process `SessionStore` protocol in Python ML (`InMemorySessionStore` for unit tests; Node.js Backend owns MongoDB persistence per `ADR-0003`/`ADR-0004` via TTL-indexed collection `conversation_sessions`, or passes/persists state across the internal FastAPI boundary). **No Redis added** without a separate ADR.
-- **TTL (`ADR-0019`, Proposed):** Configurable `sliding_ttl_seconds` (proposed default `1800`s / 30 min) and `max_session_lifetime_seconds` (proposed default `86400`s / 24h) — **both require Product Owner approval**.
+- **Persistence (`ADR-0018`, `Approved` — Bounded):** Python `ml/src/conversation/` defines an injectable `SessionStore` protocol/interface with `InMemorySessionStore` for **deterministic unit tests and local development only** (not durable production persistence). No Redis or direct Python-to-MongoDB coupling is approved. Durable persistence ownership, production storage technology, and the backend-to-ML persistence protocol remain **explicitly deferred** pending `ADR-0003` and `ADR-0004` approval.
+- **TTL & Clarification Policy (`ADR-0019`, `Approved`):** Configurable `sliding_ttl_seconds = 1800`, `max_session_lifetime_seconds = 86400`, and `max_clarification_attempts = 2` (configured in one central policy config, not hardcoded across modules). Runtime expiry rule: `expires_at = min(last_active_at + sliding_ttl_seconds, created_at + max_session_lifetime_seconds)`, expired when `now >= expires_at` even if persistent-store cleanup has not run. After `2` unsuccessful attempts for the same pending clarification, stop repeating the same prompt and return a bounded unresolved/ambiguous outcome. Durable cleanup/TTL-index mechanisms remain deferred pending `ADR-0003`/`ADR-0004`.
 - **Security & Privacy:** Every state read/write enforces `(owner_type, owner_id)` matching (`UnauthorizedSessionAccessError` on mismatch). Never store passwords, JWTs, or Taap Chetna `HeatHealthProfile` fields in `ConversationState`. Logs emit `conversation_id`, `turn_id`, `TurnAction`, and `version` only — never raw user utterances.
 
 ---
@@ -177,7 +177,7 @@ Phase 5 distinguishes downstream actions strictly via `handoff_status`:
 
 | Sub-Milestone | Scope | Inputs | Outputs | Exit Criteria |
 |---|---|---|---|---|
-| **Phase 4.1** | Conversation State Schema & Validator | `PHASE4_CONVERSATION_STATE_SCHEMA.md` | `ml/src/conversation/schemas.py`, `state_validator.py` | 100% schema/provenance/version validation tests pass |
+| **Phase 4.1** | Conversation State Schema & Validator *(Authorized to start next; schemas & validation only — no durable store)* | `PHASE4_CONVERSATION_STATE_SCHEMA.md`, `ADR-0018`, `ADR-0019` | `ml/src/conversation/schemas.py`, `state_validator.py` | 100% schema/provenance/version validation tests pass |
 | **Phase 4.2** | Follow-up & Correction Resolver | Phase 1 & 2 contracts + 4.1 | `followup_resolver.py`, `correction_resolver.py` | All 7 `TurnAction` classes & slot-preservation tests pass |
 | **Phase 4.3** | Clarification Manager | Intent mandatory-slot matrix + 4.2 | `clarification_manager.py` | Single-question, answer-resolution, and max-attempt tests pass |
 | **Phase 4.4** | Session Lifecycle, TTL & Concurrency | `ADR-0018`, `ADR-0019` | `session_manager.py` | Expiry isolation, reset, idempotency, and CAS concurrency tests pass |
@@ -185,8 +185,9 @@ Phase 5 distinguishes downstream actions strictly via `handoff_status`:
 
 ---
 
-## 10. Open Decisions Requiring Product Owner Approval
+## 10. Approved & Open Decisions
 
-1. **`ADR-0018`:** Confirm state ownership & persistence boundary (MongoDB via Node.js Backend vs internal ML session store).
-2. **`ADR-0019`:** Approve configurable TTL defaults (`1800`s sliding, `86400`s max) and max clarification attempts (`2`).
-3. **Evaluation Thresholds:** Approve target acceptance thresholds in `PHASE4_MULTITURN_TEST_PLAN.md` before Phase 4.5 sign-off.
+- **`ADR-0018` (`Approved` — Bounded, `2027-01-01`):** Python `SessionStore` protocol + `InMemorySessionStore` for unit tests/local dev approved; durable persistence owner, production storage technology, and backend-to-ML persistence protocol remain **deferred** pending `ADR-0003` & `ADR-0004`.
+- **`ADR-0019` (`Approved`, `2027-01-01`):** `sliding_ttl_seconds = 1800`, `max_session_lifetime_seconds = 86400`, `max_clarification_attempts = 2`, and runtime expiry `now >= expires_at` approved; durable cleanup mechanism deferred.
+- **Open — `ADR-0003` & `ADR-0004` (`Proposed`):** Required before selecting or implementing durable production session persistence.
+- **Open — Evaluation Thresholds:** Target acceptance thresholds in `PHASE4_MULTITURN_TEST_PLAN.md` still require Product Owner approval before Phase 4.5 sign-off.

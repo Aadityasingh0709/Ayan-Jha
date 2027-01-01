@@ -14,7 +14,7 @@ Phase 4 separates conversation data into four distinct layers so transient turn 
 |---|---|---|
 | **1. Current Turn Input/Output** | Single request/response | Raw `text_original`, `turn_id`, `idempotency_key`, Phase 1 `intent_prediction`, Phase 2 `entities`, Phase 4 `message_classification`, `state_transition_summary` |
 | **2. Active Conversation State** | Active session up to `expires_at` | `conversation_id`, `current_intent`, `previous_intent`, `current_topic`, `slots` (origin, destination, query_location, travel_dates, duration, weather_condition, temperature, travel_mode, activity, group_size, budget), `pending_clarification`, `resolved_fields`, `unresolved_fields`, `last_context_summary` |
-| **3. Session Metadata** | Session lifecycle | `session_id`, `owner_identity` (`user_id` or `anonymous_session_id`), `session_status`, `version` (optimistic concurrency), `created_at`, `updated_at`, `last_active_at`, `expires_at`, `ttl_seconds`, `schema_version` |
+| **3. Session Metadata** | Session lifecycle | `session_id`, `owner_identity` (`user_id` or `anonymous_session_id`), `session_status`, `version` (optimistic concurrency), `created_at`, `updated_at`, `last_active_at`, `expires_at`, `policy_config_ref` / configurable TTL policy (`ADR-0019`), `schema_version` |
 | **4. Bounded Turn Audit Summary (Optional)** | Bounded window (e.g., last `N` turn IDs / classifications; **no raw health text**) | `recent_turn_ids`, `last_idempotency_key`, `last_response_status` — used solely for duplicate/idempotency detection and safe debugging |
 
 ---
@@ -43,7 +43,7 @@ Phase 4 separates conversation data into four distinct layers so transient turn 
 | `created_at` | `string (ISO-8601 UTC)` | Required | Valid UTC timestamp | `"2027-01-01T10:00:00+00:00"` | Audit creation time | Immutable |
 | `updated_at` | `string (ISO-8601 UTC)` | Required | `>= created_at` | `"2027-01-01T10:05:12+00:00"` | Last state mutation time | Updated on commit |
 | `last_active_at` | `string (ISO-8601 UTC)` | Required | `>= created_at` | `"2027-01-01T10:05:12+00:00"` | Sliding TTL anchor | Updated on valid activity |
-| `expires_at` | `string (ISO-8601 UTC)` | Required | `> last_active_at` | `"2027-01-01T10:35:12+00:00"` | Hard TTL expiration boundary | Computed as `last_active_at + ttl_seconds` |
+| `expires_at` | `string (ISO-8601 UTC)` | Required | `> last_active_at` | `"2027-01-01T10:35:12+00:00"` | Hard TTL expiration boundary (`now >= expires_at` is expired) | `min(last_active_at + sliding_ttl_seconds, created_at + max_session_lifetime_seconds)` per `ADR-0019` policy config |
 | `schema_version` | `string` | Required | SemVer `^\d+\.\d+\.\d+$` | `"1.0.0"` | Schema migration compatibility | Updated on migration |
 
 ---
@@ -89,7 +89,7 @@ Every slot inside `slots` uses a uniform `SlotValue` structure mapped from Phase
 - `candidates`: `list[Any]` (populated when `reason == AMBIGUOUS_ENTITY`)
 - `status`: `PENDING` | `ANSWERED` | `CANCELLED` | `TIMED_OUT`
 - `asked_at`: ISO-8601 UTC timestamp
-- `attempts`: `integer` (`>= 1`, bounded max attempts, e.g., `2`, before falling back cleanly)
+- `attempts`: `integer` (`>= 1`, bounded by configurable `max_clarification_attempts` from `ADR-0019` policy config, default `2`)
 
 ---
 

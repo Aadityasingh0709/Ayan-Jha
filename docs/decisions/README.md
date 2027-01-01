@@ -4,13 +4,16 @@ This directory is the authoritative register for approved product, architecture,
 
 Use [`ADR_TEMPLATE.md`](ADR_TEMPLATE.md) when proposing a new decision.
 
-> **Governance rule:** No ADR may be marked `Approved` without explicit approval from the product owner. All decisions listed below are currently **PENDING** — no final vendor, stack, or database decision has been approved yet. `[CODE-OBSERVED]`
+> **Governance rule:** No ADR may be marked `Approved` without explicit approval from the product owner. Every ADR must be approved individually; approving `ADR-0018` and `ADR-0019` does **not** approve any backend framework, database, or external integration (`ADR-0003` and `ADR-0004` remain `Proposed`). `[CODE-OBSERVED]`
 
 ---
 
 ## Approved ADRs
 
-*None yet.*
+| ID | Topic | Status | Scope / Notes | File |
+|---|---|---|---|---|
+| `ADR-0018` | Conversation state persistence & storage abstraction (Phase 4) | `Approved` *(Bounded)* | Python `SessionStore` protocol + `InMemorySessionStore` for unit tests/local dev approved; durable owner, production storage technology, and backend-to-ML persistence protocol **deferred** pending `ADR-0003` & `ADR-0004`. | [`ADR-0018-conversation-state-persistence-and-ownership.md`](ADR-0018-conversation-state-persistence-and-ownership.md) |
+| `ADR-0019` | Conversation session TTL, expiration & clarification limits (Phase 4) | `Approved` | Configurable `sliding_ttl_seconds=1800`, `max_session_lifetime_seconds=86400`, `max_clarification_attempts=2`; runtime `now >= expires_at` check approved; durable cleanup mechanism deferred. | [`ADR-0019-conversation-session-ttl-and-lifecycle.md`](ADR-0019-conversation-session-ttl-and-lifecycle.md) |
 
 ---
 
@@ -35,8 +38,6 @@ Use [`ADR_TEMPLATE.md`](ADR_TEMPLATE.md) when proposing a new decision.
 | `ADR-0015` | Data retention, deletion, consent & location-privacy policy | `NEEDS REVIEW` | Mandatory for health and location data protection. |
 | `ADR-0016` | Clinical/public-health governance for heat-risk scoring & emergency alerts | `NEEDS REVIEW` | Required before exposing health guidance to consumers. |
 | `ADR-0017` | Hosting, deployment, observability & incident ownership | `NEEDS REVIEW` | Required before staging/production release. |
-| `ADR-0018` | Conversation state persistence & ownership boundary (Phase 4) | `Proposed` | [`ADR-0018-conversation-state-persistence-and-ownership.md`](ADR-0018-conversation-state-persistence-and-ownership.md) |
-| `ADR-0019` | Conversation session TTL, expiration & clarification limits (Phase 4) | `Proposed` | [`ADR-0019-conversation-session-ttl-and-lifecycle.md`](ADR-0019-conversation-session-ttl-and-lifecycle.md) |
 
 ---
 
