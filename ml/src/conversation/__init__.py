@@ -1,5 +1,14 @@
 """Shakti ML Phase 4 — Conversation Management package (Phase 4.1: Schemas & Validation)."""
 
+from ml.src.conversation.clarification_manager import (
+    MANDATORY_SLOTS_BY_INTENT,
+    ClarificationResponseResult,
+    ClarificationResponseStatus,
+    ClarificationSelectionResult,
+    ClarificationSelectionStatus,
+    process_clarification_response,
+    select_clarification,
+)
 from ml.src.conversation.correction_resolver import (
     SlotUpdateResult,
     SupersededSlotRecord,
@@ -41,8 +50,13 @@ from ml.src.conversation.state_validator import (
 
 __all__ = [
     "CANONICAL_SLOT_KEYS",
+    "MANDATORY_SLOTS_BY_INTENT",
     "SUPPORTED_SCHEMA_VERSION",
     "ClarificationReason",
+    "ClarificationResponseResult",
+    "ClarificationResponseStatus",
+    "ClarificationSelectionResult",
+    "ClarificationSelectionStatus",
     "ClarificationStatus",
     "ConversationRetrievalContext",
     "ConversationState",
@@ -67,7 +81,9 @@ __all__ = [
     "classify_turn",
     "compute_expected_expires_at",
     "parse_utc_timestamp",
+    "process_clarification_response",
     "resolve_entity_target_slot",
+    "select_clarification",
     "validate_conversation_state",
     "validate_phase5_handoff",
 ]
