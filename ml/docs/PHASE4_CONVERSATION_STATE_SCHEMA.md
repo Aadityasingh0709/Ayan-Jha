@@ -1,7 +1,7 @@
 # Shakti ML Phase 4 — Conversation State Schema Specification
 
 **Schema Version:** `1.0.0`  
-**Status:** `PROPOSED — AWAITING PRODUCT OWNER APPROVAL`  
+**Status:** `AUTHORIZED / IMPLEMENTATION BASELINE — PHASE 4.1` *(Phase 4.1 schemas & validation authorized; Phase 4.2–4.5 & Phase 4.5 evaluation thresholds remain pending)*
 **Scope:** Deterministic multi-turn conversation state for `ml/src/conversation/` (no raw-history substitution, no sensitive health-profile persistence without explicit consent).
 
 ---
@@ -34,7 +34,7 @@ Phase 4 separates conversation data into four distinct layers so transient turn 
 | `previous_intent` | `string \| null` | Optional | Canonical Phase 1 intent label or `null` | `"CURRENT_WEATHER"` | Tracks prior task for transition audit | Cleared on `RESET` |
 | `current_topic` | `string \| null` | Optional | Slug `^[a-z0-9_]{1,64}$` or `null` | `"trip_to_darjeeling"` | Human-readable active task key | Cleared on `NEW_TOPIC` or `CANCEL_OR_RESET` |
 | `slots` | `object<string, SlotValue>` | Required | Keys restricted to canonical slot names (Section 3) | See Section 5 | Structured entity/preference state | Superseded on correction; cleared on `NEW_TOPIC`/`RESET` |
-| `resolved_fields` | `list[string]` | Required | Subset of `slots` keys with `status` in `{CONFIRMED, CLARIFIED}` | `["destination", "budget"]` | Fast lookup for Phase 5 & clarification | Recomputed on every turn |
+| `resolved_fields` | `list[string]` | Required | Subset of `slots` keys with `status` == `CONFIRMED` (clarification-confirmed provenance uses `CLARIFICATION_CONFIRMED`) | `["destination", "budget"]` | Fast lookup for Phase 5 & clarification | Recomputed on every turn |
 | `unresolved_fields` | `list[string]` | Required | Subset of mandatory/ambiguous slot keys | `["travel_dates"]` | Tracks missing/ambiguous slots | Recomputed on every turn |
 | `pending_clarification` | `PendingClarification \| null` | Optional | Structured object when `session_status == AWAITING_CLARIFICATION` | `{"field": "travel_dates", ...}` | Tracks single active clarification question | Cleared once answered, cancelled, or superseded |
 | `retrieval_context` | `object` | Required | Matches `RetrievalContext` (`country_code`, `region`, `requires_jurisdiction_specific_guidance`) | `{"country_code": "IN", "region": null}` | Safe structured handoff to Phase 3 | Updated when location resolves |

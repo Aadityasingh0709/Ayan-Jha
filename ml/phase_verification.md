@@ -56,17 +56,17 @@
   - `dense_e5_small` (`intfloat/multilingual-e5-small` rev `614241f622f53c4eeff9890bdc4f31cfecc418b3`): Recall@5 `0.4380`, Recall@10 `0.8035`, MRR@10 `0.9753`, nDCG@10 `0.7753` (`EN`: R@10 `0.7016` / nDCG@10 `0.7702`; `HI`: R@10 `1.0000` / nDCG@10 `0.8173`; `HINGLISH`: R@10 `0.7087` / nDCG@10 `0.7384`)
   - `hybrid_rrf_k60` (`k=60`, `bm25_top_k=50`, `dense_top_k=50`, `final_top_k=20`): Recall@5 `0.4336`, Recall@10 `0.8019`, MRR@10 `0.9877`, nDCG@10 `0.7950` (`EN`: R@10 `0.6964` / nDCG@10 `0.7861`; `HI`: R@10 `1.0000` / nDCG@10 `0.8173`; `HINGLISH`: R@10 `0.7092` / nDCG@10 `0.7816`)
 - **Evidence References:** `ml/datasets/phase3/qrels_reviewed/qrels_validation_report.json`, `ml/datasets/phase3/qrels_reviewed/annotation_provenance_report.json`, `ml/experiments/phase3_eval_2026-12-31/summary.md`, `ml/experiments/phase3_eval_2026-12-31/metrics.json`, `ml/reviews/PHASE3_CODE_REVIEW.md`, `ml/docs/PHASE3_SOURCE_COVERAGE_MATRIX.md`, `ml/experiments/phase3_eval_2026-12-31/INTEGRATION_TEST_REPORT.md`
-- **Known Limitations:** Development corpus is limited to `7` US CDC chapters (`88` chunks, `EN` only; `HI` and `HINGLISH` metrics were measured cross-lingually against this `EN` corpus); `7` NWS/FEMA PDFs remain `RIGHTS_PENDING` and `3` WHO PDFs are `CC BY-NC-SA 3.0 IGO` (excluded); India official sources (IMD, NDMA Sachet) and global coverage are deferred (`ml/docs/PHASE3_DEFERRED_WORK.md`); `80` pairs (`P3Q-CORR-027-*`, `P3Q-CORR-028-*`) are quarantined; `P3-CR-02` (`HybridRetriever` runtime filtering/no-answer/conflicting-source) is deferred and must be resolved before any user-facing retrieval integration.
+- **Known Limitations:** Development corpus is limited to `7` US CDC chapters (`88` chunks, `EN` only; `HI` and `HINGLISH` metrics were measured cross-lingually against this `EN` corpus); `7` NWS/FEMA PDFs remain `RIGHTS_PENDING` and `3` WHO PDFs are `CC BY-NC-SA 3.0 IGO` (excluded); India official sources (IMD, NDMA Sachet) and global coverage are deferred (`ml/docs/PHASE3_DEFERRED_WORK.md`); `80` pairs (`P3Q-CORR-027-*`, `P3Q-CORR-028-*`) are quarantined; `P3-CR-02` is independently verified (`PASS`) and user-facing retrieval integration is lifted strictly within `DEVELOPMENT_CORPUS_US_CDC_ONLY` / `APPROVED_TEXT_ONLY_WITH_ATTRIBUTION` scope.
 - **Reviewer Approval:** `Product Owner` (`LIMITED DEVELOPMENT BASELINE — PRODUCT OWNER ACCEPTED SCOPE DEVIATION`, `2026-12-31`)
 
 ---
 
 ## Phase 4 — Conversation Management
-- **Status:** `IN PROGRESS — PLANNING & ARCHITECTURE` *(Phase 4.1 is **`AUTHORIZED / READY TO START`**, not yet implemented or passed; `ADR-0018` bounded `SessionStore` abstraction & `ADR-0019` runtime TTL/clarification policy approved `2027-01-01`. No Python implementation code written yet.)*
-- **Deliverables Checklist:** `[ ]` Phase 4.1 State schema & validator (`AUTHORIZED / READY TO START`) | `[ ]` Phase 4.2 Follow-up/correction resolver | `[ ]` Phase 4.3 Clarification manager | `[ ]` Phase 4.4 Session TTL (`1800s`/`86400s`/`2`) | `[ ]` Phase 4.5 Multi-turn eval
-- **Code Review:** `[ ]` Pending
+- **Status:** `IN PROGRESS — PLANNING & ARCHITECTURE` *(Phase 4.1 State Schema & Validator implemented and verified `2027-01-01`; `ADR-0018` bounded `SessionStore` abstraction & `ADR-0019` runtime TTL/clarification policy approved `2027-01-01`. Phase 4.2–4.5 remain pending.)*
+- **Deliverables Checklist:** `[x]` Phase 4.1 State schema & validator (`ml/src/conversation/schemas.py`, `state_validator.py`) | `[ ]` Phase 4.2 Follow-up/correction resolver | `[ ]` Phase 4.3 Clarification manager | `[ ]` Phase 4.4 Session TTL (`1800s`/`86400s`/`2`) | `[ ]` Phase 4.5 Multi-turn eval
+- **Code Review:** `[x]` Independent Phase 4.1 review **PASS** (Reviewer `519702e7-3b19-4b4e-aa0c-70498ac7adbf`, `2027-01-01`; trailing-newline `fullmatch` hardening applied)
 - **Dataset Validation:** `[ ]` Multi-turn test scenarios reviewed
-- **Unit Tests:** `[ ]` Pending
+- **Unit Tests:** `[x]` Phase 4.1: `ml\.venv\Scripts\python.exe -m pytest ml\tests\test_phase4_schemas_and_validator.py -v` → **`22 passed`** (Phase 4.2–4.5 pending)
 - **Integration Tests:** `[ ]` Durable persistence boundary deferred pending `ADR-0003` & `ADR-0004`
 - **Actual Metrics:** *Not yet measured.*
 - **Evidence References:** `ml/docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md`, `ml/docs/PHASE4_CONVERSATION_STATE_SCHEMA.md`, `ml/docs/PHASE4_MULTITURN_TEST_PLAN.md`, `docs/decisions/ADR-0018-conversation-state-persistence-and-ownership.md`, `docs/decisions/ADR-0019-conversation-session-ttl-and-lifecycle.md`
