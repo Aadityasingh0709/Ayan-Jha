@@ -1,5 +1,16 @@
 """Shakti ML Phase 4 — Conversation Management package (Phase 4.1: Schemas & Validation)."""
 
+from ml.src.conversation.correction_resolver import (
+    SlotUpdateResult,
+    SupersededSlotRecord,
+    apply_additional_information,
+    apply_correction,
+)
+from ml.src.conversation.followup_resolver import (
+    TurnClassification,
+    classify_turn,
+    resolve_entity_target_slot,
+)
 from ml.src.conversation.schemas import (
     CANONICAL_SLOT_KEYS,
     SUPPORTED_SCHEMA_VERSION,
@@ -43,13 +54,20 @@ __all__ = [
     "SessionStatus",
     "SlotProvenance",
     "SlotStatus",
+    "SlotUpdateResult",
     "SlotValue",
     "StateTransitionSummary",
     "StateValidationError",
+    "SupersededSlotRecord",
     "TurnAction",
+    "TurnClassification",
     "UnsupportedSchemaVersionError",
+    "apply_additional_information",
+    "apply_correction",
+    "classify_turn",
     "compute_expected_expires_at",
     "parse_utc_timestamp",
+    "resolve_entity_target_slot",
     "validate_conversation_state",
     "validate_phase5_handoff",
 ]

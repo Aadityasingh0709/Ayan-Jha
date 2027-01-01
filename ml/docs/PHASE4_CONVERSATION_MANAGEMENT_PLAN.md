@@ -178,7 +178,7 @@ Phase 5 distinguishes downstream actions strictly via `handoff_status`:
 | Sub-Milestone | Scope | Inputs | Outputs | Exit Criteria |
 |---|---|---|---|---|
 | **Phase 4.1** | Conversation State Schema & Validator *(Implemented & verified `2027-01-01`; schemas & validation only — no durable store)* | `PHASE4_CONVERSATION_STATE_SCHEMA.md`, `ADR-0018`, `ADR-0019` | `ml/src/conversation/schemas.py`, `state_validator.py`, `ml/tests/test_phase4_schemas_and_validator.py` | 100% schema/provenance/version validation tests pass (`22/22` passed) |
-| **Phase 4.2** | Follow-up & Correction Resolver | Phase 1 & 2 contracts + 4.1 | `followup_resolver.py`, `correction_resolver.py` | All 7 `TurnAction` classes & slot-preservation tests pass |
+| **Phase 4.2** | Follow-up & Correction Resolver *(Implemented & verified `2027-01-01`; pure resolvers only — no clarification/session mutation)* | Phase 1 & 2 contracts + 4.1 | `ml/src/conversation/followup_resolver.py`, `correction_resolver.py`, `ml/tests/test_phase4_followup_and_correction.py` | All 7 `TurnAction` classes & slot-preservation tests pass (`13/13` passed) |
 | **Phase 4.3** | Clarification Manager | Intent mandatory-slot matrix + 4.2 | `clarification_manager.py` | Single-question, answer-resolution, and max-attempt tests pass |
 | **Phase 4.4** | Session Lifecycle, TTL & Concurrency | `ADR-0018`, `ADR-0019` | `session_manager.py` | Expiry isolation, reset, idempotency, and CAS concurrency tests pass |
 | **Phase 4.5** | Orchestrator, Phase 5 Handoff & Multi-Turn Eval | 4.1–4.4 + `PHASE4_MULTITURN_TEST_PLAN.md` | `orchestrator.py`, multi-turn eval suite & report | All multi-turn scenarios & Phase 1/2/3 regression tests pass |

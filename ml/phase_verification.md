@@ -62,11 +62,11 @@
 ---
 
 ## Phase 4 — Conversation Management
-- **Status:** `IN PROGRESS — PLANNING & ARCHITECTURE` *(Phase 4.1 State Schema & Validator implemented and verified `2027-01-01`; `ADR-0018` bounded `SessionStore` abstraction & `ADR-0019` runtime TTL/clarification policy approved `2027-01-01`. Phase 4.2–4.5 remain pending.)*
-- **Deliverables Checklist:** `[x]` Phase 4.1 State schema & validator (`ml/src/conversation/schemas.py`, `state_validator.py`) | `[ ]` Phase 4.2 Follow-up/correction resolver | `[ ]` Phase 4.3 Clarification manager | `[ ]` Phase 4.4 Session TTL (`1800s`/`86400s`/`2`) | `[ ]` Phase 4.5 Multi-turn eval
-- **Code Review:** `[x]` Independent Phase 4.1 review **PASS** (Reviewer `519702e7-3b19-4b4e-aa0c-70498ac7adbf`, `2027-01-01`; trailing-newline `fullmatch` hardening applied)
+- **Status:** `IN PROGRESS — PLANNING & ARCHITECTURE` *(Phase 4.1 State Schema & Validator and Phase 4.2 Follow-up & Correction Resolver implemented and verified `2027-01-01`; `ADR-0018` bounded `SessionStore` abstraction & `ADR-0019` runtime TTL/clarification policy approved `2027-01-01`. Phase 4.3–4.5 remain pending.)*
+- **Deliverables Checklist:** `[x]` Phase 4.1 State schema & validator (`ml/src/conversation/schemas.py`, `state_validator.py`) | `[x]` Phase 4.2 Follow-up/correction resolver (`ml/src/conversation/followup_resolver.py`, `correction_resolver.py`) | `[ ]` Phase 4.3 Clarification manager | `[ ]` Phase 4.4 Session TTL (`1800s`/`86400s`/`2`) | `[ ]` Phase 4.5 Multi-turn eval
+- **Code Review:** `[x]` Independent Phase 4.1 review **PASS** (`519702e7-3b19-4b4e-aa0c-70498ac7adbf`, `2027-01-01`) | `[x]` Independent Phase 4.2 review **PASS** (`9ff7511d-d049-49a3-8413-86cbcb737922`, `2027-01-01`)
 - **Dataset Validation:** `[ ]` Multi-turn test scenarios reviewed
-- **Unit Tests:** `[x]` Phase 4.1: `ml\.venv\Scripts\python.exe -m pytest ml\tests\test_phase4_schemas_and_validator.py -v` → **`22 passed`** (Phase 4.2–4.5 pending)
+- **Unit Tests:** `[x]` Phase 4.1: `ml\.venv\Scripts\python.exe -m pytest ml\tests\test_phase4_schemas_and_validator.py -v` → **`22 passed`** | `[x]` Phase 4.2: `ml\.venv\Scripts\python.exe -m pytest ml\tests\test_phase4_followup_and_correction.py -v` → **`13 passed`** | Full ML suite: **`113 passed in 28.00s`** (Phase 4.3–4.5 pending)
 - **Integration Tests:** `[ ]` Durable persistence boundary deferred pending `ADR-0003` & `ADR-0004`
 - **Actual Metrics:** *Not yet measured.*
 - **Evidence References:** `ml/docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md`, `ml/docs/PHASE4_CONVERSATION_STATE_SCHEMA.md`, `ml/docs/PHASE4_MULTITURN_TEST_PLAN.md`, `docs/decisions/ADR-0018-conversation-state-persistence-and-ownership.md`, `docs/decisions/ADR-0019-conversation-session-ttl-and-lifecycle.md`
