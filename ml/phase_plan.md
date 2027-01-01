@@ -91,7 +91,7 @@ Extract and normalise structured entities (location, destination, date, duration
 
 ---
 
-## Phase 3 — Knowledge Retrieval (`IN PROGRESS`)
+## Phase 3 — Knowledge Retrieval (`PASS — LIMITED DEVELOPMENT BASELINE`)
 
 ### Objective
 Retrieve relevant, source-grounded knowledge snippets for weather, heat-health, travel, packing, and safety using BM25 as the initial baseline.
@@ -132,7 +132,7 @@ Retrieve relevant, source-grounded knowledge snippets for weather, heat-health, 
 
 ---
 
-## Phase 4 — Conversation Management
+## Phase 4 — Conversation Management (`IN PROGRESS`)
 
 ### Objective
 Maintain bounded multi-turn conversation state, resolve follow-ups, handle corrections, and ask clarification questions when required entities are missing.
@@ -143,6 +143,15 @@ Maintain bounded multi-turn conversation state, resolve follow-ups, handle corre
 - Handle user corrections and changed locations/dates.
 - Generate structured clarification prompts when required entities are missing or ambiguous.
 - Implement session expiration and state validation.
+
+### Subphase Status
+- **4.1 State schema & validator:** Implemented and independently reviewed.
+- **4.2 Follow-up & correction resolver:** Implemented and independently reviewed.
+- **4.3 Clarification manager:** Implemented and independently reviewed.
+- **4.4 Session lifecycle, TTL, ownership, idempotency & concurrency:** Implemented and independently reviewed using the injectable `SessionStore` boundary and `InMemorySessionStore` test/local-development implementation.
+- **4.5 Orchestrator, Phase 5 handoff & multi-turn evaluation:** **NOT STARTED**; separate authorization is required.
+
+Phase 4 overall remains `IN PROGRESS` until 4.5 has implementation and acceptance evidence.
 
 ### Input Requirements
 - Phase 3 complete; Backend session/storage contract agreed.

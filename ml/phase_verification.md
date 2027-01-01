@@ -62,7 +62,7 @@
 ---
 
 ## Phase 4 — Conversation Management
-- **Status:** `IN PROGRESS — PLANNING & ARCHITECTURE` *(Phase 4.1–4.4 implemented and verified `2027-01-01`; `ADR-0018` bounded `SessionStore` abstraction & `ADR-0019` runtime TTL/clarification policy approved `2027-01-01`. Phase 4.5 remains pending; durable persistence remains deferred pending `ADR-0003` & `ADR-0004`.)*
+- **Status:** `IN PROGRESS` *(Phase 4.1–4.4 implemented and independently reviewed `2027-01-01`; `ADR-0018` bounded `SessionStore` abstraction & `ADR-0019` runtime TTL/clarification policy approved `2027-01-01`. Phase 4.5 remains pending; durable persistence remains deferred pending `ADR-0003` & `ADR-0004`.)*
 - **Deliverables Checklist:** `[x]` Phase 4.1 State schema & validator (`ml/src/conversation/schemas.py`, `state_validator.py`) | `[x]` Phase 4.2 Follow-up/correction resolver (`ml/src/conversation/followup_resolver.py`, `correction_resolver.py`) | `[x]` Phase 4.3 Clarification manager (`ml/src/conversation/clarification_manager.py`) | `[x]` Phase 4.4 Session TTL & in-memory store (`ml/src/conversation/session_manager.py`) | `[ ]` Phase 4.5 Multi-turn eval & orchestrator
 - **Code Review:** `[x]` Independent Phase 4.1 review **PASS** (`519702e7-3b19-4b4e-aa0c-70498ac7adbf`, `2027-01-01`) | `[x]` Independent Phase 4.2 review **PASS** (`9ff7511d-d049-49a3-8413-86cbcb737922`, `2027-01-01`) | `[x]` Independent Phase 4.3 review **PASS** (`be84aa4b-fd8f-4612-8f78-624bc9aafa2c`, `2027-01-01`) | `[x]` Independent Phase 4.3 hardening review **PASS** (`5424e1ee-d21e-40c6-8067-12aad184fcf5`, `2027-01-01`) | `[x]` Independent Phase 4.4 review **PASS** (`90bab3cc-c251-41bf-9a8d-b485954fa259`, `2027-01-01`) | `[x]` Independent Phase 4.4 hardening review **PASS** (`c6102ffc-e221-404d-9de6-53cfdef954e2`, `2027-01-01`) | `[x]` Independent Phase 4.4 expiry/reset review **PASS** (`7e54a0b6-fe19-46c4-b92a-8f5b7ca44ad7`, `2027-01-01`) | `[x]` Independent Phase 4.4 final rotation/reset review **PASS** (`384f9a09-0ab2-4fd1-82f4-2f4abdfb01b7`, `2027-01-01`)
 - **Dataset Validation:** `[ ]` Multi-turn test scenarios reviewed
@@ -71,7 +71,7 @@
 - **Actual Metrics:** *Not yet measured.*
 - **Evidence References:** `ml/docs/PHASE4_CONVERSATION_MANAGEMENT_PLAN.md`, `ml/docs/PHASE4_CONVERSATION_STATE_SCHEMA.md`, `ml/docs/PHASE4_MULTITURN_TEST_PLAN.md`, `docs/decisions/ADR-0018-conversation-state-persistence-and-ownership.md`, `docs/decisions/ADR-0019-conversation-session-ttl-and-lifecycle.md`
 - **Known Limitations:** *TBD*
-- **Reviewer Approval:** *Pending*
+- **Reviewer Approval:** Subphase reviews are complete and independently recorded in `ml/phase_verification.md` and `ml/execution.md`; final Phase 4 acceptance remains pending completion and approval of 4.5.
 
 ---
 

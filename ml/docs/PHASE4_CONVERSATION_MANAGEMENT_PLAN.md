@@ -1,8 +1,10 @@
 # Shakti ML Phase 4 — Conversation Management Execution Plan
 
-**Status:** `IN PROGRESS — PLANNING & ARCHITECTURE`  
-**Baseline:** `pre-commit` (`a9269456d35d2f916ae2d5fd3abe4cb3da4044da`, `P3-CR-02: PASS — INDEPENDENTLY VERIFIED`)  
-**Scope:** Architecture, state schema, deterministic state transitions, session lifecycle, Phase 5 handoff contract, and evaluation plan. **No Python implementation code is written in this kickoff.**
+**Status:** `IN PROGRESS — PHASE 4.1–4.4 IMPLEMENTED & REVIEWED; PHASE 4.5 NOT STARTED`
+**Baseline:** `pre-commit` (`5b2609d9d01f96a83080ea206caf89a709c42e51`, `P3-CR-02: PASS — INDEPENDENTLY VERIFIED`)
+**Scope:** Architecture, state schema, deterministic state transitions, session lifecycle, Phase 5 handoff contract, and evaluation plan.
+
+> **Kickoff snapshot (dated 2027-01-01):** The original kickoff line stating that no Python implementation code had been written is historical. It is not the current repository state. Phase 4.1–4.4 are now implemented and independently reviewed; Phase 4.5 remains planned and not started.
 
 ---
 
