@@ -213,7 +213,7 @@ def test_successful_clarification_resolution_multilingual_fixtures(text: str, en
     assert "destination" not in res.updated_state.unresolved_fields
 
 
-def test_non_resolved_unrelated_and_conflicting_entities_do_not_resolve() -> None:
+def test_non_resolved_and_unrelated_entities_do_not_resolve() -> None:
     s = _base_state("I04", "TRAVEL_WEATHER", slots={"destination": _confirmed("Darjeeling")}, resolved_fields=["destination"])
     sel = select_clarification(s, clarification_id="clr_dates", asked_at=ASKED_AT)
 
@@ -339,3 +339,136 @@ def test_immutability_lifecycle_preservation_and_timestamp_validation() -> None:
         policy=custom,
     )
     assert res_custom.status == ClarificationResponseStatus.MAX_ATTEMPTS_REACHED
+
+
+# A. INFERRED slot / UNRESOLVED_REFERENCE & two-failure path under schema 1.0.0
+def test_inferred_slot_unresolved_reference_and_two_failures() -> None:
+    s = _base_state(
+        "I01",
+        "CURRENT_WEATHER",
+        slots={
+            "query_location": {
+                "value": "Kolkata",
+                "status": "INFERRED",
+                "provenance": "DETERMINISTIC_INFERRED",
+                "source_turn_id": "turn_0001",
+                "updated_at": "2027-01-01T10:00:00+00:00",
+                "candidates": [],
+            }
+        },
+    )
+    snapshot = deepcopy(s.to_dict())
+
+    sel = select_clarification(s, clarification_id="clr_inf", asked_at=ASKED_AT)
+    assert s.to_dict() == snapshot
+    assert sel.status == ClarificationSelectionStatus.CLARIFICATION_REQUIRED
+    assert sel.pending_clarification is not None
+    assert sel.pending_clarification.field == "query_location"
+    assert sel.pending_clarification.reason == ClarificationReason.UNRESOLVED_REFERENCE
+    assert sel.pending_clarification.candidates == ["Kolkata"]
+    assert sel.updated_state.slots["query_location"].status == SlotStatus.INFERRED
+    assert sel.updated_state.slots["query_location"].provenance == SlotProvenance.DETERMINISTIC_INFERRED
+    # Schema 1.0.0 forbids INFERRED slots in unresolved_fields
+    assert "query_location" not in sel.updated_state.unresolved_fields
+    validate_conversation_state(sel.updated_state)
+
+    # First unsuccessful response -> RETRY_CLARIFICATION, attempts == 2
+    r1 = process_clarification_response(
+        sel.updated_state,
+        classify_turn("not sure", state=sel.updated_state),
+        None,
+        turn_id="turn_0003",
+        updated_at=TURN_1_AT,
+    )
+    assert r1.status == ClarificationResponseStatus.RETRY_CLARIFICATION
+    assert r1.updated_state.pending_clarification is not None
+    assert r1.updated_state.pending_clarification.attempts == 2
+    validate_conversation_state(r1.updated_state)
+
+    # Second unsuccessful response -> MAX_ATTEMPTS_REACHED, slot remains INFERRED (not promoted or deleted)
+    r2 = process_clarification_response(
+        r1.updated_state,
+        classify_turn("still unsure", state=r1.updated_state),
+        None,
+        turn_id="turn_0004",
+        updated_at=TURN_2_AT,
+    )
+    assert r2.status == ClarificationResponseStatus.MAX_ATTEMPTS_REACHED
+    assert r2.unresolved_field == "query_location"
+    assert r2.updated_state.pending_clarification is None
+    assert r2.updated_state.session_status == SessionStatus.ACTIVE
+    assert r2.updated_state.slots["query_location"].status == SlotStatus.INFERRED
+    assert r2.updated_state.slots["query_location"].provenance == SlotProvenance.DETERMINISTIC_INFERRED
+    assert r2.updated_state.slots["query_location"].value == "Kolkata"
+    assert "query_location" not in r2.updated_state.unresolved_fields
+    validate_conversation_state(r2.updated_state)
+
+
+# B. I06 alternative-location rule: confirmed query_location, ambiguous/inferred destination
+def test_i06_alternative_location_ambiguous_and_inferred_destination() -> None:
+    s_ql = _base_state("I06", "ACTIVITY_SUGGESTION", slots={"query_location": _confirmed("Kolkata")}, resolved_fields=["query_location"])
+    assert select_clarification(s_ql, clarification_id="c6_ql", asked_at=ASKED_AT).status == ClarificationSelectionStatus.NO_CLARIFICATION_REQUIRED
+
+    s_amb_dest = _base_state(
+        "I06",
+        "ACTIVITY_SUGGESTION",
+        slots={
+            "destination": {
+                "value": None,
+                "status": "AMBIGUOUS",
+                "provenance": "DETERMINISTIC_INFERRED",
+                "candidates": ["Darjeeling", "Shimla"],
+            }
+        },
+        unresolved_fields=["destination"],
+    )
+    r_amb = select_clarification(s_amb_dest, clarification_id="c6_amb", asked_at=ASKED_AT)
+    assert r_amb.status == ClarificationSelectionStatus.CLARIFICATION_REQUIRED
+    assert r_amb.pending_clarification.field == "destination"
+    assert r_amb.pending_clarification.reason == ClarificationReason.AMBIGUOUS_ENTITY
+    assert r_amb.pending_clarification.candidates == ["Darjeeling", "Shimla"]
+
+    s_inf_dest = _base_state(
+        "I06",
+        "ACTIVITY_SUGGESTION",
+        slots={
+            "destination": {
+                "value": "Darjeeling",
+                "status": "INFERRED",
+                "provenance": "DETERMINISTIC_INFERRED",
+                "candidates": [],
+            }
+        },
+    )
+    r_inf = select_clarification(s_inf_dest, clarification_id="c6_inf", asked_at=ASKED_AT)
+    assert r_inf.status == ClarificationSelectionStatus.CLARIFICATION_REQUIRED
+    assert r_inf.pending_clarification.field == "destination"
+    assert r_inf.pending_clarification.reason == ClarificationReason.UNRESOLVED_REFERENCE
+    assert r_inf.pending_clarification.candidates == ["Darjeeling"]
+
+
+# C. Multiple RESOLVED entities mapping to the same pending field with different values
+def test_multiple_conflicting_matching_entities_do_not_resolve() -> None:
+    s = _base_state("I04", "TRAVEL_WEATHER", slots={"destination": _confirmed("Darjeeling")}, resolved_fields=["destination"])
+    sel = select_clarification(s, clarification_id="clr_conflict", asked_at=ASKED_AT)
+    conflicting = {
+        "entities": [
+            _ent("E02", "2027-01-09"),
+            _ent("E02", "2027-01-16"),
+        ]
+    }
+    cls = classify_turn("Jan 9 or Jan 16", entity_result=conflicting, state=sel.updated_state)
+    res = process_clarification_response(
+        sel.updated_state,
+        cls,
+        conflicting,
+        turn_id="turn_0003",
+        updated_at=TURN_1_AT,
+        text="Jan 9 or Jan 16",
+    )
+    assert res.status == ClarificationResponseStatus.RETRY_CLARIFICATION
+    assert res.unresolved_field == "travel_dates"
+    assert res.updated_state.pending_clarification is not None
+    assert res.updated_state.pending_clarification.attempts == 2
+    assert "travel_dates" not in res.updated_state.slots
+    validate_conversation_state(res.updated_state)
